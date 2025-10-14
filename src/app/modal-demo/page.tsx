@@ -21,11 +21,8 @@ const modaldemo = () => {
 
    return (
       <div>
-         <div className="mx-auto max-w-[1280px] px-4 min-h-[400px]">
+         <div className="container mx-auto min-h-[400px]">
             <div className="flex flex-wrap gap-10">
-
-
-
                <button
                   type="button"
                   className="primary-btn"

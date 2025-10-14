@@ -38,7 +38,7 @@ const herobanner = () => (
           </i>
         </div>
         <div className="relative w-full sm:w-[192px]">
-          <button className="primary-btn flex justify-center items-center gap-2 h-[60px] w-full ">
+          <button className="primary-btn justify-center items-center gap-2 h-[60px] w-full ">
             <i>
               <Image src="/search-icon.svg" alt="Icon" width={16} height={16} />
             </i><span>Search</span> </button>

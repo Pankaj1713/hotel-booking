@@ -14,48 +14,48 @@ export default function Home() {
     <div>
       <HeroSection />
       <section className="mt-4">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <ExploreSection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <TrendingSection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <ShortsSection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <VacationSection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <SerenitySection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <TrustSection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <DownloadAppsSection />
         </div>
       </section>
       <section className="mt-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <ReviewsSection />
         </div>
       </section>
 
       <section className="mt-20 gray-bg-color-2 py-20">
-        <div className="mx-auto max-w-[1280px] px-6 xl:px-0">
+        <div className="container mx-auto">
           <FaqSection />
         </div>
       </section>

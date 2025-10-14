@@ -24,13 +24,7 @@ body {
   scroll-behavior: smooth;
 }
 
-a {
-  transition: color 200ms ease-in-out;
-}
-
-button {
-  transition: background-color 200ms ease-in-out;
-}
+ 
 
 a:hover {
   color: #073A56;
@@ -75,16 +69,19 @@ a:hover {
 .primary-btn {
   background-color: #073A56;
   font-size: 16px;
-  padding: 16px 44px;
+  padding:18px 44px;
   color: #ffffff;
   border-radius: 9px;
   cursor: pointer;
+  display:inline-flex;
+  justify-content: center;
+
   transition: background-color 0.4s cubic-bezier(.19, 1, .22, 1), color 0.4s cubic-bezier(.19, 1, .22, 1), box-shadow 0.3s;
 }
 
 .primary-btn:hover {
   background-color: #08548a;
-  color: #f1f1f1;
+  color: #f3f3f3;
   box-shadow: 0 4px 18px rgba(7, 58, 86, 0.22);
 }
 
@@ -99,6 +96,7 @@ a:hover {
   gap: 5px;
   height: 56px;
   padding: 0 36px;
+   transition: background-color 0.4s cubic-bezier(.19, 1, .22, 1), color 0.4s cubic-bezier(.19, 1, .22, 1), box-shadow 0.3s;
 }
 
 .outline-btn i {
@@ -106,6 +104,11 @@ a:hover {
   transform: translateX(0);
   transition: transform 200ms ease;
   will-change: transform;
+  
+}
+
+.outline-btn:hover{
+  background-color: #F1F1F1;
 }
 
 .outline-btn:hover i {
@@ -254,3 +257,10 @@ a:hover {
 
  
 /* custom check box end */
+
+
+@media (max-width:1365px){
+  .container{
+    max-width:90%;
+  }
+}

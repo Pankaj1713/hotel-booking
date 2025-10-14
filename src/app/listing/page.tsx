@@ -30,7 +30,7 @@ const Listing = () => {
 
    return (
       <div>
-         <div className="mx-auto max-w-[1280px] px-6 xl:px-0 mb-20">
+         <div className="container mx-auto mb-20">
             <div className="flex flex-col lg:flex-row gap-5">
                <div className="flex-1">
                   <div className="flex flex-col sm:flex-row gap-3 mt-8 mb-7">

@@ -1,6 +1,6 @@
 import Image from "next/image";
 const serenity = () => (
-  <div className="flex flex-col lg:flex-row items-center gray-bg-color-1 rounded-[24px] py-12 px-6 md:px-10 lg:px-14 gap-8">
+  <div className="flex flex-col lg:flex-row items-center gray-bg-color-1 rounded-[24px] py-12 gap-8">
     <div className="flex-1">
       <h6 className="primary-text-color text-base font-bold">OUR APP. YOUR VACATION</h6>
       <h4 className="text-[40px] font-medium leading-[1.2] max-w-[715px] mt-4">Easy access to everything you need for a seamless stay</h4>

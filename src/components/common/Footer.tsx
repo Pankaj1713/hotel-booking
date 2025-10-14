@@ -3,7 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 const Footer = () => (
   <footer className="border-t-1 border-color-2">
-    <div className="mx-auto max-w-[1280px] pt-20  px-6 xl:px-0">
+    <div className="container mx-auto pt-20">
       <div className="flex flex-col xl:flex-row justify-between gap-20">
         <div className="flex flex-col sm:flex-row xl:flex-col gap-0 sm:gap-8 xl:gap-0">
           <a href="/" aria-label="Home" className="inline-flex items-center">

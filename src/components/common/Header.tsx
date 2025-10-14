@@ -33,7 +33,7 @@ const Header = () => {
 
   return (
     <header className="bg-primary sticky top-0 left-0 right-0 z-50 bg-white py-3 border-b-1 border-color-2">
-      <div className="mx-auto max-w-[1280px] px-4">
+      <div className="container mx-auto">
         <div className="flex h-16 items-center justify-between">
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-8">
@@ -66,6 +66,7 @@ const Header = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                 </svg> */}
               </button>
+              
               {accountMenuOpen && (
                 <div
                   ref={dropdownRef}
