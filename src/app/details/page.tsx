@@ -28,7 +28,6 @@ const details = () => (
 
 
          <section>
-
             <div className="container">
                <div className="flex gap-1 sm:gap-4">
                   <div className="flex-1">
@@ -36,7 +35,6 @@ const details = () => (
                         <div>
                            <Image className="rounded-tl-[16px] rounded-bl-[16px] w-full h-[200px] sm:h-[542px] object-cover object-center" src="/product.png" alt="Icon" width={631} height={513} />
                         </div>
-                  
                      </div>
                   </div>
                   <div className="flex-1">
@@ -45,7 +43,7 @@ const details = () => (
                            <div>
                               <Image className="w-full h-[98px] sm:h-[263px] object-cover object-center" src="/product.png" alt="Icon" width={304} height={228} />
                            </div>
-                       
+            
                         </div>
                         <div className="card ">
                            <div>
