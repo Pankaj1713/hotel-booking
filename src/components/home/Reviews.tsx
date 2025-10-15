@@ -106,7 +106,6 @@ const reviews = () => (
           </div>
         </div>
       </div>
-
     </div>
   </div>
 );
