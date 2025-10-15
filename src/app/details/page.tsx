@@ -2,7 +2,7 @@ import Image from "next/image";
 const details = () => (
    <div>
       <div className="container mx-auto">
-         <div className="flex justify-between gap-8 flex-col md:flex-row my-10">
+         <div className="flex justify-between gap-8 flex-col md:flex-row mt-10 mb-6">
             <div>
                <h2 className="text-[40px] lg:tex-[50px] font-semibold leading-14 mb-1.5">Private Room in Beirut</h2>
                <p className="text-[18px]">Entire Unit in Beirut• 3 guests • 1 bedroom • 2 beds • 1 bathroom</p>
@@ -14,8 +14,8 @@ const details = () => (
             </div>
          </div>
          {/* scroll to nav start */}
-         <div className="flex flex-wrap gap-6 md:gap-8 xl:gap-12 border-b-1 border-color-2 pb-4 mb-5">
-            <a className="light-text-color text-base font-semibold block" href="javascript://">Photos</a>
+         <div className="flex flex-wrap gap-6 md:gap-8 xl:gap-12 border-b-1 border-color-2 py-4 mb-5 sticky top-22 bg-white z-10">
+            <a className="text-[#073a56] text-base font-semibold block" href="javascript://">Photos</a>
             <a className="light-text-color text-base block" href="javascript://">Overview</a>
             <a className="light-text-color text-base block" href="javascript://">Amenities</a>
             <a className="light-text-color text-base block" href="javascript://">Rules & Policies</a>
