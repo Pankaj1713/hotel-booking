@@ -8,11 +8,12 @@ const Listing = () => {
       <div>
 
          <div className="container mx-auto">
-            <section>
-               <div className="flex">
-                  <div>
-                     <div className="border border-color rounded-[16px] p-30">
-                        <div className="text-center">
+            <section className="mt-8">
+               <div className="flex flex-col md:flex-row gap-8">
+                  <div className="w-full md:max-w-[305px]">
+                     <div className="border border-color rounded-[16px] p-[20px]">
+                        <div className="flex justify-center">
+
                            <Image
                               className="object-cover object-center rounded-full"
                               src="/profile.png"
@@ -21,38 +22,118 @@ const Listing = () => {
                               height={100}
                            />
                         </div>
-
-                        <div className="space-y-6">
+                        <div className="space-y-4 mt-6">
                            <p className="font-medium flex items-center gap-1.5">
-                              <Image
+                              <i className="w-[23px] flex justify-center"> <Image
                                  src="/star.svg"
                                  alt="Icon"
                                  width={23}
                                  height={22}
-                              /> <span className="pt-1">26 Reviews</span>
+                              />
+                              </i>
+                              <span className="pt-1">26 Reviews</span>
+
                            </p>
                            <p className="font-medium flex items-center gap-1.5">
-                              <Image
-                                 src="/verified-blue-icon.svg"
-                                 alt="Icon"
-                                 width={18}
-                                 height={22}
-                              /> <span className="pt-1">Identity verified</span>
+                              <i className="w-[23px] flex justify-center">
+                                 <Image
+                                    src="/verified-blue-icon.svg"
+                                    alt="Icon"
+                                    width={18}
+                                    height={22}
+                                 /></i> <span className="pt-1">Identity verified</span>
                            </p>
                            <p className="font-medium flex items-center gap-1.5">
-                              <Image
-                                 src="/badge-blue-icon.svg"
-                                 alt="Icon"
-                                 width={10}
-                                 height={20}
-                              /> <span className="pt-1">Superhost</span>
+                              <i className="w-[23px] flex justify-center">
+                                 <Image
+                                    src="/badge-blue-icon.svg"
+                                    alt="Icon"
+                                    width={10}
+                                    height={20}
+                                 />
+                              </i>
+                              <span className="pt-1">Superhost</span>
                            </p>
 
+                        </div>
+                        <div className="border-t-1 border-color my-6"></div>
+                        <div>
+                           <h6 className="text-base font-bold">James Confirmed</h6>
+                           <div className="space-y-4 mt-4">
+                              <p className="font-medium flex items-center gap-1.5">
+                                 <i className="w-[23px] flex justify-center"> <Image
+                                    src="/circle-tick-blue-icon.svg"
+                                    alt="Icon"
+                                    width={24}
+                                    height={24}
+                                 />
+                                 </i>
+                                 <span className="pt-1">Identity</span>
+
+                              </p>
+                              <p className="font-medium flex items-center gap-1.5">
+                                 <i className="w-[23px] flex justify-center"> <Image
+                                    src="/circle-tick-blue-icon.svg"
+                                    alt="Icon"
+                                    width={24}
+                                    height={24}
+                                 />
+                                 </i> <span className="pt-1">Email address</span>
+                              </p>
+                              <p className="font-medium flex items-center gap-1.5">
+                                 <i className="w-[23px] flex justify-center"> <Image
+                                    src="/circle-tick-blue-icon.svg"
+                                    alt="Icon"
+                                    width={24}
+                                    height={24}
+                                 />
+                                 </i>
+                                 <span className="pt-1">Phone number</span>
+                              </p>
+
+                           </div>
                         </div>
 
                      </div>
                   </div>
-                  <div className="flex-1">right side</div>
+                  <div className="flex-1">
+                     <div className="border border-color rounded-[16px] p-[20px]">
+                        <h4 className="text-[32px] font-semibold">Hi, I’m James</h4>
+                        <p className="light-text-color text-[20px] mt-4">Joined in July 2020</p>
+                        <div className="border-t-1 border-color my-6"></div>
+                        <h5 className="text-lg font-semibold mb-4">About</h5>
+                        <p className="light-text-color leading-6">“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus dapibus orci eget nunc dapibus feugiat. Nulla facilisis tempus risus. Curabitur viverra libero dui, quis blandit nulla dignissim in. Ut quis est vitae dolor molestie porttitor. Donec commodo scelerisque sem, eget convallis mauris tincidunt sit amet. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi sit amet lorem ac velit pellentesque commodo non sit amet nunc. Curabitur fermentum lorem sit amet pellentesque efficitur. Maecenas sit amet augue non turpis accumsan tempus. Praesent et est vitae urna blandit venenatis.”</p>
+                        <div className="border-t-1 border-color my-6"></div>
+
+                           <div className="space-y-4 mt-6">
+                            <p className="font-medium flex items-center gap-4">
+                              <i className="w-[23px] flex justify-center"> <Image
+                                 src="/address-blue-icon.svg"
+                                 alt="Icon"
+                                 width={22}
+                                 height={20}
+                              />
+                              </i>
+                              <span className="pt-1">New York City, USA</span>
+
+                           </p>
+                           <p className="font-medium flex items-center gap-4">
+                              <i className="w-[23px] flex justify-center">
+                                 <Image
+                                    src="/globe-blue-icon.svg"
+                                    alt="Icon"
+                                    width={20}
+                                    height={20}
+                                 /></i> <span>English</span>
+                           </p>
+                         
+
+                        </div>
+
+
+
+                     </div>
+                  </div>
                </div>
             </section>
             <section className="mt-12">
