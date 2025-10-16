@@ -135,15 +135,10 @@ a:hover {
 .modal-bg {
   background-color: white;
   border-radius: 20px;
-  padding: 40px;
-  position: relative;
+  position: relative; 
 }
 
-@media (max-width:767px) {
-  .modal-bg {
-    padding: 20px;
-  }
-}
+ 
 
 .modal-overlay {
   position: fixed;
@@ -169,6 +164,10 @@ a:hover {
   color: #353535;
   width: 100%;
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+textarea.form-control{
+  height:140px;
 }
 
 .form-control.padding-right {
@@ -273,4 +272,21 @@ a:hover {
   .container {
     max-width: 90%;
   }
+}
+
+
+/* width */
+::-webkit-scrollbar {
+  width: 8px;
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius:6px;
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
 }

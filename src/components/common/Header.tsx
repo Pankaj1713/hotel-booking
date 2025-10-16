@@ -1,7 +1,7 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import LoginSignupModal from "@/components/modal/LoginSignup";
+import LoginSignupModal from "@/components/modal/loginSignup";
 
 const Header = () => {
   const [open, setOpen] = useState(false);

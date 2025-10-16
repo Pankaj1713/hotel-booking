@@ -31,44 +31,53 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div
-          className="modal-overlay"
-          onClick={onClose}
-        >
-          <motion.div
-            className="modal-bg w-[90%] max-w-[630px]"
-            variants={modalVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            onClick={(e) => e.stopPropagation()}
+   <AnimatePresence>
+        {open && (
+          <div
+            className="modal-overlay"
+            onClick={onClose}
           >
-            {/* <button
-              onClick={onClose}
-              className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 transition-colors cursor-pointer"
-              aria-label="Close modal"
+            <motion.div
+              className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
+              variants={modalVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
             >
-              ×
-            </button> */}
-            <h2 className="modal-heading mb-8">Create New Wishlist</h2>
-             
-            <div className="text-center mt-8 pt-9 border-t-1 border-color-2 mx-[-40px]">
-              <button
-                 onClick={onClose}
-                className="primary-btn min-w-[253px]"
+              {/* <button
+                onClick={onClose}
+                className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 transition-colors cursor-pointer"
+                aria-label="Close modal"
               >
-               Create
-              </button>
-            </div>
-
-
-
-
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+                ×
+              </button> */}
+              <h2 className="modal-heading mb-8">Create New Wishlist</h2>
+              
+              <div>
+                <div className="form-group">
+                  <input
+                    type="text"
+                    placeholder="Name your wishlist"
+                    className="form-control padding-right"
+                  />
+                  <p className="text-[12px] mt-2">14/50 characters</p>
+                </div>
+                 
+  
+              </div>
+              <div className="text-center mt-8">
+                <button 
+                  className="primary-btn min-w-[243px]"
+                >
+                 Create
+                </button>
+              </div>
+  
+  
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
   );
 }

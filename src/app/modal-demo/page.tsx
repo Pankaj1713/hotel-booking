@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import LoginSignupModal from "@/components/modal/LoginSignup";
-import LoginSignupModalTwo from "@/components/modal/LoginSignupTwo";
+import LoginSignupModal from "@/components/modal/loginSignup";
+import LoginSignupModalTwo from "@/components/modal/loginSignupTwo";
 import CreateAcModal from "@/components/modal/createAc"
 import EnterOtpModal from "@/components/modal/enterOtp"
 import EnterPasswordModal from "@/components/modal/enterPassword"

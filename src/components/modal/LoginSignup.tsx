@@ -35,7 +35,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
           onClick={onClose}
         >
           <motion.div
-            className="modal-bg w-[90%] max-w-[630px]"
+            className="modal-bg  p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
             variants={modalVariants}
             initial="hidden"
             animate="visible"

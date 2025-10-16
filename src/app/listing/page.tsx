@@ -3,9 +3,12 @@ import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import FilterModal from "@/components/modal/filter";
 
+
+
 const Listing = () => {
    const [isFilterOpen, setIsFilterOpen] = useState(false);
    const filterRef = useRef<HTMLDivElement>(null);
+
 
    // Close filter when clicked outside
    useEffect(() => {

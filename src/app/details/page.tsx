@@ -2,7 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import CreateWishlistModal from "@/components/modal/createWishlist"
+import CreateWishlistModal from "@/components/modal/createWishlist";
+import FlagModal from "@/components/modal/flag";
+
 
 const sections = [
    "photos",
@@ -17,7 +19,8 @@ const sections = [
 const Details = () => {
    const [activeSection, setActiveSection] = useState("photos");
    const [open, setOpen] = useState(false);
-    const [showModal, WishListShowModal] = useState(false);
+   const [showModal, WishListShowModal] = useState(false);
+   const [showFlagModal, flagShowModal] = useState(false);
 
    // Smooth scroll handler
    const scrollToSection = (id: string) => {
@@ -506,7 +509,7 @@ const Details = () => {
                   </div>
 
                   <div className="flex justify-center mt-8">
-                     <a className="flex items-center gap-1.5 text-[#D60012]" href="javascript://"> <Image
+                     <a onClick={() => flagShowModal(true)} className="flex items-center gap-1.5 text-[#D60012]" href="javascript://"> <Image
 
                         src="/flag-red-icon.svg"
                         alt="Icon"
@@ -770,7 +773,8 @@ const Details = () => {
                ))}
             </div>
          </div>
-               <CreateWishlistModal open={showModal} onClose={() => WishListShowModal(false)} />
+         <CreateWishlistModal open={showModal} onClose={() => WishListShowModal(false)} />
+         <FlagModal open={showFlagModal} onClose={() => flagShowModal(false)} />
       </div>
    );
 };
