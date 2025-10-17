@@ -67,16 +67,16 @@ const Footer = () => (
             </div>
 
             <div className="flex gap-1.5 mt-5">
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full  hover:bg-gray-200" href="javascript://">
+              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/instagram.svg" alt="Instagram" width={20} height={20} />
               </a>
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full  hover:bg-gray-200" href="javascript://">
+              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/facebook.svg" alt="facebook" width={12} height={23} />
               </a>
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full  hover:bg-gray-200" href="javascript://">
+              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/github.svg" alt="github" width={20} height={20} />
               </a>
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full  hover:bg-gray-200" href="javascript://">
+              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/telegram.svg" alt="telegram" width={19} height={17} />
               </a>
             </div>
