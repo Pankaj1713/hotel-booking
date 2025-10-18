@@ -29,9 +29,10 @@ const faqData: FAQItem[] = [
 
 const Req = () => {
    const [activeTab, setActiveTab] = useState("guest");
+
    // First answer open by default
    const [activeIndex, setActiveIndex] = useState<number | null>(0);
-
+   
    const toggleIndex = (index: number) => {
       setActiveIndex(activeIndex === index ? null : index);
    };
