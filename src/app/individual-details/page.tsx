@@ -105,8 +105,8 @@ const Listing = () => {
                         <p className="light-text-color leading-6">“Lorem ipsum dolor sit amet, consectetur adipiscing elit. Vivamus dapibus orci eget nunc dapibus feugiat. Nulla facilisis tempus risus. Curabitur viverra libero dui, quis blandit nulla dignissim in. Ut quis est vitae dolor molestie porttitor. Donec commodo scelerisque sem, eget convallis mauris tincidunt sit amet. Vestibulum ante ipsum primis in faucibus orci luctus et ultrices posuere cubilia curae; Morbi sit amet lorem ac velit pellentesque commodo non sit amet nunc. Curabitur fermentum lorem sit amet pellentesque efficitur. Maecenas sit amet augue non turpis accumsan tempus. Praesent et est vitae urna blandit venenatis.”</p>
                         <div className="border-t-1 border-color my-6"></div>
 
-                           <div className="space-y-4 mt-6">
-                            <p className="font-medium flex items-center gap-4">
+                        <div className="space-y-4 mt-6">
+                           <p className="font-medium flex items-center gap-4">
                               <i className="w-[23px] flex justify-center"> <Image
                                  src="/address-blue-icon.svg"
                                  alt="Icon"
@@ -126,7 +126,7 @@ const Listing = () => {
                                     height={20}
                                  /></i> <span>English</span>
                            </p>
-                         
+
 
                         </div>
 
