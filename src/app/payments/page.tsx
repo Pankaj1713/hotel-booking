@@ -25,9 +25,14 @@ const Listing = () => {
                </div>
                <section className="mt-8">
                   <div className="border-color-2 border p-[20px] rounded-[12px]">
-                     <div className="mb-5">
-                        <label className="text-base font-semibold mb-1 block">Travel tips and offers</label>
-                        <p className="text-sm light-text-color">Inspire your next trip with personalised recommendations and special offers.</p>
+                     <div className="flex flex-col sm:flex-row gap-5 justify-between items-center mb-5">
+                        <div className="flex-1">
+                           <label className="text-base font-semibold mb-1 block">Saved cards</label>
+                           <p className="text-sm light-text-color">Inspire your next trip with personalised recommendations and special offers.</p>
+                        </div>
+                        <div>
+                              <a className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline" href="javascript://">Add New Card</a>
+                           </div>
                      </div>
 
                      <div className="border-color-2 border p-[16px] rounded-[9px] flex justify-between items-center gap-6">
@@ -51,64 +56,64 @@ const Listing = () => {
 
                      <div className="border-color-2 border px-[16px] rounded-[9px] flex justify-between items-center gap-6">
                         <div className="overflow-x-auto w-full">
-                        <table className="w-full min-w-[640px]">
-                           <tr>
-                              <th className="font-medium text-base text-start py-4">Sr. no.</th>
-                              <th className="font-medium text-base text-start py-4">Booking id</th>
-                              <th className="font-medium text-base text-start py-4">Hotel name</th>
-                              <th className="font-medium text-base text-start py-4">Price</th>
-                              <th className="font-medium text-base text-start py-4 w-13">Action</th>
-                           </tr>
-                           <tr className="border-t-1 border-color-2">
-                              <td className="text-sm light-text-color py-4">01.</td>
-                              <td className="text-sm light-text-color py-4">#12345.</td>
-                              <td className="text-sm light-text-color py-4">River Side View</td>
-                              <td className="text-sm light-text-color py-4">$100</td>
-                              <td className="text-sm light-text-color py-4">
-                                 <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
-                                    <Image
-                                       src="/eye-white-icon.svg"
-                                       alt="Icon"
-                                       width={14}
-                                       height={12}
-                                    />
-                                 </a>
-                              </td>
-                           </tr>
-                            <tr className="border-t-1 border-color-2">
-                              <td className="text-sm light-text-color py-4">01.</td>
-                              <td className="text-sm light-text-color py-4">#12345.</td>
-                              <td className="text-sm light-text-color py-4">River Side View</td>
-                              <td className="text-sm light-text-color py-4">$100</td>
-                              <td className="text-sm light-text-color py-4">
-                                 <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
-                                    <Image
-                                       src="/eye-white-icon.svg"
-                                       alt="Icon"
-                                       width={14}
-                                       height={12}
-                                    />
-                                 </a>
-                              </td>
-                           </tr>
-                            <tr className="border-t-1 border-color-2">
-                              <td className="text-sm light-text-color py-4">01.</td>
-                              <td className="text-sm light-text-color py-4">#12345.</td>
-                              <td className="text-sm light-text-color py-4">River Side View</td>
-                              <td className="text-sm light-text-color py-4">$100</td>
-                              <td className="text-sm light-text-color py-4">
-                                 <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
-                                    <Image
-                                       src="/eye-white-icon.svg"
-                                       alt="Icon"
-                                       width={14}
-                                       height={12}
-                                    />
-                                 </a>
-                              </td>
-                           </tr>
-                        </table>
-                           </div>
+                           <table className="w-full min-w-[640px]">
+                              <tr>
+                                 <th className="font-medium text-base text-start py-4">Sr. no.</th>
+                                 <th className="font-medium text-base text-start py-4">Booking id</th>
+                                 <th className="font-medium text-base text-start py-4">Hotel name</th>
+                                 <th className="font-medium text-base text-start py-4">Price</th>
+                                 <th className="font-medium text-base text-start py-4 w-13">Action</th>
+                              </tr>
+                              <tr className="border-t-1 border-color-2">
+                                 <td className="text-sm light-text-color py-4">01.</td>
+                                 <td className="text-sm light-text-color py-4">#12345.</td>
+                                 <td className="text-sm light-text-color py-4">River Side View</td>
+                                 <td className="text-sm light-text-color py-4">$100</td>
+                                 <td className="text-sm light-text-color py-4">
+                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                                       <Image
+                                          src="/eye-white-icon.svg"
+                                          alt="Icon"
+                                          width={14}
+                                          height={12}
+                                       />
+                                    </a>
+                                 </td>
+                              </tr>
+                              <tr className="border-t-1 border-color-2">
+                                 <td className="text-sm light-text-color py-4">01.</td>
+                                 <td className="text-sm light-text-color py-4">#12345.</td>
+                                 <td className="text-sm light-text-color py-4">River Side View</td>
+                                 <td className="text-sm light-text-color py-4">$100</td>
+                                 <td className="text-sm light-text-color py-4">
+                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                                       <Image
+                                          src="/eye-white-icon.svg"
+                                          alt="Icon"
+                                          width={14}
+                                          height={12}
+                                       />
+                                    </a>
+                                 </td>
+                              </tr>
+                              <tr className="border-t-1 border-color-2">
+                                 <td className="text-sm light-text-color py-4">01.</td>
+                                 <td className="text-sm light-text-color py-4">#12345.</td>
+                                 <td className="text-sm light-text-color py-4">River Side View</td>
+                                 <td className="text-sm light-text-color py-4">$100</td>
+                                 <td className="text-sm light-text-color py-4">
+                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                                       <Image
+                                          src="/eye-white-icon.svg"
+                                          alt="Icon"
+                                          width={14}
+                                          height={12}
+                                       />
+                                    </a>
+                                 </td>
+                              </tr>
+                           </table>
+                        </div>
                      </div>
 
                   </div>
