@@ -3,10 +3,10 @@ export default function Home() {
   return (
     <div>
       <div className="container mx-auto">
-        <div className="flex gap-8">
-          <div className="flex-1 mt-8 relative">
-            <div>
-              <h2 className="text-[32px] font-bold mb-6">It’s easy to get started on Lebanon Rental</h2>
+        <div className="flex">
+          <div className="w-full xl:w-[55%] relative ">
+            <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
+              <h2 className="text-[32px] font-bold my-8">It’s easy to get started on Lebanon Rental</h2>
               <div className="space-y-2">
                 <div className="border border-color-2 p-[20px] rounded-[12px]">
                   <div className="mb-3">
@@ -19,7 +19,7 @@ export default function Home() {
                   </div>
                   <h6 className="text-[16px] font-semibold">Tell us about your place</h6>
                   <p className="light-text-color mt-3">Share some basic info, like where it is and how many guests can stay.</p>
-                </div>
+                </div>  
                 <div className="border border-color-2 p-[20px] rounded-[12px]">
                   <div className="mb-3">
                     <Image
@@ -46,8 +46,8 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="absolute bottom-0 left-0 right-0 mb-8">
-              <div className="border-t-1 border-color-2 pt-4 mt-6 text-end">
+            <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
+              <div className="border-t-1 border-color-2 pt-4 text-end">
                 <button className="primary-btn min-w-[179px] flex items-center gap-5">Next <i><Image
                   src="/chevron-arrow-white-right.svg"
                   alt="Icon"
@@ -57,11 +57,11 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="h-screen">
+          <div className="w-[45%] hidden xl:flex ">
             <Image
               src="/first-step-img.png"
               alt="Icon"
-              className="w-[614px] h-full object-fit-cover"
+              className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
               height={1024}
             />

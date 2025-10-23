@@ -39,7 +39,7 @@ export default function RootLayout({
         {/* <Header /> */}
         <HeaderHost/> 
         {children}
-        <Footer />
+        {/* <Footer /> */}
       </body>
     </html>
   );
