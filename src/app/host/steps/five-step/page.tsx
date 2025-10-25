@@ -22,16 +22,27 @@ export default function Home() {
                 </div>
               </div>
             </div>
-            <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
-              <div className="border-t-1 border-color-2 pt-4 text-end">
-                <button className="primary-btn min-w-[179px] flex items-center gap-5">Next <i><Image
-                  src="/chevron-arrow-white-right.svg"
-                  alt="Icon"
-                  width={7}
-                  height={11}
-                /></i> </button>
-              </div>
-            </div>
+           <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
+                        <div className="border-t-1 border-color-2 pt-4 flex justify-between items-center">
+                          <div>
+                            <button className="h-[56px] text-base px-6 rounded-[9px] bg-transparent flex items-center gap-5 transition-colors duration-300 ease-in-out hover:bg-gray-100"> <i><Image
+                              src="/chevron-arrow-black-left.svg"
+                              alt="Icon"
+                              width={7}
+                              height={11}
+                            /></i> Back</button>
+                          </div>
+          
+                          <div>
+                            <button className="primary-btn min-w-[179px] flex items-center gap-5">Next <i><Image
+                              src="/chevron-arrow-white-right.svg"
+                              alt="Icon"
+                              width={7}
+                              height={11}
+                            /></i> </button>
+                          </div>
+                        </div>
+                      </div>
           </div>
           <div className="w-[45%] hidden xl:flex ">
             <iframe className="w-full h-[calc(100vh-90px)] object-cover object-center" src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d2965.0824050173574!2d-93.63905729999999!3d41.998507000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sWebFilings%2C+University+Boulevard%2C+Ames%2C+IA!5e0!3m2!1sen!2sus!4v1390839289319" width="100%" height="100%"></iframe>
