@@ -292,14 +292,70 @@ textarea.form-control {
   background: #555;
 }
 
-
-/* Hide scrollbar for Chrome, Safari and Opera */
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
 }
 
-/* Hide scrollbar for IE, Edge and Firefox */
 .scrollbar-hide {
-  -ms-overflow-style: none;  /* IE and Edge */
-  scrollbar-width: none;     /* Firefox */
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
+
+
+/* custom radio button start */
+
+/* .custom-radio-btn {
+  display: block;
+  position: relative;
+  padding-left: 35px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+} */
+
+/* .custom-radio-btn input {
+  position: absolute;
+  opacity: 0;
+  cursor: pointer;
+} */
+
+/* .custom-radio-btn .checkmark {
+  font-size: 16px;
+  font-weight: 500; 
+  border-radius: 50%;
+  border:solid 1px #D9D7D7;
+  
+} */
+
+/* .custom-radio-btn:hover input~.checkmark {
+  background-color: #ccc;
+} */
+
+.custom-radio-btn input:checked~.checkmark {
+  background-color:#F2F2F2;
+  border:solid 1px #353535;
+}
+
+.custom-radio-btn .checkmark:after {
+  position: absolute;
+  content: "";
+  display: none;
+}
+
+.custom-radio-btn input:checked~.checkmark:after {
+  display: block;
+}
+
+/* .custom-radio-btn .checkmark:after {
+  top: 9px;
+  left: 9px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: white;
+} */
+
+/* custom radio button end */

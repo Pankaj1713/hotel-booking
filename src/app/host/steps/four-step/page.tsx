@@ -1,0 +1,192 @@
+"use client";
+import { useState } from "react";
+import Image from "next/image";
+
+export default function Listing() {
+  const [guests, setguests] = useState(1);
+  const [bedrooms, setbedrooms] = useState(1);
+  const [beds, setbeds] = useState(1);
+  const [bathrooms, setBathrooms] = useState(1);
+  const [nannies, setNannies] = useState(1);
+
+  const decrement = (setter: React.Dispatch<React.SetStateAction<number>>, value: number) => {
+    if (value > 1) setter(value - 1);
+  };
+
+  const increment = (setter: React.Dispatch<React.SetStateAction<number>>, value: number) => {
+    setter(value + 1);
+  };
+
+  return (
+    <div>
+      <div className="container mx-auto">
+        <div className="flex">
+          {/* Left Section */}
+          <div className="w-full xl:w-[55%] relative">
+            <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
+              <h2 className="text-[32px] font-bold my-8">How many guests would you like to welcome?</h2>
+
+
+              <div className="space-y-4 text-base">
+                {/* guests */}
+                <div className="flex justify-between items-center border-b-1 border-color-2 pb-4">
+                  <span className="font-medium">Number of Guests</span>
+                  <div className="flex items-center space-x-3">
+                    <button
+                      type="button"
+                      onClick={() => decrement(setguests, guests)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm block w-7 text-center">{guests}</span>
+                    <button
+                      type="button"
+                      onClick={() => increment(setguests, guests)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* bedrooms */}
+                <div className="flex justify-between items-center border-b-1 border-color-2 pb-4">
+                  <span className="font-medium">Number of Bedrooms</span>
+                  <div className="flex items-center space-x-3">
+                    <button
+                      type="button"
+                      onClick={() => decrement(setbedrooms, bedrooms)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm block w-7 text-center">{bedrooms}</span>
+                    <button
+                      type="button"
+                      onClick={() => increment(setbedrooms, bedrooms)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* beds */}
+                <div className="flex justify-between items-center border-b-1 border-color-2 pb-4">
+                  <span className="font-medium">Number of Beds</span>
+                  <div className="flex items-center space-x-3">
+                    <button
+                      type="button"
+                      onClick={() => decrement(setbeds, beds)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm block w-7 text-center">{beds}</span>
+                    <button
+                      type="button"
+                      onClick={() => increment(setbeds, beds)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Bathrooms */}
+                <div className="flex justify-between items-center border-b-1 border-color-2 pb-4">
+                  <span className="font-medium">Bathrooms</span>
+                  <div className="flex items-center space-x-3">
+                    <button
+                      type="button"
+                      onClick={() => decrement(setBathrooms, bathrooms)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm block w-7 text-center">{bathrooms}</span>
+                    <button
+                      type="button"
+                      onClick={() => increment(setBathrooms, bathrooms)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+
+                {/* Nannies/Drivers Room */}
+                <div className="flex justify-between items-center">
+                  <span className="font-medium">Nannies/Drivers Room</span>
+                  <div className="flex items-center space-x-3">
+                    <button
+                      type="button"
+                      onClick={() => decrement(setNannies, nannies)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      −
+                    </button>
+                    <span className="text-sm block w-7 text-center">{nannies}</span>
+                    <button
+                      type="button"
+                      onClick={() => increment(setNannies, nannies)}
+                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                    >
+                      +
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              {/* Private Bathrooms */}
+              <div className="mt-8">
+                <label className="text-[20px] font-bold mb-6 block">Are any of these bathrooms private?</label>
+                <div className="flex flex-col gap-3">
+                  <label className="custom-radio-btn cursor-pointer relative">
+                    <input className="absolute opacity-0" type="radio" name="private-bathroom" />
+                    <span className="h-[64px] gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
+                      Yes
+                    </span>
+                  </label>
+                  <label className="custom-radio-btn cursor-pointer relative">
+                    <input className="absolute opacity-0" type="radio" name="private-bathroom" />
+                    <span className="h-[64px] gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
+                      No
+                    </span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            {/* Bottom Buttons */}
+            <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
+              <div className="border-t border-color-2 pt-4 flex justify-between items-center">
+                <button className="h-[56px] text-base px-6 rounded-[9px] bg-transparent flex items-center gap-5 transition-colors duration-300 ease-in-out hover:bg-gray-100">
+                  <Image src="/chevron-arrow-black-left.svg" alt="Back" width={7} height={11} />
+                  Back
+                </button>
+
+                <button className="primary-btn min-w-[179px] flex items-center gap-5">
+                  Next
+                  <Image src="/chevron-arrow-white-right.svg" alt="Next" width={7} height={11} />
+                </button>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Section Image */}
+          <div className="w-[45%] hidden xl:flex">
+            <Image
+              src="/step-four-img.png"
+              alt="Step illustration"
+              className="w-full h-[calc(100vh-90px)] object-cover object-center"
+              width={614}
+              height={1024}
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
