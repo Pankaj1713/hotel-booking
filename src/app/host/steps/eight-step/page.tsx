@@ -49,7 +49,7 @@ export default function Home() {
           </div>
           <div className="w-[45%] hidden xl:flex ">
             <Image
-              src="/step-seven-img.png"
+              src="/step-eight-img.png"
               alt="Icon"
               className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
