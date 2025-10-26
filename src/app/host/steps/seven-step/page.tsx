@@ -7,7 +7,7 @@ export default function Home() {
           <div className="w-full xl:w-[55%] relative ">
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
               <h2 className="text-[32px] font-bold my-8">Add photos to your listing <span className="text-[24px] font-medium">(Choose at least 5 photos)</span> </h2>
-              <p className="mb-8 leading-5">Upload at least one photo to publish your listing. We strongly suggest adding multiple photos to attract attention to your listing. Do not include images of your stay name or contact information.</p>
+              <p className="mb-8 leading-5 light-text-color">Upload at least one photo to publish your listing. We strongly suggest adding multiple photos to attract attention to your listing. Do not include images of your stay name or contact information.</p>
 
               <div className="w-full h-[196px] border border-dashed border-color-2 rounded-[12px] relative">
                 <div className="absolute w-full h-full flex justify-center items-center">
@@ -121,7 +121,7 @@ export default function Home() {
           </div>
           <div className="w-[45%] hidden xl:flex ">
             <Image
-              src="/step-two-img.png"
+              src="/step-seven-img.png"
               alt="Icon"
               className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
