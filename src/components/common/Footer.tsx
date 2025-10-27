@@ -9,7 +9,7 @@ const Footer = () => (
           <a href="/" aria-label="Home" className="inline-flex items-center">
             <Image src="/logo.svg" alt="logo" width={168} height={52} />
           </a>
-          <p className="max-w-[150px] mt-4 mb-4">
+          <p className="max-w-[150px] my-5">
             More Comfortable. More Classy.
           </p>
           <div className="mt-4 flex gap-2">
