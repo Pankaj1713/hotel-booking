@@ -120,7 +120,7 @@ const Req = () => {
                   <div>
                       <div>
                            <a
-                              className="bg-white dark-text-color h-[56px] px-10 flex rounded-[9px] justify-center items-center transition-colors duration-300 ease-in-out hover:bg-gray-300"
+                              className="bg-white dark-text-color h-[56px] px-10 flex rounded-[9px] justify-center items-center transition-colors duration-300 ease-in-out hover:bg-gray-200"
                               href="javascript://"
                            >
                               Contact Us

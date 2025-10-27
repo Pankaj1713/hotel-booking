@@ -9,7 +9,7 @@ const booking = () => {
          <div className="container mx-auto">
             <div className="mt-8 mb-16">
                <div className="mb-4">
-                  <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                  <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
                      <Image
                         src="/chevron-arrow-black-left.svg"
                         alt="Icon"
@@ -28,7 +28,7 @@ const booking = () => {
                        <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -55,7 +55,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -82,7 +82,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -109,7 +109,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -136,7 +136,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -163,7 +163,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -190,7 +190,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">
@@ -217,7 +217,7 @@ const booking = () => {
                         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                          <div className="relative">
                            <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+                           <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                          </div>
                          <div className="p-4">
                            <div className="space-y-2">

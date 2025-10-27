@@ -14,7 +14,7 @@ const herobanner = () => (
         <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -41,7 +41,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -68,7 +68,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-red-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -95,7 +95,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -122,7 +122,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -149,7 +149,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -176,7 +176,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">
@@ -203,7 +203,7 @@ const herobanner = () => (
          <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
           <div className="relative">
             <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
-            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full" />
+            <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
           </div>
           <div className="p-4">
             <div className="space-y-2">

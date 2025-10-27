@@ -156,7 +156,7 @@ export default function ShortsFeed() {
                {/* Bottom Info */}
                <div className="absolute bottom-0 left-0 right-0 p-6 z-10">
                   <div className="flex items-center gap-3">
-                     <div className="w-[53px] h-[53px] rounded-full overflow-hidden bg-gray-300">
+                     <div className="w-[53px] h-[53px] rounded-full overflow-hidden bg-gray-200">
                         <Image
                            src={short.authorImage}
                            alt={short.author}

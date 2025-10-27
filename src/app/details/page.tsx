@@ -213,7 +213,7 @@ const Details = () => {
                      <div className="flex justify-between items-center flex-1">
                         <div>
                            <a
-                              className="bg-[#BDBDBD] dark-text-color h-[56px] px-10 flex rounded-[9px] justify-center items-center transition-colors duration-300 ease-in-out hover:bg-gray-300"
+                              className="bg-[#BDBDBD] dark-text-color h-[56px] px-10 flex rounded-[9px] justify-center items-center transition-colors duration-300 ease-in-out hover:bg-gray-200"
                               href="javascript://"
                            >
                               Message Host
@@ -716,7 +716,7 @@ const Details = () => {
                            alt="Icon"
                            width={305}
                            height={220}
-                           className="w-full"
+                          className="w-full h-[220px]"
                         />
                      </div>
                      <div className="p-4">

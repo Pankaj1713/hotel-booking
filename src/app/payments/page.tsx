@@ -11,7 +11,7 @@ const Listing = () => {
          <div className="container mx-auto">
             <div className="mt-6 mb-16">
                <div className="mb-4">
-                  <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                  <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
                      <Image
                         src="/chevron-arrow-black-left.svg"
                         alt="Icon"
@@ -70,7 +70,7 @@ const Listing = () => {
                                  <td className="text-sm light-text-color py-4">River Side View</td>
                                  <td className="text-sm light-text-color py-4">$100</td>
                                  <td className="text-sm light-text-color py-4">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
@@ -86,7 +86,7 @@ const Listing = () => {
                                  <td className="text-sm light-text-color py-4">River Side View</td>
                                  <td className="text-sm light-text-color py-4">$100</td>
                                  <td className="text-sm light-text-color py-4">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
@@ -102,7 +102,7 @@ const Listing = () => {
                                  <td className="text-sm light-text-color py-4">River Side View</td>
                                  <td className="text-sm light-text-color py-4">$100</td>
                                  <td className="text-sm light-text-color py-4">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-300" href="javscript://">
+                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"

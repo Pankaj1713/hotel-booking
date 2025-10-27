@@ -237,7 +237,7 @@ const Listing = () => {
                               alt="Icon"
                               width={305}
                               height={220}
-                              className="w-full"
+                              className="w-full h-[220px]"
                            />
                         </div>
                         <div className="p-4">
