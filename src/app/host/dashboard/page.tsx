@@ -161,21 +161,21 @@ const Listing = () => {
                <div className="border-color-2 border rounded-[9px] flex justify-between items-center">
                   <div className="overflow-x-auto w-full">
                      <table className="w-full min-w-[1200px]">
-                        <tr className="bg-[#F8F3F3]">
-                           <th className="w-[30px]"></th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">SR. NO.</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">GUEST NAME</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">LISTING NAME</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">NO OF GUESTS</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">CHECK-IN/CHECK-OUT</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">PRICE</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4 w-13">ACTION</th>
-                           <th className="w-[30px]"></th>
+                        <tr>
+                           <th className="bg-[#F8F3F3] w-[30px] rounded-tl-[9px]"></th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">SR. NO.</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">GUEST NAME</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">LISTING NAME</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">NO OF GUESTS</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">CHECK-IN/CHECK-OUT</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">PRICE</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3 w-13">ACTION</th>
+                           <th className="bg-[#F8F3F3] w-[30px] rounded-tr-[9px]"></th>
                         </tr>
                         <tr>
                            <td className="w-[30px]"></td>
-                           <td className="text-sm light-text-color py-4">01.</td>
-                           <td className="py-4">
+                           <td className="text-sm light-text-color py-3">01.</td>
+                           <td className="py-3">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/profile.png"
@@ -187,7 +187,7 @@ const Listing = () => {
                                  William Smith
                               </p>
                            </td>
-                           <td className="text-sm py-4">
+                           <td className="text-sm py-3">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/product.png"
@@ -200,10 +200,10 @@ const Listing = () => {
                               </p>
 
                            </td>
-                           <td className="text-sm py-4">1 guest</td>
-                           <td className="text-sm py-4">05/06/2020 - 06/06/2020</td>
-                           <td className="text-sm py-4">$100</td>
-                           <td className="py-4">
+                           <td className="text-sm py-3">1 guest</td>
+                           <td className="text-sm py-3">05/06/2020 - 06/06/2020</td>
+                           <td className="text-sm py-3">$100</td>
+                           <td className="py-3">
                               <div className="flex gap-2">
                                  <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                     <Image
@@ -235,8 +235,8 @@ const Listing = () => {
                         </tr>
                         <tr>
                            <td className="w-[30px]"></td>
-                           <td className="text-sm light-text-color py-4 border-t-1 border-color-2">02.</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm light-text-color py-3 border-t-1 border-color-2">02.</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/profile.png"
@@ -248,7 +248,7 @@ const Listing = () => {
                                  William Smith
                               </p>
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/product.png"
@@ -261,10 +261,10 @@ const Listing = () => {
                               </p>
 
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">1 guest</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">$100</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">1 guest</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <div className="flex gap-2">
                                  <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                     <Image
@@ -296,8 +296,8 @@ const Listing = () => {
                         </tr>
                         <tr>
                            <td className="w-[30px]"></td>
-                           <td className="text-sm light-text-color py-4 border-t-1 border-color-2">03.</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm light-text-color py-3 border-t-1 border-color-2">03.</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/profile.png"
@@ -309,7 +309,7 @@ const Listing = () => {
                                  William Smith
                               </p>
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/product.png"
@@ -322,10 +322,10 @@ const Listing = () => {
                               </p>
 
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">1 guest</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">$100</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">1 guest</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <div className="flex gap-2">
                                  <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                     <Image
@@ -381,21 +381,21 @@ const Listing = () => {
                <div className="border-color-2 border rounded-[9px] flex justify-between items-center">
                   <div className="overflow-x-auto w-full">
                      <table className="w-full min-w-[1200px]">
-                        <tr className="bg-[#F8F3F3]">
-                           <th className="w-[30px]"></th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">SR. NO.</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">GUEST NAME</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">LISTING NAME</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">NO OF GUESTS</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">CHECK-IN/CHECK-OUT</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4">PRICE</th>
-                           <th className="font-medium text-base text-start whitespace-nowrap py-4 w-13">ACTION</th>
-                           <th className="w-[30px]"></th>
+                        <tr>
+                           <th className="bg-[#F8F3F3] w-[30px] rounded-tl-[9px]"></th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">SR. NO.</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">GUEST NAME</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">LISTING NAME</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">NO OF GUESTS</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">CHECK-IN/CHECK-OUT</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3">PRICE</th>
+                           <th className="bg-[#F8F3F3] font-medium text-sm text-start whitespace-nowrap py-3 w-13">ACTION</th>
+                           <th className="bg-[#F8F3F3] w-[30px] rounded-tr-[9px]"></th>
                         </tr>
                         <tr>
                            <td className="w-[30px]"></td>
-                           <td className="text-sm light-text-color py-4">01.</td>
-                           <td className="py-4">
+                           <td className="text-sm light-text-color py-3">01.</td>
+                           <td className="py-3">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/profile.png"
@@ -407,7 +407,7 @@ const Listing = () => {
                                  William Smith
                               </p>
                            </td>
-                           <td className="text-sm py-4">
+                           <td className="text-sm py-3">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/product.png"
@@ -420,10 +420,10 @@ const Listing = () => {
                               </p>
 
                            </td>
-                           <td className="text-sm py-4">1 guest</td>
-                           <td className="text-sm py-4">05/06/2020 - 06/06/2020</td>
-                           <td className="text-sm py-4">$100</td>
-                           <td className="py-4">
+                           <td className="text-sm py-3">1 guest</td>
+                           <td className="text-sm py-3">05/06/2020 - 06/06/2020</td>
+                           <td className="text-sm py-3">$100</td>
+                           <td className="py-3">
                               <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                  <Image
                                     src="/eye-white-icon.svg"
@@ -437,8 +437,8 @@ const Listing = () => {
                         </tr>
                         <tr>
                            <td className="w-[30px]"></td>
-                           <td className="text-sm light-text-color py-4 border-t-1 border-color-2">02.</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm light-text-color py-3 border-t-1 border-color-2">02.</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/profile.png"
@@ -450,7 +450,7 @@ const Listing = () => {
                                  William Smith
                               </p>
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/product.png"
@@ -463,10 +463,10 @@ const Listing = () => {
                               </p>
 
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">1 guest</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">$100</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">1 guest</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                  <Image
                                     src="/eye-white-icon.svg"
@@ -480,8 +480,8 @@ const Listing = () => {
                         </tr>
                         <tr>
                            <td className="w-[30px]"></td>
-                           <td className="text-sm light-text-color py-4 border-t-1 border-color-2">03.</td>
-                           <td className="py-4 border-t-1 border-color-2">
+                           <td className="text-sm light-text-color py-3 border-t-1 border-color-2">03.</td>
+                           <td className="py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/profile.png"
@@ -493,7 +493,7 @@ const Listing = () => {
                                  William Smith
                               </p>
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">
+                           <td className="text-sm py-3 border-t-1 border-color-2">
                               <p className="text-sm flex items-center gap-1.5">
                                  <Image
                                     src="/product.png"
@@ -506,11 +506,11 @@ const Listing = () => {
                               </p>
 
                            </td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">1 guest</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
-                           <td className="text-sm py-4 border-t-1 border-color-2">$100</td>
-                           <td className="py-4 border-t-1 border-color-2">
-                            <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                           <td className="text-sm py-3 border-t-1 border-color-2">1 guest</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
+                           <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
+                           <td className="py-3 border-t-1 border-color-2">
+                              <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                  <Image
                                     src="/eye-white-icon.svg"
                                     alt="Icon"
