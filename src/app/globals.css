@@ -302,41 +302,9 @@ textarea.form-control {
 }
 
 
-/* custom radio button start */
-
-/* .custom-radio-btn {
-  display: block;
-  position: relative;
-  padding-left: 35px;
-  margin-bottom: 12px;
-  cursor: pointer;
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-} */
-
-/* .custom-radio-btn input {
-  position: absolute;
-  opacity: 0;
-  cursor: pointer;
-} */
-
-/* .custom-radio-btn .checkmark {
-  font-size: 16px;
-  font-weight: 500; 
-  border-radius: 50%;
-  border:solid 1px #D9D7D7;
-  
-} */
-
-/* .custom-radio-btn:hover input~.checkmark {
-  background-color: #ccc;
-} */
-
 .custom-radio-btn input:checked~.checkmark {
-  background-color:#F2F2F2;
-  border:solid 1px #353535;
+  background-color: #F2F2F2;
+  border: solid 1px #353535;
 }
 
 .custom-radio-btn .checkmark:after {
@@ -349,13 +317,21 @@ textarea.form-control {
   display: block;
 }
 
-/* .custom-radio-btn .checkmark:after {
-  top: 9px;
-  left: 9px;
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: white;
-} */
 
 /* custom radio button end */
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out;
+}
