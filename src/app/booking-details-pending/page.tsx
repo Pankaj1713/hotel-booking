@@ -144,21 +144,7 @@ const booking = () => {
                            </a>
                         </div>
                      </div>
-                     <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
-                     <div className="rounded-[20px] p-[32px] bg-[#038136] mt-10">
-                        <div className="gap-6">
-                           <div>
-                              <h4 className="flex gap-2 items-start lg:items-center text-white font-semibold text-[20px]"> <Image
-                                 src="/verified-white-icon.svg"
-                                 alt="Icon"
-                                 width={18}
-                                 height={20}
-                              />Lebanon Guarantee Assured</h4>
-                              <p className="text-white max-w-[540px] mt-3.5 leading-6">Fusce sodales lorem odio, at iaculis est vehicula quis. Etiam tempus massa odio, vitae lacinia orci blandit sed.</p>
-                           </div>
-
-                        </div>
-                     </div>
+                      
                      <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
                      <div>
                         <h5 className="text-[20px] font-bold mb-5">Ground Rules</h5>
@@ -169,46 +155,7 @@ const booking = () => {
                            <li className="text-sm light-text-color">Treat your Host’s home like your own</li>
                         </ul>
                      </div>
-                     <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
-                     <div>
-                        <h5 className="text-[20px] font-bold mb-5">Rating & Review</h5>
-                        <div className="flex gap-2.5 items-center">
-                           <Image
-                              src="/rating-star.svg"
-                              alt="Icon"
-                              width={23}
-                              height={22}
-                           />
-                           <Image
-                              src="/rating-star.svg"
-                              alt="Icon"
-                              width={23}
-                              height={22}
-                           />
-
-                           <Image
-                              src="/rating-star.svg"
-                              alt="Icon"
-                              width={23}
-                              height={22}
-                           />
-                           <Image
-                              src="/rating-star.svg"
-                              alt="Icon"
-                              width={23}
-                              height={22}
-                           />
-                           <Image
-                              src="/rating-star.svg"
-                              alt="Icon"
-                              width={23}
-                              height={22}
-                           />
-                        </div>
-                        <p className="text-sm mt-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aliquam semper arcu ligula, et tempus urna tincidunt ac. Vivamus at auctor nunc. Sed tincidunt elit eget egestas auctor.</p>
-
-
-                     </div>
+                     
                      <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
                      <div className="flex flex-col lg:flex-row gap-6 justify-between items-center">
                         <div>
@@ -219,11 +166,7 @@ const booking = () => {
                            <a onClick={() => CancelRequestShowModal(true)} className="bg-[#EA0D0D] !text-white px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-red-700" href="javascript://">Cancel Request</a>
                         </div>
                      </div>
-                     <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
-                     <div className="flex flex-col lg:flex-row gap-6 lg:gap-2 items-center">
-                        <a onClick={() => SubmitReviewShowModal(true)} className="primary-btn gap-2" href="javascript://"> <i> <Image src="/repeat-white-icon.svg" alt="Repeat" width={20} height={20} /></i> Book Again</a>
-                        <a onClick={() => RateYourStayShowModal(true)} className="bg-[#F8CD46] text-[#353535] px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-yellow-500" href="javascript://">Rate your Stay</a>
-                     </div>
+                      
 
                   </div>
                   {/* left content end */}
