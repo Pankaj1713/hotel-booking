@@ -57,7 +57,7 @@ const Req = () => {
                   {activeTab === "all" && (
                      <section>
 
-                        <div className="border-color-2 border rounded-[9px] flex justify-between items-center">
+                        <div className="border-color-2 border rounded-[9px] flex justify-between items-center overflow-hidden">
                            <div className="overflow-x-auto w-full">
                               <table className="w-full min-w-[1200px]">
                                  <tr>
