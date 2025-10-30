@@ -107,6 +107,19 @@ const reviews = () => (
         </div>
       </div>
     </div>
+
+    <div className="hidden xl:flex mt-6">
+      <div className="w-[58px] mx-auto flex justify-between">
+        <button className="w-[25px] h-[25px] rounded-full bg-[#353535] flex justify-center items-center transition-colors duration-300 ease-in-out hover:bg-[#073A56]">
+          <Image className="transform rotate-180 mr-1" src="/chevron-arrow-white-right.svg" alt="Icon" width={6} height={3} />
+        </button>
+        <button className="w-[25px] h-[25px] rounded-full bg-[#353535] flex justify-center items-center transition-colors duration-300 ease-in-out hover:bg-[#073A56]">
+          <Image className="ml-1" src="/chevron-arrow-white-right.svg" alt="Icon" width={6} height={3} />
+        </button>
+      </div>
+    </div>
+
+
   </div>
 );
 export default reviews;

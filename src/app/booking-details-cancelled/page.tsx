@@ -1,6 +1,5 @@
 "use client";
-import { useState } from "react";
-import Image from "next/image"; 
+import Image from "next/image";
 
 const booking = () => {
    return (
@@ -134,7 +133,7 @@ const booking = () => {
                            </a>
                         </div>
                      </div>
-                      
+
                      <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
                      <div>
                         <h5 className="text-[20px] font-bold mb-5">Ground Rules</h5>
@@ -145,11 +144,10 @@ const booking = () => {
                            <li className="text-sm light-text-color">Treat your Host’s home like your own</li>
                         </ul>
                      </div>
-                      
-                     <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
-                     <div className="flex flex-col lg:flex-row gap-6 lg:gap-2 items-center">
-                        <a className="primary-btn gap-2" href="javascript://"> <i> <Image src="/repeat-white-icon.svg" alt="Repeat" width={20} height={20} /></i> Book Again</a>
 
+                     <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
+                     <div>
+                        <a className="primary-btn w-full sm:w-auto gap-2" href="javascript://"> <i> <Image src="/repeat-white-icon.svg" alt="Repeat" width={20} height={20} /></i> Book Again</a>
                      </div>
 
                   </div>
@@ -178,6 +176,12 @@ const booking = () => {
                               <p className="font-bold">Total</p>
                               <p className="font-bold">$2050</p>
                            </div>
+
+                           <div className="my-4.5 border-t-1 border-color-2"></div>
+                           <div className="flex justify-between">
+                              <p className="font-bold">Refund(50%)</p>
+                              <p className="font-bold">$1025</p>
+                           </div>
                         </div>
                      </div>
                      <div className="border border-color-2 rounded-[16px] p-6 mt-6">
@@ -196,7 +200,7 @@ const booking = () => {
                   {/* right sidebar end */}
                </div>
             </div>
-         </div> 
+         </div>
 
 
       </div>

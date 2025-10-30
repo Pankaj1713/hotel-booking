@@ -4,11 +4,8 @@ import Image from "next/image";
 import RateYourStayModal from "@/components/modal/rateYourStay" 
 
 
-const booking = () => {
-   const [open, setOpen] = useState(false);
-   const [showModal, CancelRequestShowModal] = useState(false);
-   const [rateYourStayshowModal, RateYourStayShowModal] = useState(false);
-   const [submitReviewshowModal, SubmitReviewShowModal] = useState(false);
+const booking = () => { 
+   const [rateYourStayshowModal, RateYourStayShowModal] = useState(false); 
 
 
    return (
@@ -155,9 +152,9 @@ const booking = () => {
                      </div>
                       
                      <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
-                     <div className="flex flex-col lg:flex-row gap-6 lg:gap-2 items-center">
-                        <a onClick={() => SubmitReviewShowModal(true)} className="primary-btn gap-2" href="javascript://"> <i> <Image src="/repeat-white-icon.svg" alt="Repeat" width={20} height={20} /></i> Book Again</a>
-                        <a onClick={() => RateYourStayShowModal(true)} className="bg-[#F8CD46] text-[#353535] px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-yellow-500" href="javascript://">Rate your Stay</a>
+                     <div className="flex flex-col lg:flex-row gap-6 lg:gap-3 items-start xl:items-center">
+                        <a className="primary-btn w-full sm:w-auto gap-2" href="javascript://"> <i> <Image src="/repeat-white-icon.svg" alt="Repeat" width={20} height={20} /></i> Book Again</a>
+                        <a onClick={() => RateYourStayShowModal(true)} className="bg-[#F8CD46] w-full sm:w-auto text-[#353535] px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-yellow-500" href="javascript://">Rate your Stay</a>
                      </div>
 
                   </div>

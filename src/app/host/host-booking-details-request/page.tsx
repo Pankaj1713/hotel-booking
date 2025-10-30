@@ -206,18 +206,31 @@ const booking = () => {
                            </div>
                         </div>
                      </div>
-                     <div className="border border-color-2 rounded-[16px] p-6 mt-6">
-                        <div className="flex justify-center">
-                           <Image className="w-[100px] h-[100px] rounded-full" src="/profile.png" alt="Profile Pic" width={100} height={100} />
-                        </div>
-                        <div className="text-center mt-3">
-                           <h6 className="text-xl font-semibold" >Selena Doberman</h6>
-                           <p className="light-text-color text-sm font-semibold mt-1.5">5 years hosting</p>
-                        </div>
-                        <div className="mt-5">
-                           <a className="primary-btn w-full" href="javascript://">Message Host</a>
-                        </div>
-                     </div>
+                      <div className="border border-color-2 rounded-[16px] p-6 mt-6">
+                                              <div className="flex justify-center">
+                                                 <Image className="w-[100px] h-[100px] rounded-full" src="/profile.png" alt="Profile Pic" width={100} height={100} />
+                                              </div>
+                                              <div className="text-center mt-3">
+                                                 <h6 className="text-xl font-semibold flex gap-3" >Selena Doberman
+                                                    <span className="text-sm flex items-center font-normal gap-1.5">
+                                                       <i>
+                                                          <Image
+                                                             src="/rating-star.svg"
+                                                             alt="Icon"
+                                                             width={15}
+                                                             height={14}
+                                                             className="rounded-[12px]"
+                                                          />
+                                                       </i>
+                                                       <span>4.5 (150)</span>
+                                                    </span>
+                                                 </h6>
+                                                 <p className="light-text-color text-sm font-semibold mt-1.5">since 5 years</p>
+                                              </div>
+                                              <div className="mt-5">
+                                                 <a className="primary-btn w-full opacity-50 !cursor-not-allowed" href="javascript://">Message User</a>
+                                              </div>
+                                           </div>
                   </div>
                   {/* right sidebar end */}
                </div>

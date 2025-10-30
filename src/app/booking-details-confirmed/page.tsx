@@ -167,7 +167,7 @@ const booking = () => {
                      </div> 
                      <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
                      <div> 
-                           <a onClick={() => CancelRequestShowModal(true)} className="bg-[#EA0D0D] !text-white px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-red-700" href="javascript://">Cancel Request</a>
+                           <a onClick={() => CancelRequestShowModal(true)} className="bg-[#EA0D0D] w-full sm:w-auto !text-white px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-red-700" href="javascript://">Cancel Request</a>
                         
                      </div>
                      
@@ -183,6 +183,10 @@ const booking = () => {
                            <div className="flex justify-between">
                               <p>2 nights x $1000</p>
                               <p className="font-medium">$2000</p>
+                           </div>
+                            <div className="flex justify-between">
+                              <p>Lebanon Guarantee</p>
+                              <p className="font-medium">$20</p>
                            </div>
                            <div className="flex justify-between">
                               <p>Platform Fee</p>

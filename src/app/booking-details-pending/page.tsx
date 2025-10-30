@@ -157,13 +157,13 @@ const booking = () => {
                      </div>
                      
                      <div className="mt-4.5 mb-6 border-t-1 border-color-2"></div>
-                     <div className="flex flex-col lg:flex-row gap-6 justify-between items-center">
-                        <div>
+                     <div className="flex flex-col lg:flex-row gap-6 justify-between items-start xl:items-center">
+                         <div className="w-full sm:w-auto">
                            <p className="text-sm">Request cancels in</p>
                            <h5 className="text-[20px] font-bold mt-4">14h : 29m : 10s</h5>
                         </div>
-                        <div>
-                           <a onClick={() => CancelRequestShowModal(true)} className="bg-[#EA0D0D] !text-white px-8 py-4 min-w-[243px] rounded-[9px] inline-block text-center transition-colors duration-300 ease-in-out hover:bg-red-700" href="javascript://">Cancel Request</a>
+                                <div className="w-full sm:w-auto">
+                           <a onClick={() => CancelRequestShowModal(true)} className="bg-[#EA0D0D] justify-center w-full sm:w-auto !text-white px-8 py-4 min-w-[243px] rounded-[9px] inline-flex text-center transition-colors duration-300 ease-in-out hover:bg-red-700" href="javascript://">Cancel Request</a>
                         </div>
                      </div>
                       
