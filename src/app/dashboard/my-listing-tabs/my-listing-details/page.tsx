@@ -2,11 +2,11 @@
 import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check, Zap, ZapOff } from "lucide-react";
-import ListingDetailsTab from "@/app/host/my-listing-tabs/listing-details-tab/page";
-import PriceAvailabilityTab from "@/app/host/my-listing-tabs/price-availability-tab/page";
-import PoliciesRulesTab from "@/app/host/my-listing-tabs/policies-rules-tab/page";
-import ShortsTab from "@/app/host/my-listing-tabs/shorts-tab/page";
-import ReviewsTab from "@/app/host/my-listing-tabs/reviews-tab/page";
+import ListingDetailsTab from "@/app/dashboard/my-listing-tabs/listing-details-tab/page";
+import PriceAvailabilityTab from "@/app/dashboard/my-listing-tabs/price-availability-tab/page";
+import PoliciesRulesTab from "@/app/dashboard/my-listing-tabs/policies-rules-tab/page";
+import ShortsTab from "@/app/dashboard/my-listing-tabs/shorts-tab/page";
+import ReviewsTab from "@/app/dashboard/my-listing-tabs/reviews-tab/page";
 
 const Req = () => {
   const [activeListingOpen, setActiveListingOpen] = useState(false);
