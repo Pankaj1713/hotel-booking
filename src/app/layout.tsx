@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-// import Header from '../components/common/Header'
-// import HeaderHost from '../components/common/Header-host'
-import HeaderDashboard from '../components/common/Header-dashboard'
-import Footer from '../components/common/Footer'
+import Footer from "../components/common/Footer";
+import HeaderSwitcher from "@/components/common/HeaderSwitcher";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -30,15 +28,20 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossOrigin="anonymous"
+        />
         <link
           href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        {/* <Header /> */}
-        <HeaderDashboard /> 
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+      >
+        <HeaderSwitcher />
         {children}
         <Footer />
       </body>

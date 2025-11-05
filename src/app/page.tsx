@@ -1,14 +1,14 @@
 import Image from "next/image";
-import HeroSection from "@/components/home/HeroBanner"
-import ExploreSection from "@/components/home/Explore"
-import TrendingSection from "@/components/home/Trending"
-import ShortsSection from "@/components/home/Shorts"
-import VacationSection from "@/components/home/Vacation"
+import HeroSection from "@/components/home/HeroBanner";
+import ExploreSection from "@/components/home/Explore";
+import TrendingSection from "@/components/home/Trending";
+import ShortsSection from "@/components/home/Shorts";
+import VacationSection from "@/components/home/Vacation";
 import SerenitySection from "@/components/home/Serenity";
 import TrustSection from "@/components/home/Trust";
 import DownloadAppsSection from "@/components/home/DownloadApps";
 import ReviewsSection from "@/components/home/Reviews";
-import FaqSection from "@/components/home/Faq"
+import FaqSection from "@/components/home/Faq";
 export default function Home() {
   return (
     <div>
@@ -59,7 +59,6 @@ export default function Home() {
           <FaqSection />
         </div>
       </section>
-
     </div>
   );
 }

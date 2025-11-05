@@ -1,7 +1,6 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
-import LoginSignupModal from "@/components/modal/loginSignup";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -36,20 +35,26 @@ const Header = () => {
       <div className="container mx-auto">
         <div className="flex h-16 items-center justify-between">
           {/* Desktop nav */}
-          <nav className="flex items-center order-2 lg:order-1"> 
-            <a className="light-text-color text-base" href="javascript://">Help Center</a> 
+          <nav className="flex items-center order-2 lg:order-1">
+            <a className="light-text-color text-base" href="javascript://">
+              Help Center
+            </a>
           </nav>
           {/* Logo */}
-          <a href="/" aria-label="Home" className="inline-flex items-center lg:order-2">
+          <a
+            href="/"
+            aria-label="Home"
+            className="inline-flex items-center lg:order-2"
+          >
             <Image src="/logo.svg" alt="logo" width={168} height={52} />
           </a>
           {/* Right actions (desktop) */}
           <div className="hidden lg:flex items-center gap-8 lg:order-3">
-
-              <a className="primary-btn" href="javascript://">Get Started</a>
-             
-          </div> 
-        </div> 
+            <a className="primary-btn" href="javascript://">
+              Get Started
+            </a>
+          </div>
+        </div>
       </div>
     </header>
   );

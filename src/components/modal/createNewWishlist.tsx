@@ -18,7 +18,6 @@ interface ModalProps {
 export default function LoginSignupModal({ open, onClose }: ModalProps) {
   const [phone, setPhone] = useState("");
 
-
   const handleContinue = () => {
     if (!phone.trim()) {
       toast.error("Please enter your phone number");
@@ -28,56 +27,43 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
     onClose();
   };
 
-
-
   return (
-   <AnimatePresence>
-        {open && (
-          <div
-            className="modal-overlay"
-            onClick={onClose}
+    <AnimatePresence>
+      {open && (
+        <div className="modal-overlay" onClick={onClose}>
+          <motion.div
+            className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
+            variants={modalVariants}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={(e) => e.stopPropagation()}
           >
-            <motion.div
-              className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
-              variants={modalVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* <button
+            {/* <button
                 onClick={onClose}
                 className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 transition-colors cursor-pointer"
                 aria-label="Close modal"
               >
                 ×
               </button> */}
-              <h2 className="modal-heading mb-8">Create New Wishlist</h2>
-              
-              <div>
-                <div className="form-group">
-                  <input
-                    type="text"
-                    placeholder="Name your wishlist"
-                    className="form-control padding-right"
-                  />
-                  <p className="text-[12px] mt-2">14/50 characters</p>
-                </div>
-                 
-  
+            <h2 className="modal-heading mb-8">Create New Wishlist</h2>
+
+            <div>
+              <div className="form-group">
+                <input
+                  type="text"
+                  placeholder="Name your wishlist"
+                  className="form-control padding-right"
+                />
+                <p className="text-[12px] mt-2">14/50 characters</p>
               </div>
-              <div className="text-center mt-8">
-                <button 
-                  className="primary-btn min-w-[243px]"
-                >
-                 Create
-                </button>
-              </div>
-  
-  
-            </motion.div>
-          </div>
-        )}
-      </AnimatePresence>
+            </div>
+            <div className="text-center mt-8">
+              <button className="primary-btn min-w-[243px]">Create</button>
+            </div>
+          </motion.div>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }

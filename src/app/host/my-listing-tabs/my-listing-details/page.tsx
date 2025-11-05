@@ -9,243 +9,234 @@ import ShortsTab from "@/app/host/my-listing-tabs/shorts-tab/page";
 import ReviewsTab from "@/app/host/my-listing-tabs/reviews-tab/page";
 
 const Req = () => {
-   const [activeListingOpen, setActiveListingOpen] = useState(false);
-   const [instantBookingOpen, setInstantBookingOpen] = useState(false);
-   const [isActive, setIsActive] = useState(true);
-   const [instantBooking, setInstantBooking] = useState(false);
-   const [activeTab, setActiveTab] = useState("listingdetails");
+  const [activeListingOpen, setActiveListingOpen] = useState(false);
+  const [instantBookingOpen, setInstantBookingOpen] = useState(false);
+  const [isActive, setIsActive] = useState(true);
+  const [instantBooking, setInstantBooking] = useState(false);
+  const [activeTab, setActiveTab] = useState("listingdetails");
 
-   const activeRef = useRef<HTMLDivElement>(null);
-   const bookingRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<HTMLDivElement>(null);
+  const bookingRef = useRef<HTMLDivElement>(null);
 
-   // Close dropdowns when clicking outside
-   useEffect(() => {
-      const handleClickOutside = (e: MouseEvent) => {
-         if (
-            activeRef.current &&
-            !activeRef.current.contains(e.target as Node) &&
-            bookingRef.current &&
-            !bookingRef.current.contains(e.target as Node)
-         ) {
-            setActiveListingOpen(false);
-            setInstantBookingOpen(false);
-         }
-      };
-      document.addEventListener("mousedown", handleClickOutside);
-      return () => document.removeEventListener("mousedown", handleClickOutside);
-   }, []);
+  // Close dropdowns when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (
+        activeRef.current &&
+        !activeRef.current.contains(e.target as Node) &&
+        bookingRef.current &&
+        !bookingRef.current.contains(e.target as Node)
+      ) {
+        setActiveListingOpen(false);
+        setInstantBookingOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
-   return (
-      <div className="container mx-auto mt-6 mb-16">
-         <div className="flex flex-col xl:flex-row gap-8 justify-between items-start xl:items-center mb-6">
-            <h5 className="text-[24px] font-semibold flex-1">Apple Guest Stay (#23452)</h5>
+  return (
+    <div className="container mx-auto mt-6 mb-16">
+      <div className="flex flex-col xl:flex-row gap-8 justify-between items-start xl:items-center mb-6">
+        <h5 className="text-[24px] font-semibold flex-1">
+          Apple Guest Stay (#23452)
+        </h5>
 
-            <div className="flex flex-wrap gap-7 items-start sm:items-center">
+        <div className="flex flex-wrap gap-7 items-start sm:items-center">
+          {/* Active Listing Dropdown */}
+          <div className="relative" ref={activeRef}>
+            <button
+              onClick={() => setActiveListingOpen(!activeListingOpen)}
+              className="flex items-center gap-2 bg-white py-2 rounded-md  text-sm font-medium underline"
+            >
+              <span
+                className={`h-2.5 w-2.5 rounded-full  ${
+                  isActive ? "bg-[#038136] " : "bg-[#D60012]"
+                }`}
+              ></span>
+              {isActive ? "Active Listing" : "Inactive Listing"}
+              <ChevronDown className="w-4 h-4 " />
+            </button>
 
+            {activeListingOpen && (
+              <div
+                className={`absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20 transform transition-all duration-200 ease-out opacity-100 scale-100 animate-fadeIn`}
+              >
+                <div
+                  onClick={() => {
+                    setIsActive(true);
+                    setActiveListingOpen(false);
+                  }}
+                  className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#038136]"></span>
+                    <span>Mark as Active</span>
+                  </div>
+                  {isActive && <Check className="w-4.5 h-4.5" />}
+                </div>
+                <div
+                  onClick={() => {
+                    setIsActive(false);
+                    setActiveListingOpen(false);
+                  }}
+                  className="flex items-center justify-between py-4 hover:text-[#073A56]  cursor-pointer border-t-1 border-color-2"
+                >
+                  <div className="flex items-center gap-2">
+                    <span className="h-2.5 w-2.5 rounded-full bg-[#D60012]"></span>
+                    <span>Mark as Inactive</span>
+                  </div>
+                  {!isActive && <Check className="w-4.5 h-4.5" />}
+                </div>
+              </div>
+            )}
+          </div>
 
-               {/* Active Listing Dropdown */}
-               <div className="relative" ref={activeRef}>
-                  <button
-                     onClick={() => setActiveListingOpen(!activeListingOpen)}
-                     className="flex items-center gap-2 bg-white py-2 rounded-md  text-sm font-medium underline"
-                  >
-                     <span
-                        className={`h-2.5 w-2.5 rounded-full  ${isActive ? "bg-[#038136] " : "bg-[#D60012]"
-                           }`}
-                     ></span>
-                     {isActive ? "Active Listing" : "Inactive Listing"}
-                     <ChevronDown className="w-4 h-4 " />
-                  </button>
+          {/* Instant Booking Dropdown */}
+          <div className="relative" ref={bookingRef}>
+            <button
+              onClick={() => setInstantBookingOpen(!instantBookingOpen)}
+              className="flex items-center gap-2 bg-white py-2 rounded-md text-sm font-medium underline"
+            >
+              {instantBooking ? (
+                <Image
+                  src="/spark-black-icon.svg"
+                  alt="Icon"
+                  width={11}
+                  height={18}
+                />
+              ) : (
+                <Image
+                  src="/spark-black-icon2.svg"
+                  alt="Icon"
+                  width={11}
+                  height={18}
+                />
+              )}
+              {instantBooking ? "Instant Booking On" : "Instant Booking Off"}
+              <ChevronDown className="w-4 h-4" />
+            </button>
 
-                  {activeListingOpen && (
-                     <div
-                        className={`absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20 transform transition-all duration-200 ease-out opacity-100 scale-100 animate-fadeIn`}
-                     >
-                        <div
-                           onClick={() => {
-                              setIsActive(true);
-                              setActiveListingOpen(false);
-                           }}
-                           className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
-                        >
-                           <div className="flex items-center gap-2">
-                              <span className="h-2.5 w-2.5 rounded-full bg-[#038136]"></span>
-                              <span>Mark as Active</span>
-                           </div>
-                           {isActive && <Check className="w-4.5 h-4.5" />}
-                        </div>
-                        <div
-                           onClick={() => {
-                              setIsActive(false);
-                              setActiveListingOpen(false);
-                           }}
-                           className="flex items-center justify-between py-4 hover:text-[#073A56]  cursor-pointer border-t-1 border-color-2"
-                        >
-                           <div className="flex items-center gap-2">
-                              <span className="h-2.5 w-2.5 rounded-full bg-[#D60012]"></span>
-                              <span>Mark as Inactive</span>
-                           </div>
-                           {!isActive && <Check className="w-4.5 h-4.5" />}
-                        </div>
-                     </div>
-                  )}
-               </div>
+            {instantBookingOpen && (
+              <div
+                className={`absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20 transform transition-all duration-200 ease-out opacity-100 scale-100 animate-fadeIn`}
+              >
+                <div
+                  onClick={() => {
+                    setInstantBooking(true);
+                    setInstantBookingOpen(false);
+                  }}
+                  className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
+                >
+                  <div className="flex items-center gap-2">
+                    <Image
+                      src="/spark-black-icon.svg"
+                      alt="Icon"
+                      width={11}
+                      height={18}
+                    />
+                    <span>Instant Booking On</span>
+                  </div>
+                  {instantBooking && <Check className="w-4.5 h-4.5" />}
+                </div>
+                <div
+                  onClick={() => {
+                    setInstantBooking(false);
+                    setInstantBookingOpen(false);
+                  }}
+                  className="flex items-center justify-between py-4 hover:text-[#073A56]  cursor-pointer border-t-1 border-color-2"
+                >
+                  <div className="flex items-center gap-2">
+                    <Image
+                      src="/spark-black-icon2.svg"
+                      alt="Icon"
+                      width={12}
+                      height={18}
+                    />
+                    <span>Instant Booking Off</span>
+                  </div>
+                  {!instantBooking && <Check className="w-4.5 h-4.5" />}
+                </div>
+              </div>
+            )}
+          </div>
 
-               {/* Instant Booking Dropdown */}
-               <div className="relative" ref={bookingRef}>
-                  <button
-                     onClick={() => setInstantBookingOpen(!instantBookingOpen)}
-                     className="flex items-center gap-2 bg-white py-2 rounded-md text-sm font-medium underline"
-                  >
-                     {instantBooking ? (
-                        <Image
-                           src="/spark-black-icon.svg"
-                           alt="Icon"
-                           width={11}
-                           height={18}
-                        />
-                     ) : (
-                        <Image
-                           src="/spark-black-icon2.svg"
-                           alt="Icon"
-                           width={11}
-                           height={18}
-                        />
-                     )}
-                     {instantBooking ? "Instant Booking On" : "Instant Booking Off"}
-                     <ChevronDown className="w-4 h-4" />
-                  </button>
-
-                  {instantBookingOpen && (
-                     <div
-                        className={`absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20 transform transition-all duration-200 ease-out opacity-100 scale-100 animate-fadeIn`}
-                     >
-                        <div
-                           onClick={() => {
-                              setInstantBooking(true);
-                              setInstantBookingOpen(false);
-                           }}
-                           className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
-                        >
-                           <div className="flex items-center gap-2">
-                              <Image
-                                 src="/spark-black-icon.svg"
-                                 alt="Icon"
-                                 width={11}
-                                 height={18}
-                              />
-                              <span>Instant Booking On</span>
-                           </div>
-                           {instantBooking && <Check className="w-4.5 h-4.5" />}
-                        </div>
-                        <div
-                           onClick={() => {
-                              setInstantBooking(false);
-                              setInstantBookingOpen(false);
-                           }}
-                           className="flex items-center justify-between py-4 hover:text-[#073A56]  cursor-pointer border-t-1 border-color-2"
-                        >
-                           <div className="flex items-center gap-2">
-                              <Image
-                                 src="/spark-black-icon2.svg"
-                                 alt="Icon"
-                                 width={12}
-                                 height={18}
-                              />
-                              <span>Instant Booking Off</span>
-                           </div>
-                           {!instantBooking && <Check className="w-4.5 h-4.5" />}
-                        </div>
-                     </div>
-                  )}
-               </div>
-
-               <div className="w-full sm:w-auto">
-                  <a className="outline-btn w-full sm:w-auto" href="javascript://">Preview Listing</a>
-               </div>
-            </div>
-         </div>
-
-         <div>
-            {/* Tabs Header */}
-            <div className="flex flex-wrap justify-start xl:flex-row gap-3">
-               <button
-                  onClick={() => setActiveTab("listingdetails")}
-                  className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${activeTab === "listingdetails"
-                     ? "text-white bg-[#073A56]"
-                     : "light-text-color hover:text-gray-700"
-                     }`}
-               >
-                  Listing Details
-               </button>
-               <button
-                  onClick={() => setActiveTab("pricingavailability")}
-                  className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${activeTab === "pricingavailability"
-                     ? "text-white bg-[#073A56]"
-                     : "light-text-color hover:text-gray-700"
-                     }`}
-               >
-                  Pricing & Availability
-               </button>
-               <button
-                  onClick={() => setActiveTab("policiesrules")}
-                  className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${activeTab === "policiesrules"
-                     ? "text-white bg-[#073A56]"
-                     : "light-text-color hover:text-gray-700"
-                     }`}
-               >
-                  Policies & Rules
-               </button>
-               <button
-                  onClick={() => setActiveTab("shorts")}
-                  className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${activeTab === "shorts"
-                     ? "text-white bg-[#073A56]"
-                     : "light-text-color hover:text-gray-700"
-                     }`}
-               >
-                  Shorts
-               </button>
-
-               <button
-                  onClick={() => setActiveTab("reviewsratings")}
-                  className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${activeTab === "reviewsratings"
-                     ? "text-white bg-[#073A56]"
-                     : "light-text-color hover:text-gray-700"
-                     }`}
-               >
-                  Reviews Ratings
-               </button>
-
-
-            </div>
-
-
-            {/* Tabs Content */}
-            <div className="mt-6">
-               {activeTab === "listingdetails" && (
-                  <ListingDetailsTab />
-               )}
-               {activeTab === "pricingavailability" && (
-                  <PriceAvailabilityTab />
-               )}
-               {activeTab === "policiesrules" && (
-                  <PoliciesRulesTab />
-               )}
-               {activeTab === "shorts" && (
-                  <ShortsTab />
-               )}
-
-               {activeTab === "reviewsratings" && (
-                  <ReviewsTab/>
-               )}
-
-
-
-
-            </div>
-         </div>
+          <div className="w-full sm:w-auto">
+            <a className="outline-btn w-full sm:w-auto" href="javascript://">
+              Preview Listing
+            </a>
+          </div>
+        </div>
       </div>
-   );
+
+      <div>
+        {/* Tabs Header */}
+        <div className="flex flex-wrap justify-start xl:flex-row gap-3">
+          <button
+            onClick={() => setActiveTab("listingdetails")}
+            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
+              activeTab === "listingdetails"
+                ? "text-white bg-[#073A56]"
+                : "light-text-color hover:text-gray-700"
+            }`}
+          >
+            Listing Details
+          </button>
+          <button
+            onClick={() => setActiveTab("pricingavailability")}
+            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
+              activeTab === "pricingavailability"
+                ? "text-white bg-[#073A56]"
+                : "light-text-color hover:text-gray-700"
+            }`}
+          >
+            Pricing & Availability
+          </button>
+          <button
+            onClick={() => setActiveTab("policiesrules")}
+            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
+              activeTab === "policiesrules"
+                ? "text-white bg-[#073A56]"
+                : "light-text-color hover:text-gray-700"
+            }`}
+          >
+            Policies & Rules
+          </button>
+          <button
+            onClick={() => setActiveTab("shorts")}
+            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
+              activeTab === "shorts"
+                ? "text-white bg-[#073A56]"
+                : "light-text-color hover:text-gray-700"
+            }`}
+          >
+            Shorts
+          </button>
+
+          <button
+            onClick={() => setActiveTab("reviewsratings")}
+            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
+              activeTab === "reviewsratings"
+                ? "text-white bg-[#073A56]"
+                : "light-text-color hover:text-gray-700"
+            }`}
+          >
+            Reviews Ratings
+          </button>
+        </div>
+
+        {/* Tabs Content */}
+        <div className="mt-6">
+          {activeTab === "listingdetails" && <ListingDetailsTab />}
+          {activeTab === "pricingavailability" && <PriceAvailabilityTab />}
+          {activeTab === "policiesrules" && <PoliciesRulesTab />}
+          {activeTab === "shorts" && <ShortsTab />}
+
+          {activeTab === "reviewsratings" && <ReviewsTab />}
+        </div>
+      </div>
+    </div>
+  );
 };
 
 export default Req;

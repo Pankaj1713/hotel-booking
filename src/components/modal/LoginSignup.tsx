@@ -30,10 +30,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div
-          className="modal-overlay"
-          onClick={onClose}
-        >
+        <div className="modal-overlay" onClick={onClose}>
           <motion.div
             className="modal-bg  p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
             variants={modalVariants}
@@ -77,22 +74,76 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
             </div>
             <div className="flex items-center w-full my-6">
               <div className="flex-1 border-t border-color-2"></div>
-              <span className="px-6 text-base font-light light-text-color">or</span>
+              <span className="px-6 text-base font-light light-text-color">
+                or
+              </span>
               <div className="flex-1 border-t border-color-2"></div>
             </div>
 
             <div className="space-y-2">
               <div>
-                <a className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100" href="javascript://"><i className="w-[20px] text-center"><Image src="/mail-icon.svg" alt="Icon" width={18} height={15} /></i> <span>Continue with Email</span></a>
+                <a
+                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
+                  href="javascript://"
+                >
+                  <i className="w-[20px] text-center">
+                    <Image
+                      src="/mail-icon.svg"
+                      alt="Icon"
+                      width={18}
+                      height={15}
+                    />
+                  </i>{" "}
+                  <span>Continue with Email</span>
+                </a>
               </div>
               <div>
-                <a className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100" href="javascript://"><i className="w-[20px] text-center"><Image src="/g-icon.svg" alt="Icon" width={20} height={20} /></i> <span>Continue with Google</span></a>
+                <a
+                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
+                  href="javascript://"
+                >
+                  <i className="w-[20px] text-center">
+                    <Image
+                      src="/g-icon.svg"
+                      alt="Icon"
+                      width={20}
+                      height={20}
+                    />
+                  </i>{" "}
+                  <span>Continue with Google</span>
+                </a>
               </div>
               <div>
-                <a className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100" href="javascript://"><i className="w-[20px] text-center"><Image src="/fb-icon.svg" alt="Icon" width={11} height={20} /></i> <span>Continue with Facebook</span></a>
+                <a
+                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
+                  href="javascript://"
+                >
+                  <i className="w-[20px] text-center">
+                    <Image
+                      src="/fb-icon.svg"
+                      alt="Icon"
+                      width={11}
+                      height={20}
+                    />
+                  </i>{" "}
+                  <span>Continue with Facebook</span>
+                </a>
               </div>
-               <div>
-                <a className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100" href="javascript://"><i className="w-[20px] text-center"><Image src="/apple-icon.svg" alt="Icon" width={18} height={15} /></i> <span>Continue with Apple</span></a>
+              <div>
+                <a
+                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
+                  href="javascript://"
+                >
+                  <i className="w-[20px] text-center">
+                    <Image
+                      src="/apple-icon.svg"
+                      alt="Icon"
+                      width={18}
+                      height={15}
+                    />
+                  </i>{" "}
+                  <span>Continue with Apple</span>
+                </a>
               </div>
             </div>
           </motion.div>

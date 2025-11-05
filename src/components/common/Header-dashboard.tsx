@@ -1,8 +1,9 @@
 "use client";
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
-const Header = () => {
+const DashboardHeader = () => {
   const [open, setOpen] = useState(false); // mobile panel
   const [menuOpen, setMenuOpen] = useState(false); // desktop/mobile Menu dropdown
   const [accountMenuOpen, setAccountMenuOpen] = useState(false); // desktop/mobile Account dropdown
@@ -50,9 +51,15 @@ const Header = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-8">
-            <a className="light-text-color text-base" href="javascript://">Dashboard</a>
-            <a className="light-text-color text-base" href="javascript://">Inbox</a>
-            <a className="light-text-color text-base" href="javascript://">Calendar</a>
+            <Link className="light-text-color text-base" href="/host/dashboard">
+              Dashboard
+            </Link>
+            <Link className="light-text-color text-base" href="javascript://">
+              Inbox
+            </Link>
+            <Link className="light-text-color text-base" href="javascript://">
+              Calendar
+            </Link>
 
             {/* Desktop Menu dropdown */}
             <div className="relative">
@@ -67,12 +74,19 @@ const Header = () => {
               >
                 <span>Menu</span>
                 <svg
-                  className={`w-4 h-4 transition-transform ${menuOpen ? "rotate-180" : ""}`}
+                  className={`w-4 h-4 transition-transform ${
+                    menuOpen ? "rotate-180" : ""
+                  }`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </button>
 
@@ -80,25 +94,47 @@ const Header = () => {
                 ref={menuDropdownRef}
                 className={`absolute right-0 mt-2 w-[322px] rounded-[16px] shadow-[4px_0px_24px_0px_#0000001F] bg-white p-5 z-20
                   transition-all duration-300 origin-top
-                  ${menuOpen ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`}
+                  ${
+                    menuOpen
+                      ? "opacity-100 scale-100"
+                      : "opacity-0 scale-95 pointer-events-none"
+                  }`}
               >
-                <a href="javascript://" className="block pb-3 text-base">My Account</a>
-                <a href="javascript://" className="block pb-3 mb-2 text-base border-b-1 border-color">Notification</a>
-                <a href="javascript://" className="block py-3 text-base">Help Center</a>
-                <a href="javascript://" className="block py-3 text-base">Contact Us</a>
-                <a href="javascript://" className="block pt-3 mt-3 text-base border-t-1 border-color">Logout</a>
+                <Link href="/my-account" className="block pb-3 text-base">
+                  My Account
+                </Link>
+                <Link
+                  href="/notification"
+                  className="block pb-3 mb-2 text-base border-b-1 border-color"
+                >
+                  Notification
+                </Link>
+                <Link href="j/help-center" className="block py-3 text-base">
+                  Help Center
+                </Link>
+                <Link href="javascript://" className="block py-3 text-base">
+                  Contact Us
+                </Link>
+                <Link
+                  href="javascript://"
+                  className="block pt-3 mt-3 text-base border-t-1 border-color"
+                >
+                  Logout
+                </Link>
               </div>
             </div>
           </nav>
 
           {/* Logo */}
-          <a href="/" aria-label="Home" className="inline-flex items-center">
+          <Link href="/" aria-label="Home" className="inline-flex items-center">
             <Image src="/logo.svg" alt="logo" width={168} height={52} />
-          </a>
+          </Link>
 
           {/* Right actions (desktop) */}
           <div className="hidden lg:flex items-center gap-8">
-            <a className="light-text-color text-base" href="javascript://">Switch to Traveller</a>
+            <Link className="light-text-color text-base" href="javascript://">
+              Switch to Traveller
+            </Link>
 
             {/* Desktop Account dropdown */}
             <div className="relative">
@@ -111,7 +147,12 @@ const Header = () => {
                   setMenuOpen(false);
                 }}
               >
-                <Image src="/profile-ph.svg" alt="Profile" width={21} height={21} />
+                <Image
+                  src="/profile-ph.svg"
+                  alt="Profile"
+                  width={21}
+                  height={21}
+                />
                 <span>John Doe</span>
               </button>
 
@@ -119,13 +160,33 @@ const Header = () => {
                 ref={accountDropdownRef}
                 className={`absolute right-0 mt-2 w-[322px] rounded-[16px] shadow-[4px_0px_24px_0px_#0000001F] bg-white p-5 z-20
                   transition-all duration-300 origin-top
-                  ${accountMenuOpen ? "opacity-100 scale-100" : "opacity-0 scale-95 pointer-events-none"}`}
+                  ${
+                    accountMenuOpen
+                      ? "opacity-100 scale-100"
+                      : "opacity-0 scale-95 pointer-events-none"
+                  }`}
               >
-                <a href="javascript://" className="block pb-3 text-base">My Account</a>
-                <a href="javascript://" className="block pb-3 mb-2 text-base border-b-1 border-color">Notification</a>
-                <a href="javascript://" className="block py-3 text-base">Help Center</a>
-                <a href="javascript://" className="block py-3 text-base">Contact Us</a>
-                <a href="javascript://" className="block pt-3 mt-3 text-base border-t-1 border-color">Logout</a>
+                <Link href="/my-account" className="block pb-3 text-base">
+                  My Account
+                </Link>
+                <Link
+                  href="/notification"
+                  className="block pb-3 mb-2 text-base border-b-1 border-color"
+                >
+                  Notification
+                </Link>
+                <Link href="/help-center" className="block py-3 text-base">
+                  Help Center
+                </Link>
+                <Link href="javascript://" className="block py-3 text-base">
+                  Contact Us
+                </Link>
+                <Link
+                  href="javascript://"
+                  className="block pt-3 mt-3 text-base border-t-1 border-color"
+                >
+                  Logout
+                </Link>
               </div>
             </div>
           </div>
@@ -140,7 +201,9 @@ const Header = () => {
           >
             <span className="sr-only">Open menu</span>
             <svg
-              className={`h-7 w-7 transition-transform ${open ? "border-2 primary-border-color" : ""}`}
+              className={`h-7 w-7 transition-transform ${
+                open ? "border-2 primary-border-color" : ""
+              }`}
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
@@ -168,29 +231,61 @@ const Header = () => {
               >
                 <span>Menu</span>
                 <svg
-                  className={`w-4 h-4 transition-transform ${menuOpen ? "rotate-180" : ""}`}
+                  className={`w-4 h-4 transition-transform ${
+                    menuOpen ? "rotate-180" : ""
+                  }`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
-                  onClick={(e) => { e.stopPropagation(); setMenuOpen((v) => !v); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setMenuOpen((v) => !v);
+                  }}
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </button>
 
               <div
                 className={`overflow-hidden transition-all duration-300 origin-top ${
-                  menuOpen ? "max-h-40 opacity-100 scale-100" : "max-h-0 opacity-0 scale-95"
+                  menuOpen
+                    ? "max-h-40 opacity-100 scale-100"
+                    : "max-h-0 opacity-0 scale-95"
                 }`}
               >
-                <a className="block light-text-color text-base py-2" href="javascript://">Dashboard</a>
-                <a className="block light-text-color text-base py-2" href="javascript://">Inbox</a>
-                <a className="block light-text-color text-base py-2" href="javascript://">Calendar</a>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  Dashboard
+                </Link>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  Inbox
+                </Link>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  Calendar
+                </Link>
               </div>
             </div>
 
             {/* Switch to Traveller */}
-            <a className="light-text-color text-base py-2" href="javascript://">Switch to Traveller</a>
+            <Link
+              className="light-text-color text-base py-2"
+              href="javascript://"
+            >
+              Switch to Traveller
+            </Link>
 
             <div className="h-px bg-white/10 my-2 border-t border-t-[#D9D7D7]" />
 
@@ -203,26 +298,63 @@ const Header = () => {
               >
                 <span>John Doe</span>
                 <svg
-                  className={`w-4 h-4 transition-transform ${accountMenuOpen ? "rotate-180" : ""}`}
+                  className={`w-4 h-4 transition-transform ${
+                    accountMenuOpen ? "rotate-180" : ""
+                  }`}
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
-                  onClick={(e) => { e.stopPropagation(); setAccountMenuOpen((v) => !v); }}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setAccountMenuOpen((v) => !v);
+                  }}
                 >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth={2}
+                    d="M19 9l-7 7-7-7"
+                  />
                 </svg>
               </button>
 
               <div
                 className={`overflow-hidden transition-all duration-300 origin-top ${
-                  accountMenuOpen ? "max-h-52 opacity-100 scale-100" : "max-h-0 opacity-0 scale-95"
+                  accountMenuOpen
+                    ? "max-h-52 opacity-100 scale-100"
+                    : "max-h-0 opacity-0 scale-95"
                 }`}
               >
-                <a className="block light-text-color text-base py-2" href="javascript://">My Account</a>
-                <a className="block light-text-color text-base py-2" href="javascript://">Notification</a>
-                <a className="block light-text-color text-base py-2" href="javascript://">Help Center</a>
-                <a className="block light-text-color text-base py-2" href="javascript://">Contact Us</a>
-                <a className="block light-text-color text-base py-2" href="javascript://">Logout</a>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  My Account
+                </Link>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  Notification
+                </Link>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="/help-center"
+                >
+                  Help Center
+                </Link>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  Contact Us
+                </Link>
+                <Link
+                  className="block light-text-color text-base py-2"
+                  href="javascript://"
+                >
+                  Logout
+                </Link>
               </div>
             </div>
           </nav>
@@ -232,4 +364,4 @@ const Header = () => {
   );
 };
 
-export default Header;
+export default DashboardHeader;
