@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-
+import Link from "next/link"; 
 
 const req = () => {
 
@@ -22,7 +22,7 @@ const req = () => {
                   <p className="light-text-color max-w-[540px] mx-auto leading-6">The host has 24 hours to accept your request. You’ll pay now, but get a full refund if the booking isn’t confirmed.</p>
                </div>
                <div className="mt-7">
-                  <a className="primary-btn min-w-[273px]" href="javascript://">Explore Lebnon Rental</a>
+                  <Link href="/" className="primary-btn min-w-[273px]">Explore Lebnon Rental</Link>
                </div>
             </div>
          </div>

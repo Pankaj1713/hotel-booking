@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link"; 
 
 type FAQItem = {
    question: string;
@@ -72,7 +73,7 @@ const Req = () => {
                   {activeTab === "properties" && (
                      <div>
                         <div className="grid grid-cols-1  sm:grid-cols-2 xl:grid-cols-4 gap-5">
-                           <div className="card cursor-pointer">
+                           <Link href="/saved-individual" className="card cursor-pointer block">
                               <div>
                                  <Image
                                     className="rounded-[16px] w-full h-[197px] object-cover object-center"
@@ -84,8 +85,8 @@ const Req = () => {
                               </div>
                               <h4 className="text-[20px] font-semibold mt-3">Beirut</h4>
                               <p className="text-sm light-text-color mt-2">4 saved</p>
-                           </div>
-                           <div className="card cursor-pointer">
+                           </Link>
+                           <Link href="/saved-individual" className="card cursor-pointer block">
                               <div>
                                  <Image
                                     className="rounded-[16px] w-full h-[197px] object-cover object-center"
@@ -97,8 +98,8 @@ const Req = () => {
                               </div>
                               <h4 className="text-[20px] font-semibold mt-3">Beirut</h4>
                               <p className="text-sm light-text-color mt-2">4 saved</p>
-                           </div>
-                           <div className="card cursor-pointer">
+                           </Link>
+                           <Link href="/saved-individual" className="card cursor-pointer block">
                               <div>
                                  <Image
                                     className="rounded-[16px] w-full h-[197px] object-cover object-center"
@@ -110,7 +111,8 @@ const Req = () => {
                               </div>
                               <h4 className="text-[20px] font-semibold mt-3">Beirut</h4>
                               <p className="text-sm light-text-color mt-2">4 saved</p>
-                           </div>
+                           </Link>
+                           
                         </div>
                      </div>
                   )}

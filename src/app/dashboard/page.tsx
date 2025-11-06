@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 
 const Listing = () => {
   return (
@@ -168,9 +169,9 @@ const Listing = () => {
               <h2 className="text-[24px] font-bold">Today’s Booking Request</h2>
             </div>
             <div>
-              <a
+              <Link
                 className="font-semibold flex items-center gap-2 text-[#073A56]"
-                href="javascript"
+                href="/my-booking"
               >
                 <span className="underline hover:no-underline">See All</span>
                 <i>
@@ -181,7 +182,7 @@ const Listing = () => {
                     height={13}
                   />
                 </i>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="border-color-2 border rounded-[9px] flex justify-between items-center overflow-hidden">
@@ -446,9 +447,9 @@ const Listing = () => {
               <h2 className="text-[24px] font-bold">Today’s Booking</h2>
             </div>
             <div>
-              <a
+              <Link
                 className="font-semibold flex items-center gap-2 text-[#073A56]"
-                href="javascript"
+                href="/my-booking"
               >
                 <span className="underline hover:no-underline">See All</span>
                 <i>
@@ -459,7 +460,7 @@ const Listing = () => {
                     height={13}
                   />
                 </i>
-              </a>
+              </Link>
             </div>
           </div>
           <div className="border-color-2 border rounded-[9px] flex justify-between items-center overflow-hidden">

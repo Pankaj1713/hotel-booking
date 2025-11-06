@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
 
 const req = () => {
    const [activeTab, setActiveTab] = useState("pending");
@@ -77,7 +78,7 @@ const req = () => {
                                  <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
                               </div>
                               <div>
-                                 <a className="primary-btn" href="javascript://">More Details</a>
+                                 <Link className="primary-btn" href="/booking-details-pending">More Details</Link>
                               </div>
                            </div>
                         </div>
@@ -102,7 +103,7 @@ const req = () => {
                                  <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
                               </div>
                               <div>
-                                 <a className="primary-btn" href="javascript://">More Details</a>
+                                 <Link className="primary-btn" href="/booking-details-pending">More Details</Link>
                               </div>
                            </div>
                         </div>
@@ -127,7 +128,7 @@ const req = () => {
                                  <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
                               </div>
                               <div>
-                                 <a className="primary-btn" href="javascript://">More Details</a>
+                                <Link className="primary-btn" href="/booking-details-pending">More Details</Link>
                               </div>
                            </div>
                         </div>
@@ -157,7 +158,7 @@ const req = () => {
                                  <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
                               </div>
                               <div>
-                                 <a className="primary-btn" href="javascript://">More Details</a>
+                                 <Link className="primary-btn" href="/booking-details-confirmed">More Details</Link>
                               </div>
                            </div>
                         </div>
@@ -182,7 +183,7 @@ const req = () => {
                                  <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
                               </div>
                               <div>
-                                 <a className="primary-btn" href="javascript://">More Details</a>
+                               <Link className="primary-btn" href="/booking-details-confirmed">More Details</Link>
                               </div>
                            </div>
                         </div>
@@ -213,7 +214,7 @@ const req = () => {
                                  <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
                               </div>
                               <div>
-                                 <a className="primary-btn" href="javascript://">More Details</a>
+                                 <Link className="primary-btn" href="/booking-details-completed">More Details</Link>
                               </div>
                            </div>
                         </div>
@@ -223,11 +224,33 @@ const req = () => {
                   )}
 
                   {activeTab === "cancelled" && (
-                     <div className="p-6">
-                        <h2 className="text-2xl font-bold mb-4">Cancelled</h2>
-                        <p className="text-gray-600">
-                           This is the Cancelled tab content. Add your Cancelled-related components here.
-                        </p>
+                    <div className="space-y-3">
+                        {/* row start */}
+                        <div className="rounded-[16px] p-[20px] border border-color-2 space-y-3">
+                           <div className="gap-6 flex flex-col lg:flex-row items-center justify-between">
+                              <div className="flex items-center gap-2">
+                                 <Image className="rounded-[6px] w-[56px] h-[56px] " src="/product.png" alt="img" width={56} height={56} />
+                                 <p className="font-semibold">Apple Guest Stay</p>
+                              </div>
+                              <div>
+                                 <label className="text-[12px] light-text-color font-medium">BOOKING DATE</label>
+                                 <p className="font-medium mt-2">01/06/2020</p>
+                              </div>
+                              <div>
+                                 <label className="text-[12px] light-text-color font-medium">GUEST</label>
+                                 <p className="font-medium mt-2">1 guest</p>
+                              </div>
+                              <div>
+                                 <label className="text-[12px] light-text-color font-medium">CHECK-IN - CHECK-OUT</label>
+                                 <p className="font-medium mt-2">05/06/2020 - 06/06/2020</p>
+                              </div>
+                              <div>
+                                 <Link className="primary-btn" href="/booking-details-cancelled">More Details</Link>
+                              </div>
+                           </div>
+                        </div>
+                        {/* row end */} 
+                        
                      </div>
                   )}
 

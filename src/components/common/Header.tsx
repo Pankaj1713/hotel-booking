@@ -119,7 +119,7 @@ const Header = () => {
                 <Link href="javascript://" className="block py-2 text-base">
                   Inbox
                 </Link>
-                <Link href="javascript://" className="block py-2 text-base">
+                <Link href="/dashboard/my-bookings" className="block py-2 text-base">
                   My Bookings
                 </Link>
                 <Link href="/saved" className="block py-2 text-base">
@@ -230,10 +230,10 @@ const Header = () => {
                 <Link href="javascript://" className="block py-2 text-base">
                   Inbox
                 </Link>
-                <Link href="javascript://" className="block py-2 text-base">
+                <Link href="/dashboard/my-bookings" className="block py-2 text-base">
                   My Bookings
                 </Link>
-                <Link href="javascript://" className="block py-2 text-base">
+                <Link href="/saved" className="block py-2 text-base">
                   Saved
                 </Link>
                 <Link href="javascript://" className="block py-2 text-base">
