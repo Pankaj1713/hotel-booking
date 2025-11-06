@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import Button from "../ui/Button";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -65,12 +66,12 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
               />
             </div>
             <div className="text-center mt-8">
-              <button
+              <Button
                 onClick={handleContinue}
-                className="primary-btn min-w-[243px]"
+                variant="primary"
               >
                 Continue
-              </button>
+              </Button>
             </div>
             <div className="flex items-center w-full my-6">
               <div className="flex-1 border-t border-color-2"></div>

@@ -1,16 +1,34 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import Button from "@/components/ui/Button";
 
 export default function Listing() {
   const [room, setroom] = useState(1);
   const [checked, setChecked] = useState(false);
-  const decrement = (setter: React.Dispatch<React.SetStateAction<number>>, value: number) => {
+
+  const router = useRouter();
+  const decrement = (
+    setter: React.Dispatch<React.SetStateAction<number>>,
+    value: number
+  ) => {
     if (value > 1) setter(value - 1);
   };
 
-  const increment = (setter: React.Dispatch<React.SetStateAction<number>>, value: number) => {
+  const increment = (
+    setter: React.Dispatch<React.SetStateAction<number>>,
+    value: number
+  ) => {
     setter(value + 1);
+  };
+
+  const handleNext = () => {
+    router.push("/become-a-host/few-questions");
+  };
+
+  const handleBack = () => {
+    router.back();
   };
 
   return (
@@ -20,9 +38,12 @@ export default function Listing() {
           {/* Left Section */}
           <div className="w-full xl:w-[55%] relative">
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
-              <h2 className="text-[32px] font-bold mt-8 mb-6">Price your space</h2>
-              <p className="light-text-color">This will be the night rate of the room</p>
-
+              <h2 className="text-[32px] font-bold mt-8 mb-6">
+                Price your space
+              </h2>
+              <p className="light-text-color">
+                This will be the night rate of the room
+              </p>
 
               <div className="flex items-center justify-between border border-color-2 p-[24px] rounded-[16px] mt-6">
                 <button
@@ -30,22 +51,34 @@ export default function Listing() {
                   onClick={() => decrement(setroom, room)}
                   className="border-2 border-[#073A56] rounded-full w-[27px] h-[27px] flex items-center justify-center select-none cursor-pointer"
                 >
-                  <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">-</span>
+                  <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">
+                    -
+                  </span>
                 </button>
-                <span className="text-[48px] font-semibold block w-7 text-center">${room}</span>
+                <span className="text-[48px] font-semibold block w-7 text-center">
+                  ${room}
+                </span>
                 <button
                   type="button"
                   onClick={() => increment(setroom, room)}
                   className="border-2 border-[#073A56] rounded-full w-[27px] h-[27px] flex items-center justify-center select-none cursor-pointerr"
                 >
-                  <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">+</span>
+                  <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">
+                    +
+                  </span>
                 </button>
               </div>
 
-
               <p className="flex gap-2 text-sm font-medium mt-4">
-                <Image src="/info-blue-icon.svg" alt="Next" width={21} height={21} />
-                Keep in mind that places like yours in your area are usually range from $100 to $125</p>
+                <Image
+                  src="/info-blue-icon.svg"
+                  alt="Next"
+                  width={21}
+                  height={21}
+                />
+                Keep in mind that places like yours in your area are usually
+                range from $100 to $125
+              </p>
 
               <div className="bg-[#E1E7EB] flex items-center p-6 gap-2 rounded-[12px] mt-5">
                 <input
@@ -55,25 +88,43 @@ export default function Listing() {
                   onChange={() => setChecked(!checked)}
                   className="w-4 h-4 rounded border-[#353535] cursor-pointer accent-[#073A56]"
                 />
-                <label htmlFor="discount" className="flex-1 text-[#121212]">Offer a 20% discount for your first 3 room to help you get booked faster.</label>
+                <label htmlFor="discount" className="flex-1 text-[#121212]">
+                  Offer a 20% discount for your first 3 room to help you get
+                  booked faster.
+                </label>
               </div>
-
-
-
             </div>
 
             {/* Bottom Buttons */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
-                <button className="h-[56px] text-base px-6 rounded-[9px] bg-transparent flex items-center gap-5 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                  <Image src="/chevron-arrow-black-left.svg" alt="Back" width={7} height={11} />
+                <Button
+                  onClick={handleBack}
+                  variant="transparent"
+                  className="flex items-center gap-5"
+                >
+                  <Image
+                    src="/chevron-arrow-black-left.svg"
+                    alt="Back"
+                    width={7}
+                    height={11}
+                  />
                   Back
-                </button>
+                </Button>
 
-                <button className="primary-btn min-w-[179px] flex items-center gap-5">
+                <Button
+                  className="flex items-center gap-5"
+                  onClick={handleNext}
+                  variant="primary"
+                >
                   Next
-                  <Image src="/chevron-arrow-white-right.svg" alt="Next" width={7} height={11} />
-                </button>
+                  <Image
+                    src="/chevron-arrow-white-right.svg"
+                    alt="Next"
+                    width={7}
+                    height={11}
+                  />
+                </Button>
               </div>
             </div>
           </div>

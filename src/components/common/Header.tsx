@@ -9,7 +9,6 @@ const Header = () => {
   const [openModal, setOpenModal] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false); // desktop & mobile account dropdown
 
-  // Refs for dropdown and button
   const accountBtnRef = useRef<HTMLButtonElement>(null);
   const accountDropdownRef = useRef<HTMLDivElement>(null);
 
@@ -123,7 +122,7 @@ const Header = () => {
                 <Link href="javascript://" className="block py-2 text-base">
                   My Bookings
                 </Link>
-                <Link href="javascript://" className="block py-2 text-base">
+                <Link href="/saved" className="block py-2 text-base">
                   Saved
                 </Link>
                 <Link

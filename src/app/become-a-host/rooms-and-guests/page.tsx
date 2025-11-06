@@ -1,13 +1,17 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
+import Button from "@/components/ui/Button";
 
-export default function Listing() {
+export default function RoomsAndGuests() {
   const [guests, setguests] = useState(1);
   const [bedrooms, setbedrooms] = useState(1);
   const [beds, setbeds] = useState(1);
   const [bathrooms, setBathrooms] = useState(1);
   const [nannies, setNannies] = useState(1);
+
+  const router = useRouter();
 
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
@@ -21,6 +25,14 @@ export default function Listing() {
     value: number
   ) => {
     setter(value + 1);
+  };
+
+  const handleNext = () => {
+    router.push("/become-a-host/address");
+  };
+
+  const handleBack = () => {
+    router.back();
   };
 
   return (
@@ -189,7 +201,11 @@ export default function Listing() {
             {/* Bottom Buttons */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
-                <button className="h-[56px] text-base px-6 rounded-[9px] bg-transparent flex items-center gap-5 transition-colors duration-300 ease-in-out hover:bg-gray-100">
+                <Button
+                  onClick={handleBack}
+                  variant="transparent"
+                  className="flex items-center gap-5"
+                >
                   <Image
                     src="/chevron-arrow-black-left.svg"
                     alt="Back"
@@ -197,9 +213,13 @@ export default function Listing() {
                     height={11}
                   />
                   Back
-                </button>
+                </Button>
 
-                <button className="primary-btn min-w-[179px] flex items-center gap-5">
+                <Button
+                  className="flex items-center gap-5"
+                  onClick={handleNext}
+                  variant="primary"
+                >
                   Next
                   <Image
                     src="/chevron-arrow-white-right.svg"
@@ -207,7 +227,7 @@ export default function Listing() {
                     width={7}
                     height={11}
                   />
-                </button>
+                </Button>
               </div>
             </div>
           </div>

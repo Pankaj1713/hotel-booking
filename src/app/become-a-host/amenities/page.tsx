@@ -2,6 +2,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
+import { useRouter } from "next/navigation";
+import Button from "@/components/ui/Button";
 
 interface AccordionProps {
   title: string;
@@ -38,7 +40,9 @@ const Accordion = ({ title, options }: AccordionProps) => {
       {/* Expandable Section */}
       <div
         className={`grid transition-all duration-500 ease-in-out ${
-          isOpen ? "grid-rows-[1fr] opacity-100 mt-4" : "grid-rows-[0fr] opacity-0"
+          isOpen
+            ? "grid-rows-[1fr] opacity-100 mt-4"
+            : "grid-rows-[0fr] opacity-0"
         }`}
       >
         <div className="overflow-hidden">
@@ -65,7 +69,17 @@ const Accordion = ({ title, options }: AccordionProps) => {
   );
 };
 
-export default function Home() {
+export default function Amenities() {
+  const router = useRouter();
+
+  const handleNext = () => {
+    router.push("/become-a-host/property-photos");
+  };
+
+  const handleBack = () => {
+    router.back();
+  };
+
   return (
     <div>
       <div className="container mx-auto">
@@ -86,10 +100,9 @@ export default function Home() {
                     "BBQ Grill",
                     "Fire Pit",
                     "Pool Table",
-                     "Indoor Fireplace",
-                     "Outdoor Dinning Area",
-                     "Exercise Equipment",
-                     
+                    "Indoor Fireplace",
+                    "Outdoor Dinning Area",
+                    "Exercise Equipment",
                   ]}
                 />
                 <Accordion
@@ -105,9 +118,8 @@ export default function Home() {
                     "Dedicated Workspace",
                     "Outdoor Shower",
                   ]}
-                  
                 />
-                 <Accordion
+                <Accordion
                   title="Safety Items"
                   options={[
                     "Smoke Alarm",
@@ -115,33 +127,42 @@ export default function Home() {
                     "Carbon Monoxide Alarm",
                     "Fire Extinguisher",
                   ]}
-                  
                 />
               </div>
             </div>
 
             {/* Bottom Sticky Button */}
-             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
-                          <div className="border-t-1 border-color-2 pt-4 flex justify-between items-center">
-                            <div>
-                              <button className="h-[56px] text-base px-6 rounded-[9px] bg-transparent flex items-center gap-5 transition-colors duration-300 ease-in-out hover:bg-gray-100"> <i><Image
-                                src="/chevron-arrow-black-left.svg"
-                                alt="Icon"
-                                width={7}
-                                height={11}
-                              /></i> Back</button>
-                            </div>
-            
-                            <div>
-                              <button className="primary-btn min-w-[179px] flex items-center gap-5">Next <i><Image
-                                src="/chevron-arrow-white-right.svg"
-                                alt="Icon"
-                                width={7}
-                                height={11}
-                              /></i> </button>
-                            </div>
-                          </div>
-                        </div>
+            <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
+              <div className="border-t border-color-2 pt-4 flex justify-between items-center">
+                <Button
+                  onClick={handleBack}
+                  variant="transparent"
+                  className="flex items-center gap-5"
+                >
+                  <Image
+                    src="/chevron-arrow-black-left.svg"
+                    alt="Back"
+                    width={7}
+                    height={11}
+                  />
+                  Back
+                </Button>
+
+                <Button
+                  className="flex items-center gap-5"
+                  onClick={handleNext}
+                  variant="primary"
+                >
+                  Next
+                  <Image
+                    src="/chevron-arrow-white-right.svg"
+                    alt="Next"
+                    width={7}
+                    height={11}
+                  />
+                </Button>
+              </div>
+            </div>
           </div>
 
           {/* Right Side Image */}

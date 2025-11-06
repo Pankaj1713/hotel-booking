@@ -1,9 +1,10 @@
 "use client";
 
+import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 
-export default function HostStep2() {
+export default function PropertyType() {
   const router = useRouter();
 
   const handleNext = () => {
@@ -140,41 +141,34 @@ export default function HostStep2() {
               </div>
             </div>
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
-              <div className="border-t-1 border-color-2 pt-4 flex justify-between items-center">
-                <div>
-                  <button
-                    className="h-[56px] text-base px-6 rounded-[9px] bg-transparent flex items-center gap-5 transition-colors duration-300 ease-in-out hover:bg-gray-100"
-                    onClick={handleBack}
-                  >
-                    {" "}
-                    <i>
-                      <Image
-                        src="/chevron-arrow-black-left.svg"
-                        alt="Icon"
-                        width={7}
-                        height={11}
-                      />
-                    </i>{" "}
-                    Back
-                  </button>
-                </div>
+              <div className="border-t border-color-2 pt-4 flex justify-between items-center">
+                <Button
+                  onClick={handleBack}
+                  variant="transparent"
+                  className="flex items-center gap-5"
+                >
+                  <Image
+                    src="/chevron-arrow-black-left.svg"
+                    alt="Back"
+                    width={7}
+                    height={11}
+                  />
+                  Back
+                </Button>
 
-                <div>
-                  <button
-                    className="primary-btn min-w-[179px] flex items-center gap-5"
-                    onClick={handleNext}
-                  >
-                    Next{" "}
-                    <i>
-                      <Image
-                        src="/chevron-arrow-white-right.svg"
-                        alt="Icon"
-                        width={7}
-                        height={11}
-                      />
-                    </i>{" "}
-                  </button>
-                </div>
+                <Button
+                  className="flex items-center gap-5"
+                  onClick={handleNext}
+                  variant="primary"
+                >
+                  Next
+                  <Image
+                    src="/chevron-arrow-white-right.svg"
+                    alt="Next"
+                    width={7}
+                    height={11}
+                  />
+                </Button>
               </div>
             </div>
           </div>

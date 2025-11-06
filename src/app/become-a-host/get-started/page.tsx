@@ -1,8 +1,9 @@
 "use client";
 
+import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-export default function HostStep1() {
+export default function GetStarted() {
   const router = useRouter();
   const handleNext = () => {
     router.push("/become-a-host/property-type");
@@ -71,21 +72,20 @@ export default function HostStep1() {
               </div>
             </div>
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
-              <div className="border-t-1 border-color-2 pt-4 text-end">
-                <button
-                  className="primary-btn min-w-[179px] flex items-center gap-5"
+              <div className="border-t border-color-2 pt-4 text-end">
+                <Button
+                  className="flex items-center gap-5"
                   onClick={handleNext}
+                  variant="primary"
                 >
-                  Next{" "}
-                  <i>
-                    <Image
-                      src="/chevron-arrow-white-right.svg"
-                      alt="Icon"
-                      width={7}
-                      height={11}
-                    />
-                  </i>{" "}
-                </button>
+                  Next
+                  <Image
+                    src="/chevron-arrow-white-right.svg"
+                    alt="Next"
+                    width={7}
+                    height={11}
+                  />
+                </Button>
               </div>
             </div>
           </div>

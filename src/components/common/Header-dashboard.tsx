@@ -51,7 +51,7 @@ const DashboardHeader = () => {
         <div className="flex h-16 items-center justify-between">
           {/* Desktop nav */}
           <nav className="hidden lg:flex items-center gap-8">
-            <Link className="light-text-color text-base" href="/host/dashboard">
+            <Link className="light-text-color text-base" href="/dashboard">
               Dashboard
             </Link>
             <Link className="light-text-color text-base" href="javascript://">

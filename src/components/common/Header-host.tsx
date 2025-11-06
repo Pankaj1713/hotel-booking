@@ -8,14 +8,14 @@ const steps = [
   "get-started", // Step 1
   "property-type", // Step 2
   "places", // Step 3
-  "location", // Step 4
-  "floor-plan", // Step 5
+  "rooms-and-guests", // Step 4
+  "address", // Step 5
   "amenities", // Step 6
-  "photos", // Step 7
-  "title", // Step 8
-  "description", // Step 9
-  "price", // Step 10
-  "availability", // Step 11
+  "property-photos", // Step 7
+  "create-title", // Step 8
+  "pricing", // Step 9
+  "few-questions", // Step 10
+  "review", // Step 11
   "rules", // Step 12
   "review", // Step 13
   "publish", // Step 14 (if you have one)
@@ -71,7 +71,7 @@ export default function HostHeaderWithProgress() {
       </header>
 
       {/* Progress bar (below border) */}
-      <div className="w-full bg-[#e9ecef] h-[6px]">
+      <div className="w-full h-[6px]">
         <div
           className="h-full bg-[#008a2e] rounded-r-full transition-all duration-500 ease-in-out"
           style={{ width: `${percent}%` }}
