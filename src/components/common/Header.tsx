@@ -68,7 +68,10 @@ const Header = () => {
               </i>
               <span>Get the app</span>
             </Link>
-            <Link className="light-text-color text-base" href="javascript://">
+            <Link
+              className="light-text-color text-base"
+              href="/become-a-host/get-started"
+            >
               List Your property
             </Link>
 
@@ -173,7 +176,10 @@ const Header = () => {
             <Link className="light-text-color text-base" href="/about-us">
               About us
             </Link>
-            <Link className="light-text-color text-base" href="javascript://">
+            <Link
+              className="light-text-color text-base"
+              href="/become-a-host/get-started"
+            >
               List Your property
             </Link>
 

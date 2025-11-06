@@ -132,7 +132,7 @@ const DashboardHeader = () => {
 
           {/* Right actions (desktop) */}
           <div className="hidden lg:flex items-center gap-8">
-            <Link className="light-text-color text-base" href="javascript://">
+            <Link className="light-text-color text-base" href="/">
               Switch to Traveller
             </Link>
 
@@ -282,7 +282,7 @@ const DashboardHeader = () => {
             {/* Switch to Traveller */}
             <Link
               className="light-text-color text-base py-2"
-              href="javascript://"
+              href="/"
             >
               Switch to Traveller
             </Link>

@@ -1,63 +1,82 @@
 "use client";
-import { useState, useRef, useEffect } from "react";
+
 import Image from "next/image";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 
-const Header = () => {
-  const [open, setOpen] = useState(false);
-  const [showModal, setShowModal] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
+const steps = [
+  "get-started", // Step 1
+  "property-type", // Step 2
+  "places", // Step 3
+  "location", // Step 4
+  "floor-plan", // Step 5
+  "amenities", // Step 6
+  "photos", // Step 7
+  "title", // Step 8
+  "description", // Step 9
+  "price", // Step 10
+  "availability", // Step 11
+  "rules", // Step 12
+  "review", // Step 13
+  "publish", // Step 14 (if you have one)
+];
 
-  // Refs for dropdown and button
-  const accountBtnRef = useRef<HTMLButtonElement>(null);
-  const dropdownRef = useRef<HTMLDivElement>(null);
+export default function HostHeaderWithProgress() {
+  const router = useRouter();
+  const pathname = usePathname();
+  const [currentStep, setCurrentStep] = useState(1);
 
   useEffect(() => {
-    if (!accountMenuOpen) return;
+    const current = pathname?.split("/").pop();
+    const index = steps.findIndex((step) => step === current);
+    setCurrentStep(index !== -1 ? index + 1 : 1);
+  }, [pathname]);
 
-    function handleClickOutside(event: MouseEvent) {
-      const target = event.target as Node;
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(target) &&
-        accountBtnRef.current &&
-        !accountBtnRef.current.contains(target)
-      ) {
-        setAccountMenuOpen(false);
-      }
-    }
+  const totalSteps = steps.length;
+  const percent = Math.min((currentStep / totalSteps) * 100, 100);
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [accountMenuOpen]);
+  const handleSaveExit = () => {
+    router.push("/dashboard");
+  };
 
   return (
-    <header className="bg-primary sticky top-0 left-0 right-0 z-50 bg-white py-3 border-b-1 border-color-2">
-      <div className="container mx-auto">
-        <div className="flex h-16 items-center justify-between">
-          {/* Desktop nav */}
-          <nav className="flex items-center order-2 lg:order-1">
-            <a className="light-text-color text-base" href="javascript://">
+    <>
+      {/* Header */}
+      <header className="sticky top-0 left-0 right-0 bg-white z-50 border-b border-gray-200">
+        <div className="container mx-auto">
+          <div className="flex h-20 items-center justify-between">
+            {/* Left */}
+            <a
+              href="#"
+              onClick={(e) => e.preventDefault()}
+              className="text-gray-600 text-base"
+            >
               Help Center
             </a>
-          </nav>
-          {/* Logo */}
-          <a
-            href="/"
-            aria-label="Home"
-            className="inline-flex items-center lg:order-2"
-          >
-            <Image src="/logo.svg" alt="logo" width={168} height={52} />
-          </a>
-          {/* Right actions (desktop) */}
-          <div className="hidden lg:flex items-center gap-8 lg:order-3">
-            <a className="primary-btn" href="javascript://">
-              Get Started
+
+            {/* Center Logo */}
+            <a href="/" aria-label="Home" className="inline-flex items-center">
+              <Image src="/logo.svg" alt="Logo" width={168} height={52} />
             </a>
+
+            {/* Right */}
+            <button
+              onClick={handleSaveExit}
+              className="bg-[#0a2540] hover:bg-[#102c52] text-white px-6 py-2 rounded-md text-sm font-medium transition"
+            >
+              Save & Exit
+            </button>
           </div>
         </div>
-      </div>
-    </header>
-  );
-};
+      </header>
 
-export default Header;
+      {/* Progress bar (below border) */}
+      <div className="w-full bg-[#e9ecef] h-[6px]">
+        <div
+          className="h-full bg-[#008a2e] rounded-r-full transition-all duration-500 ease-in-out"
+          style={{ width: `${percent}%` }}
+        ></div>
+      </div>
+    </>
+  );
+}
