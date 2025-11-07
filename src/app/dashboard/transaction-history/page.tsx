@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 
 const Listing = () => {
 
@@ -8,14 +9,14 @@ const Listing = () => {
 
          <div className="container mx-auto">
             <div className="my-4">
-               <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
+               <Link className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="/dashboard/earnings">
                   <Image
                      src="/chevron-arrow-black-left.svg"
                      alt="Icon"
                      width={10}
                      height={17}
                   />
-               </a>
+               </Link>
             </div>
 
             <section>

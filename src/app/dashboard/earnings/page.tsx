@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
+import Link from "next/link";
 
 const Req = () => {
 
@@ -54,7 +55,7 @@ const Req = () => {
                <div className="flex justify-between items-center mb-6">
                   <div> <h2 className="text-[24px] font-bold">Payouts</h2></div>
                   <div>
-                     <a className="font-semibold flex items-center gap-2 text-[#073A56]" href="javascript">
+                     <Link className="font-semibold flex items-center gap-2 text-[#073A56]" href="/dashboard/transaction-history">
                         <span className="underline hover:no-underline">See Transaction History</span>
                         <i>
                            <Image
@@ -64,7 +65,7 @@ const Req = () => {
                               height={13}
                            />
                         </i>
-                     </a>
+                     </Link>
                   </div>
                </div>
                <div className="border-color-2 border rounded-[9px] flex justify-between items-center overflow-hidden">

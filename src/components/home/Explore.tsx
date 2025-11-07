@@ -7,7 +7,7 @@ const herobanner = () => (
         <h2 className="text-[40px] leading-[1.2]">Explore Stays on <strong className="primary-text-color block">Lebnon Rental</strong> </h2>
       </div>
       <div>
-        <Link className="outline-btn" href="/listing">Explore All <i><Image src="/arrow-right-icon2.svg" alt="Icon" width={16} height={13} /></i> </Link>
+        <Link className="outline-btn" href="/listing-all">Explore All <i><Image src="/arrow-right-icon2.svg" alt="Icon" width={16} height={13} /></i> </Link>
       </div>
     </div>
     <div className="relative">

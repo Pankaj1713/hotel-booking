@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link"; 
 import { useState } from "react";
 
 const Req = () => {
@@ -103,30 +104,30 @@ const Req = () => {
                                     <td className="text-sm py-3">$100</td>
                                     <td className="py-3">
                                        <div className="flex gap-2">
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-request">
                                              <Image
                                                 src="/eye-white-icon.svg"
                                                 alt="Icon"
                                                 width={14}
                                                 height={12}
                                              />
-                                          </a>
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#038136] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          </Link>
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#038136] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                              <Image
                                                 src="/check-white-icon.svg"
                                                 alt="Icon"
                                                 width={11}
                                                 height={8}
                                              />
-                                          </a>
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#D60012] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          </Link>
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#D60012] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                              <Image
                                                 src="/cross-icon.svg"
                                                 alt="Icon"
                                                 width={9}
                                                 height={9}
                                              />
-                                          </a>
+                                          </Link>
                                        </div>
                                     </td>
                                     <td className="w-[30px]"></td>
@@ -164,30 +165,30 @@ const Req = () => {
                                     <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                     <td className="py-3 border-t-1 border-color-2">
                                        <div className="flex gap-2">
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-request">
                                              <Image
                                                 src="/eye-white-icon.svg"
                                                 alt="Icon"
                                                 width={14}
                                                 height={12}
                                              />
-                                          </a>
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#038136] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          </Link>
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#038136] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                              <Image
                                                 src="/check-white-icon.svg"
                                                 alt="Icon"
                                                 width={11}
                                                 height={8}
                                              />
-                                          </a>
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#D60012] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          </Link>
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#D60012] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                              <Image
                                                 src="/cross-icon.svg"
                                                 alt="Icon"
                                                 width={9}
                                                 height={9}
                                              />
-                                          </a>
+                                          </Link>
                                        </div>
                                     </td>
                                     <td className="w-[30px]"></td>
@@ -225,30 +226,30 @@ const Req = () => {
                                     <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                     <td className="py-3 border-t-1 border-color-2">
                                        <div className="flex gap-2">
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-request">
                                              <Image
                                                 src="/eye-white-icon.svg"
                                                 alt="Icon"
                                                 width={14}
                                                 height={12}
                                              />
-                                          </a>
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#038136] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          </Link>
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#038136] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                              <Image
                                                 src="/check-white-icon.svg"
                                                 alt="Icon"
                                                 width={11}
                                                 height={8}
                                              />
-                                          </a>
-                                          <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#D60012] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                          </Link>
+                                          <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#D60012] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
                                              <Image
                                                 src="/cross-icon.svg"
                                                 alt="Icon"
                                                 width={9}
                                                 height={9}
                                              />
-                                          </a>
+                                          </Link>
                                        </div>
                                     </td>
                                     <td className="w-[30px]"></td>
@@ -307,14 +308,14 @@ const Req = () => {
                                  <td className="text-sm py-3">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3">$100</td>
                                  <td className="py-3">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-confirmed">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -350,14 +351,14 @@ const Req = () => {
                                  <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                  <td className="py-3 border-t-1 border-color-2">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-confirmed">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -393,14 +394,14 @@ const Req = () => {
                                  <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                  <td className="py-3 border-t-1 border-color-2">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-confirmed">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -457,14 +458,14 @@ const Req = () => {
                                  <td className="text-sm py-3">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3">$100</td>
                                  <td className="py-3">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-completed">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -500,14 +501,14 @@ const Req = () => {
                                  <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                  <td className="py-3 border-t-1 border-color-2">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-completed">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -543,14 +544,14 @@ const Req = () => {
                                  <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                  <td className="py-3 border-t-1 border-color-2">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-completed">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -608,14 +609,14 @@ const Req = () => {
                                  <td className="text-sm py-3">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3">$100</td>
                                  <td className="py-3">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-cancelled">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -651,14 +652,14 @@ const Req = () => {
                                  <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                  <td className="py-3 border-t-1 border-color-2">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-cancelled">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>
@@ -694,14 +695,14 @@ const Req = () => {
                                  <td className="text-sm py-3 border-t-1 border-color-2">05/06/2020 - 06/06/2020</td>
                                  <td className="text-sm py-3 border-t-1 border-color-2">$100</td>
                                  <td className="py-3 border-t-1 border-color-2">
-                                    <a className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="javscript://">
+                                    <Link className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] transition-colors duration-300 ease-in-out hover:bg-gray-400" href="/dashboard/host-booking-details-cancelled">
                                        <Image
                                           src="/eye-white-icon.svg"
                                           alt="Icon"
                                           width={14}
                                           height={12}
                                        />
-                                    </a>
+                                    </Link>
                                  </td>
                                  <td className="w-[30px]"></td>
                               </tr>

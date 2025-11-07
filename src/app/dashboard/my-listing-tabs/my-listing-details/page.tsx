@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link"; 
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check, Zap, ZapOff } from "lucide-react";
 import ListingDetailsTab from "@/app/dashboard/my-listing-tabs/listing-details-tab/page";
@@ -162,9 +163,9 @@ const Req = () => {
           </div>
 
           <div className="w-full sm:w-auto">
-            <a className="outline-btn w-full sm:w-auto" href="javascript://">
+            <Link className="outline-btn w-full sm:w-auto" href="/dashboard/my-listing">
               Preview Listing
-            </a>
+            </Link>
           </div>
         </div>
       </div>
