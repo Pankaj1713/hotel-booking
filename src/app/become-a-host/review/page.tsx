@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
+import Link from "next/link";
 export default function Home() {
   const router = useRouter();
 
@@ -220,7 +221,10 @@ export default function Home() {
                   <p className="primary-text-color">
                     <strong>$100</strong>/night
                   </p>
-                  <a className="flex gap-1.5 items-center" href="javascript://">
+                  <Link
+                    className="flex gap-1.5 items-center"
+                    href="/dashboard/host-details"
+                  >
                     <span className="underline hover:no-underline">
                       View Details
                     </span>{" "}
@@ -232,7 +236,7 @@ export default function Home() {
                         height={13}
                       />
                     </i>
-                  </a>
+                  </Link>
                 </div>
               </div>
             </div>
