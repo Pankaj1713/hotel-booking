@@ -60,7 +60,7 @@ const Accordion = ({ title, options }: AccordionProps) => {
   );
 };
 
-export default function fewQuestions() {
+export default function FewQuestions() {
   const router = useRouter();
 
   const handleNext = () => {

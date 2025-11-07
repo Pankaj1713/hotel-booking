@@ -18,7 +18,6 @@ const sections = [
 
 const Details = () => {
    const [activeSection, setActiveSection] = useState("photos");
-   const [open, setOpen] = useState(false);
    const [showModal, WishListShowModal] = useState(false);
    const [showFlagModal, flagShowModal] = useState(false);
 

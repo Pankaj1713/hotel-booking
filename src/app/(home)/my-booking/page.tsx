@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import Link from "next/link";
 
-const req = () => {
+const Mybookings = () => {
    const [activeTab, setActiveTab] = useState("pending");
 
    return (
@@ -261,4 +261,4 @@ const req = () => {
    );
 };
 
-export default req;
+export default Mybookings;

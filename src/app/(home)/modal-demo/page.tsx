@@ -1,6 +1,5 @@
 "use client";
 import { useState } from "react";
-import Image from "next/image";
 import LoginSignupModal from "@/components/modal/LoginSignup";
 import LoginSignupModalTwo from "@/components/modal/LoginSignupTwo";
 import CreateAcModal from "@/components/modal/createAc"
@@ -9,8 +8,7 @@ import EnterPasswordModal from "@/components/modal/enterPassword"
 import ForgotPasswordModal from "@/components/modal/forgotPassword"
 import ResetPasswordModal from "@/components/modal/resetPassword"
 
-const modaldemo = () => {
-   const [open, setOpen] = useState(false);
+const Modaldemo = () => {
    const [showModal, LoginSignupShowModal] = useState(false);
    const [showModalTwo, LoginSignupShowModalTwo] = useState(false);
    const [showModalCreateAc, createAcShowModal] = useState(false);
@@ -109,4 +107,4 @@ const modaldemo = () => {
    );
 };
 
-export default modaldemo;
+export default Modaldemo;

@@ -12,7 +12,7 @@ const MAX_PRICE = 2000;
 // Example histogram data (25 bars)
 const HISTOGRAM_DATA = [2, 7, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 12, 16, 12, 8, 4, 2, 1];
 
-const listing = () => {
+const Listing = () => {
   const [type, setType] = useState("any");
   const [min, setMin] = useState(MIN_PRICE);
   const [max, setMax] = useState(MAX_PRICE);
@@ -355,4 +355,4 @@ const listing = () => {
   );
 };
 
-export default listing;
+export default Listing;

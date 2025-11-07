@@ -27,7 +27,7 @@ const faqData: FAQItem[] = [
   }
 ];
 
-const serenity = () => {
+const Serenity = () => {
   // First answer open by default
   const [activeIndex, setActiveIndex] = useState<number | null>(0);
 
@@ -72,4 +72,4 @@ const serenity = () => {
   );
 };
 
-export default serenity;
+export default Serenity;

@@ -5,7 +5,6 @@ import { useState, useRef, useEffect } from "react";
 import DeActAcModal from "@/components/modal/deActAc"
 
 const Listing = () => {
-   const [open, setOpen] = useState(false);
    const [showModal, DeActAcShowModal] = useState(false);
    const [isOpen, setIsOpen] = useState(false);
    const dropdownRef = useRef<HTMLDivElement>(null);

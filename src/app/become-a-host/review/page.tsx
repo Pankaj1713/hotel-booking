@@ -1,5 +1,4 @@
 "use client";
-import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
@@ -129,7 +128,7 @@ export default function Home() {
                     Add a Payout Method
                   </h5>
                   <p className="light-text-color text-sm mt-0.5 pl-[45px]">
-                    You'll need to set up your payouts in order to get paid.
+                   {` You'll need to set up your payouts in order to get paid.`}
                   </p>
                   <a
                     className="text-[#073A56] mt-4 font-medium ml-[45px] underline inline-flex gap-2 items-center hover:no-underline"

@@ -17,7 +17,6 @@ const sections = [
 
 const Details = () => {
   const [activeSection, setActiveSection] = useState("photos");
-  const [open, setOpen] = useState(false);
   const [showModal, WishListShowModal] = useState(false);
 
   // Smooth scroll handler

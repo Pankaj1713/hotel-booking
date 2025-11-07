@@ -5,7 +5,7 @@ import Link from "next/link";
 import RateYourStayModal from "@/components/modal/rateYourStay" 
 
 
-const booking = () => { 
+const BookingCompleted = () => { 
    const [rateYourStayshowModal, RateYourStayShowModal] = useState(false); 
 
 
@@ -14,7 +14,7 @@ const booking = () => {
          <div className="container mx-auto">
             <div className="mt-8 mb-16">
                <div className="mb-4">
-                  <Link className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="/my-booking">
+                  <Link className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="/my-B">
                      <Image
                         src="/chevron-arrow-black-left.svg"
                         alt="Icon"
@@ -210,4 +210,4 @@ const booking = () => {
    );
 };
 
-export default booking;
+export default BookingCompleted;

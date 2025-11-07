@@ -5,8 +5,7 @@ import Link from "next/link";
 import CancelRequestModal from "@/components/modal/cancelRequest" 
 
 
-const booking = () => {
-   const [open, setOpen] = useState(false);
+const BookingConfirmed = () => {
    const [showModal, CancelRequestShowModal] = useState(false); 
 
 
@@ -227,4 +226,4 @@ const booking = () => {
    );
 };
 
-export default booking;
+export default BookingConfirmed;

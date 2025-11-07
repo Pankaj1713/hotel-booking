@@ -7,8 +7,7 @@ import RateYourStayModal from "@/components/modal/rateYourStay"
 import SubmitReviewModal from "@/components/modal/submitReview"
 
 
-const booking = () => {
-   const [open, setOpen] = useState(false);
+const BookingPending = () => {
    const [showModal, CancelRequestShowModal] = useState(false);
    const [rateYourStayshowModal, RateYourStayShowModal] = useState(false);
    const [submitReviewshowModal, SubmitReviewShowModal] = useState(false);
@@ -223,4 +222,4 @@ const booking = () => {
    );
 };
 
-export default booking;
+export default BookingPending;

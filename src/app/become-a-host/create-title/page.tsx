@@ -2,7 +2,7 @@
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-export default function Home() {
+export default function CreateTitle() {
   const router = useRouter();
 
   const handleNext = () => {
@@ -23,9 +23,9 @@ export default function Home() {
                 Create a title for your listing?
               </h2>
               <p className="mb-8 light-text-color leading-6">
-                Catch guests' attention with a listing title that highlights
+                {` Catch guest's attention with a listing title that highlights
                 what makes your place special. This can not be your business
-                name.
+                name.`}
               </p>
 
               <div>
