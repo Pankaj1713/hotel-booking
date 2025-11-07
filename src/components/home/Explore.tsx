@@ -10,7 +10,7 @@ const herobanner = () => (
         </h2>
       </div>
       <div>
-        <Link className="outline-btn" href="/listing">
+        <Link className="outline-btn" href="/listing-all">
           Explore All{" "}
           <i>
             <Image

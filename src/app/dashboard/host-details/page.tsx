@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import CreateWishlistModal from "@/components/modal/createWishlist";
 
 
@@ -60,14 +61,14 @@ const Details = () => {
       <div>
          <div className="container mx-auto">
             <div className="my-6">
-               <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
+               <Link className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="/dashboard/home-host">
                   <Image
                      src="/chevron-arrow-black-left.svg"
                      alt="Icon"
                      width={10}
                      height={17}
                   />
-               </a>
+               </Link>
             </div>
             <div className="flex justify-between gap-8 flex-col md:flex-row mb-6">
                <div>

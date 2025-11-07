@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link"; 
 import { useState, useRef, useEffect } from "react";
 import DeActAcModal from "@/components/modal/deActAc"
 
@@ -24,14 +25,14 @@ const Listing = () => {
          <div className="container mx-auto">
             <div className="mt-6 mb-16">
                <div className="mb-4">
-                  <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
+                  <Link className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="/my-account">
                      <Image
                         src="/chevron-arrow-black-left.svg"
                         alt="Icon"
                         width={10}
                         height={17}
                      />
-                  </a>
+                  </Link>
                </div>
                <div className="flex justify-between items-center">
                   <h6 className="text-[24px] font-semibold"> Personal Info</h6>
