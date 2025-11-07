@@ -109,7 +109,7 @@ const DashboardHeader = () => {
                 >
                   Notification
                 </Link>
-                <Link href="j/help-center" className="block py-3 text-base">
+                <Link href="/help-center" className="block py-3 text-base">
                   Help Center
                 </Link>
                 <Link href="javascript://" className="block py-3 text-base">

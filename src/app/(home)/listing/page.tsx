@@ -1,6 +1,7 @@
 "use client";
 import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import FilterModal from "@/components/modal/filter";
 
 
@@ -96,7 +97,7 @@ const Listing = () => {
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -109,21 +110,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -136,21 +137,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -163,21 +164,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -190,21 +191,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -217,21 +218,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -244,21 +245,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -271,21 +272,21 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
 
                            </div>
-                           <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
+                            <div className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
                               <div className="relative">
                                  <a className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]" href="javascript://"></a>
                                  <Image src="/product.png" alt="Icon" width={305} height={220} className="w-full h-[220px]" />
                               </div>
                               <div className="p-4">
                                  <div className="space-y-2">
-                                    <h4 className="text-base font-semibold cursor-pointer hover:underline">Seaside Serenity Villa</h4>
+                                    <Link href="/details" className="text-base font-semibold block cursor-pointer hover:underline">Seaside Serenity Villa</Link>
                                     <p className="flex items-center gap-1.5">
                                        <i>
                                           <Image src="/star-icon.svg" alt="Icon" width={16} height={16} />
@@ -298,12 +299,14 @@ const Listing = () => {
                                  </div>
                                  <div className="flex justify-between mt-6">
                                     <p className="primary-text-color"><strong>$100</strong>/night</p>
-                                    <a className="flex gap-1.5 items-center" href="javascript://"><span className="underline hover:no-underline">View Details</span> <i>
+                                    <Link className="flex gap-1.5 items-center" href="/details"><span className="underline hover:no-underline">View Details</span> <i>
                                        <Image src="/arrow-right-icon.svg" alt="Icon" width={16} height={13} />
-                                    </i></a>
+                                    </i></Link>
                                  </div>
                               </div>
+
                            </div>
+                         
                         </div>
                      </div>
                   </section>

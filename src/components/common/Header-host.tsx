@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
+import Link from "next/link";
 
 const steps = [
   "get-started", // Step 1
@@ -46,18 +47,17 @@ export default function HostHeaderWithProgress() {
         <div className="container mx-auto">
           <div className="flex h-20 items-center justify-between">
             {/* Left */}
-            <a
-              href="#"
-              onClick={(e) => e.preventDefault()}
+            <Link
+              href="/help-center"
               className="text-gray-600 text-base"
             >
               Help Center
-            </a>
+            </Link>
 
             {/* Center Logo */}
-            <a href="/" aria-label="Home" className="inline-flex items-center">
+            <Link href="/" aria-label="Home" className="inline-flex items-center">
               <Image src="/logo.svg" alt="Logo" width={168} height={52} />
-            </a>
+            </Link>
 
             {/* Right */}
             <button

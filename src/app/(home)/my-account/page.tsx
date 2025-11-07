@@ -1,6 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const booking = () => {
 
@@ -22,7 +23,7 @@ const booking = () => {
               </a>
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="rounded-[16px] border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
+              <Link href="personal-info" className="rounded-[16px] block border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
                <div className="flex justify-between items-center">
                  <div className="flex flex-1 items-center gap-2.5">
                   <div>
@@ -36,8 +37,9 @@ const booking = () => {
                 </div>
                </div>
                 <p className="mt-3">Provide personal details and how we can reach you.</p>
-              </div>
-              <div className="rounded-[16px] border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
+              </Link>
+
+              <Link href="/login-security" className="rounded-[16px] block border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
                <div className="flex justify-between items-center">
                  <div className="flex flex-1 items-center gap-2.5">
                   <div>
@@ -51,8 +53,9 @@ const booking = () => {
                 </div>
                </div>
                 <p className="mt-3">Update your password and secure your account</p>
-              </div>
-              <div className="rounded-[16px] border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
+              </Link>
+
+              <Link href="/notification-settings" className="rounded-[16px] block border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
                <div className="flex justify-between items-center">
                  <div className="flex flex-1 items-center gap-2.5">
                   <div>
@@ -66,8 +69,9 @@ const booking = () => {
                 </div>
                </div>
                 <p className="mt-3">Manage your email, SMS, and push notifications.</p>
-              </div>
-              <div className="rounded-[16px] border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
+              </Link>
+
+              <Link href="/payments" className="rounded-[16px] block border border-color p-8 gap-10 cursor-pointer transition-colors duration-300 ease-in-out hover:bg-gray-100">
                <div className="flex justify-between items-center">
                  <div className="flex flex-1 items-center gap-2.5">
                   <div>
@@ -81,7 +85,7 @@ const booking = () => {
                 </div>
                </div>
                 <p className="mt-3">Keep track of all your payments.</p>
-              </div>
+              </Link>
             </div>
           </section>
 

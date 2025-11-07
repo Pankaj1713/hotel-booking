@@ -1,27 +1,27 @@
-"use client";
-import { useState } from "react";
+"use client"; 
 import Image from "next/image";
+import Link from "next/link";
 const Footer = () => (
   <footer className="border-t-1 border-color-2">
     <div className="container mx-auto pt-20">
       <div className="flex flex-col xl:flex-row justify-between gap-20">
         <div className="flex flex-col sm:flex-row xl:flex-col gap-0 sm:gap-8 xl:gap-0">
-          <a href="/" aria-label="Home" className="inline-flex items-center">
+          <Link href="/" aria-label="Home" className="inline-flex items-center">
             <Image src="/logo.svg" alt="logo" width={168} height={52} />
-          </a>
+          </Link>
           <p className="max-w-[150px] my-5">
             More Comfortable. More Classy.
           </p>
           <div className="mt-4 flex gap-2">
             <div>
-              <a href="javascript://">
+              <Link href="javascript://">
                 <Image src="/app-store.png" alt="Icon" width={168} height={56} />
-              </a>
+              </Link>
             </div>
             <div>
-              <a href="javascript://">
+              <Link href="javascript://">
                 <Image src="/google-play.png" alt="Icon" width={189} height={56} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
@@ -31,12 +31,12 @@ const Footer = () => (
               <h5 className="text-lg font-semibold leading-[26px] mb-6">Property Type</h5>
             </div>
             <div className="space-y-4">
-              <a className="text-sm font-light block" href="javascript://">Hotels</a>
-              <a className="text-sm font-light block" href="javascript://">Apartments</a>
-              <a className="text-sm font-light block" href="javascript://">Villas</a>
-              <a className="text-sm font-light block" href="javascript://">Cabin</a>
-              <a className="text-sm font-light block" href="javascript://">Glamping</a>
-              <a className="text-sm font-light block" href="javascript://">Domes</a>
+              <Link className="text-sm font-light block" href="/listing">Hotels</Link>
+              <Link className="text-sm font-light block" href="/listing">Apartments</Link>
+              <Link className="text-sm font-light block" href="/listing">Villas</Link>
+              <Link className="text-sm font-light block" href="/listing">Cabin</Link>
+              <Link className="text-sm font-light block" href="/listing">Glamping</Link>
+              <Link className="text-sm font-light block" href="/listing">Domes</Link>
             </div>
           </div>
           <div>
@@ -44,10 +44,10 @@ const Footer = () => (
               <h5 className="text-lg font-semibold leading-[26px] mb-6">Company</h5>
             </div>
             <div className="space-y-4">
-              <a className="text-sm font-light block" href="javascript://">About Us</a>
-              <a className="text-sm font-light block" href="javascript://">Contact Us</a>
-              <a className="text-sm font-light block" href="javascript://">Terms of Service</a>
-              <a className="text-sm font-light block" href="javascript://">Privacy Policy</a>
+              <Link className="text-sm font-light block" href="/about-us">About Us</Link>
+              <Link className="text-sm font-light block" href="javascript://">Contact Us</Link>
+              <Link className="text-sm font-light block" href="javascript://">Terms of Service</Link>
+              <Link className="text-sm font-light block" href="javascript://">Privacy Policy</Link>
             </div>
           </div>
           <div>
@@ -63,22 +63,22 @@ const Footer = () => (
               <h5 className="text-lg font-semibold leading-[26px] mb-6">Let’s Chat</h5>
             </div>
             <div className="space-y-4">
-              <p className="text-sm font-light block">lebanonrentals123@gmail.com</p>
+              <Link href="mailto:lebanonrentals123@gmail.com"  className="text-sm font-light block hover:underline">lebanonrentals123@gmail.com</Link>
             </div>
 
             <div className="flex gap-1.5 mt-5">
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
+              <Link className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/instagram.svg" alt="Instagram" width={20} height={20} />
-              </a>
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
+              </Link>
+              <Link className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/facebook.svg" alt="facebook" width={12} height={23} />
-              </a>
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
+              </Link>
+              <Link className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/github.svg" alt="github" width={20} height={20} />
-              </a>
-              <a className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
+              </Link>
+              <Link className="flex w-[40px] h-[40px] justify-center items-center rounded-full transition-colors duration-300 ease-in-out  hover:bg-gray-200" href="javascript://">
                 <Image src="/telegram.svg" alt="telegram" width={19} height={17} />
-              </a>
+              </Link>
             </div>
           </div>
         </div>
