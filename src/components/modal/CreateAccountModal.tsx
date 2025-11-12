@@ -101,9 +101,6 @@ export default function CreateAccountModal({
 
         onClose();
         setOpenOtp(true);
-
-        // ✅ Optionally store in Redux for app state
-        // dispatch(setUser({ token }));
       }
     } catch (error: any) {
       console.error(error);
@@ -363,7 +360,7 @@ export default function CreateAccountModal({
         open={openOtp}
         onClose={() => {
           setOpenOtp(false);
-          onClose(); // Close signup modal too
+          onClose();
         }}
         countryCode={phoneData.countryCode}
         phoneNumber={phoneData.phoneNumber}

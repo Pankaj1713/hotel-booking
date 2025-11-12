@@ -1,4 +1,3 @@
-import Image from "next/image";
 import HeroSection from "@/components/home/HeroBanner";
 import ExploreSection from "@/components/home/Explore";
 import TrendingSection from "@/components/home/Trending";

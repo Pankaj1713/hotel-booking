@@ -13,6 +13,7 @@ import CreateAccountModal from "./CreateAccountModal";
 import LoginSignupWithEmailModal from "./LoginSignupWithEmailModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
+import Cookies from "js-cookie";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.92 },
@@ -46,15 +47,33 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
     const payload = {
       phoneNumber: numberWithoutCode,
-      countryCode: dialCode,
+      countryCode: `${dialCode}`,
+      loginMethod: "phoneNumber",
     };
 
     try {
       const res = await postAPI(APIS.LOGIN, payload);
+      const token = res?.value?.token;
+
+      if (token) {
+        Cookies.set("userToken", token, {
+          expires: 7,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "Strict",
+          path: "/",
+        });
+
+        // ✅ Save login method too
+        Cookies.set("loginMethod", "phoneNumber", {
+          expires: 7,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "Strict",
+          path: "/",
+        });
+      }
 
       if (res?.statusCode === 200) {
         setPhoneNumber(numberWithoutCode);
-        toast.success(`OTP sent to ${dialCode}${numberWithoutCode}`);
         setOpenOtp(true);
         onClose();
       }
@@ -108,7 +127,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                 validationSchema={validationSchema}
                 onSubmit={handleSubmit}
               >
-                {({ values, setFieldValue, errors, touched }) => (
+                {({ values, setFieldValue, errors, touched, isSubmitting }) => (
                   <Form>
                     <div className="form-group mt-4">
                       <PhoneInput
@@ -149,8 +168,12 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                     </div>
 
                     <div className="text-center">
-                      <Button type="submit" variant="primary">
-                        Continue
+                      <Button
+                        type="submit"
+                        variant="primary"
+                        disabled={isSubmitting}
+                      >
+                        {isSubmitting ? "Loading..." : "Continue"}
                       </Button>
                     </div>
                   </Form>
@@ -252,10 +275,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
         onOpenPhoneModal={() => {
           setOpenEmailModal(false);
           onClose();
-        }}
-        onContinue={(email) => {
-          setOpenEmailModal(false);
-          setOpenOtp(true);
         }}
       />
     </>
