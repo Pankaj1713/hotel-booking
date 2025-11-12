@@ -37,7 +37,6 @@ export default function ResetPasswordModal({ open, onClose }: ModalProps) {
     confirmPassword: string;
   }) => {
     toast.success("Password updated successfully!");
-    console.log("New Password:", values.password);
     onClose();
   };
 

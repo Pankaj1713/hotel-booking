@@ -7,6 +7,7 @@ import { useSelector } from "react-redux";
 import { useDispatch } from "react-redux";
 import { logout } from "@/store/slices/authSlice";
 import { useRouter } from "next/navigation";
+import { RootState } from "@/store/store";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
@@ -21,7 +22,7 @@ const Header = () => {
 
   const toggleModal = () => setOpenModal((prev) => !prev);
 
-  const token = useSelector((state: any) => state.auth.token);
+  const token = useSelector((state: RootState) => state.auth.token);
 
   // Close dropdown on outside click
   useEffect(() => {

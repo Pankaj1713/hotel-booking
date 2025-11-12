@@ -41,7 +41,6 @@ export default function OtpModal({
   const token = Cookies.get("userToken");
   const loginMethod = Cookies.get("loginMethod");
   const router = useRouter();
-  console.log({ token, loginMethod });
 
   const startTimer = () => {
     setTimer(30);
@@ -117,7 +116,7 @@ export default function OtpModal({
 
   const handleResendOtp = async () => {
     try {
-      setResending(true); // show loading state
+      setResending(true);
 
       const payload = {
         countryCode,

@@ -23,5 +23,9 @@ export const store = configureStore({
 
 export const persistor = persistStore(store);
 
-// ✅ Add this only if you want default import style:
+// ✅ Define RootState & AppDispatch types (add this 👇)
+export type RootState = ReturnType<typeof store.getState>;
+export type AppDispatch = typeof store.dispatch;
+
+// ✅ Optional: default export for provider usage
 export default store;

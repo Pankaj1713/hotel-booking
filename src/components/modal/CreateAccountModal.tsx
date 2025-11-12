@@ -26,6 +26,14 @@ interface ModalProps {
   onLoginRedirect?: () => void;
 }
 
+interface SignupFormValues {
+  name: string;
+  phone: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
 const SignupSchema = Yup.object().shape({
   name: Yup.string().required("Please enter your name"),
   phone: Yup.string()
@@ -60,7 +68,10 @@ export default function CreateAccountModal({
     phoneNumber: "",
   });
   const dispatch = useDispatch();
-  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+  const handleSubmit = async (
+    values: SignupFormValues,
+    { setSubmitting }: any
+  ) => {
     const dialCode = countryCode || "";
     const numberWithoutCode = values.phone.startsWith(dialCode)
       ? values.phone.slice(dialCode.length)
@@ -76,7 +87,6 @@ export default function CreateAccountModal({
 
     try {
       const res = await postAPI(APIS.SIGNUP, payload);
-      console.log({ res });
 
       if (res?.statusCode === 200) {
         toast.success("OTP sent successfully!");
