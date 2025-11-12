@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Providers from "../store/Provider";
 import OnlineStatusWrapper from "@/components/OfflineScreen/OnlineStatusWrapper";
+import ToastProvider from "@/components/ui/Toaster";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -38,11 +39,14 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
+
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
           <OnlineStatusWrapper>{children}</OnlineStatusWrapper>
+
+          <ToastProvider />
         </Providers>
       </body>
     </html>

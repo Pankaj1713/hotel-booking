@@ -1,14 +1,23 @@
 "use client";
 import Image from "next/image";
 import { useState } from "react";
-import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
+import { Formik, Form } from "formik";
+import * as Yup from "yup";
+import PhoneInput, { CountryData } from "react-phone-input-2";
+import "react-phone-input-2/lib/style.css";
+import { toast } from "sonner";
 import Button from "../ui/Button";
+import OtpModal from "./OtpModal";
+import CreateAccountModal from "./CreateAccountModal";
+import LoginSignupWithEmailModal from "./LoginSignupWithEmailModal";
+import { postAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
 
 const modalVariants = {
-  hidden: { opacity: 0, scale: 0.9 },
+  hidden: { opacity: 0, scale: 0.92 },
   visible: { opacity: 1, scale: 1 },
-  exit: { opacity: 0, scale: 0.9 },
+  exit: { opacity: 0, scale: 0.92 },
 };
 
 interface ModalProps {
@@ -16,140 +25,239 @@ interface ModalProps {
   onClose: () => void;
 }
 
-export default function LoginSignupModal({ open, onClose }: ModalProps) {
-  const [phone, setPhone] = useState("");
+const validationSchema = Yup.object({
+  phone: Yup.string()
+    .required("Please enter your phone number")
+    .min(8, "Phone number must be at least 8 digits"),
+});
 
-  const handleContinue = () => {
-    if (!phone.trim()) {
-      toast.error("Please enter your phone number");
-      return;
+export default function LoginSignupModal({ open, onClose }: ModalProps) {
+  const [countryCode, setCountryCode] = useState("");
+  const [phoneNumber, setPhoneNumber] = useState("");
+  const [openOtp, setOpenOtp] = useState(false);
+  const [openSignup, setOpenSignup] = useState(false);
+  const [openEmailModal, setOpenEmailModal] = useState(false);
+
+  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+    const dialCode = countryCode || "";
+    const numberWithoutCode = values.phone.startsWith(dialCode)
+      ? values.phone.slice(dialCode.length)
+      : values.phone;
+
+    const payload = {
+      phoneNumber: numberWithoutCode,
+      countryCode: dialCode,
+    };
+
+    try {
+      const res = await postAPI(APIS.LOGIN, payload);
+
+      if (res?.statusCode === 200) {
+        setPhoneNumber(numberWithoutCode);
+        toast.success(`OTP sent to ${dialCode}${numberWithoutCode}`);
+        setOpenOtp(true);
+        onClose();
+      }
+    } catch (error: any) {
+      console.error(error);
+    } finally {
+      setSubmitting(false);
     }
-    toast.success("Continue clicked!");
+  };
+
+  const handleCloseAll = () => {
     onClose();
+    setOpenOtp(false);
+    setOpenSignup(false);
   };
 
   return (
-    <AnimatePresence>
-      {open && (
-        <div className="modal-overlay" onClick={onClose}>
-          <motion.div
-            className="modal-bg  p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
-            variants={modalVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            onClick={(e) => e.stopPropagation()}
+    <>
+      {/* ✅ Main Login / Signup Modal */}
+      <AnimatePresence>
+        {open && (
+          <div
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
+            onClick={handleCloseAll}
           >
-            {/* <button
-              onClick={onClose}
-              className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 transition-colors cursor-pointer"
-              aria-label="Close modal"
+            <motion.div
+              className="modal-bg relative p-[20px] sm:p-[40px] w-[90%] max-w-[630px] rounded-[16px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.15)]"
+              variants={modalVariants}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              transition={{ duration: 0.3, ease: "easeInOut" }}
+              onClick={(e) => e.stopPropagation()}
             >
-              ×
-            </button> */}
-            <h2 className="modal-heading mb-8">Login / Sign Up</h2>
-
-            <div className="form-group">
-              <select className="form-control select-control">
-                <option>One</option>
-                <option>Two</option>
-                <option>Three</option>
-              </select>
-            </div>
-            <div className="form-group">
-              <input
-                type="text"
-                placeholder="Phone no."
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                className="form-control"
-              />
-            </div>
-            <div className="text-center mt-8">
-              <Button
-                onClick={handleContinue}
-                variant="primary"
+              {/* Close Button */}
+              <button
+                onClick={handleCloseAll}
+                className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 transition-colors cursor-pointer"
+                aria-label="Close modal"
               >
-                Continue
-              </Button>
-            </div>
-            <div className="flex items-center w-full my-6">
-              <div className="flex-1 border-t border-color-2"></div>
-              <span className="px-6 text-base font-light light-text-color">
-                or
-              </span>
-              <div className="flex-1 border-t border-color-2"></div>
-            </div>
+                ×
+              </button>
 
-            <div className="space-y-2">
-              <div>
-                <a
-                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
-                  href="javascript://"
-                >
-                  <i className="w-[20px] text-center">
-                    <Image
-                      src="/mail-icon.svg"
-                      alt="Icon"
-                      width={18}
-                      height={15}
-                    />
-                  </i>{" "}
-                  <span>Continue with Email</span>
-                </a>
+              <h2 className="modal-heading mb-8 text-center">
+                Login / Sign Up
+              </h2>
+
+              {/* ✅ Phone Login Form */}
+              <Formik
+                initialValues={{ phone: "" }}
+                validationSchema={validationSchema}
+                onSubmit={handleSubmit}
+              >
+                {({ values, setFieldValue, errors, touched }) => (
+                  <Form>
+                    <div className="form-group mt-4">
+                      <PhoneInput
+                        country={"la"}
+                        value={values.phone}
+                        onChange={(value: string, country: CountryData) => {
+                          const dialCode = country?.dialCode || "";
+                          setCountryCode(dialCode);
+                          setFieldValue("phone", value);
+                        }}
+                        inputProps={{
+                          name: "phone",
+                          required: true,
+                          autoFocus: true,
+                        }}
+                        containerClass="w-full"
+                        inputClass="!w-full !h-[56px] !pl-[60px] !rounded-[9px] !border !border-color !text-base !text-gray-700 focus:!border-black !shadow-none"
+                        buttonClass="!border-none !bg-transparent"
+                      />
+
+                      {/* Animated Error */}
+                      <div className="h-[22px] mt-1 overflow-hidden">
+                        <AnimatePresence mode="wait" initial={false}>
+                          {errors.phone && touched.phone && (
+                            <motion.div
+                              key={errors.phone}
+                              initial={{ opacity: 0, y: -5 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              exit={{ opacity: 0, y: -5 }}
+                              transition={{ duration: 0.2 }}
+                              className="text-red-500 text-sm"
+                            >
+                              {errors.phone}
+                            </motion.div>
+                          )}
+                        </AnimatePresence>
+                      </div>
+                    </div>
+
+                    <div className="text-center">
+                      <Button type="submit" variant="primary">
+                        Continue
+                      </Button>
+                    </div>
+                  </Form>
+                )}
+              </Formik>
+
+              {/* Divider */}
+              <div className="flex items-center w-full my-6">
+                <div className="flex-1 border-t border-color-2"></div>
+                <span className="px-6 text-base font-light light-text-color">
+                  or
+                </span>
+                <div className="flex-1 border-t border-color-2"></div>
               </div>
-              <div>
-                <a
-                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
-                  href="javascript://"
-                >
-                  <i className="w-[20px] text-center">
-                    <Image
-                      src="/g-icon.svg"
-                      alt="Icon"
-                      width={20}
-                      height={20}
-                    />
-                  </i>{" "}
-                  <span>Continue with Google</span>
-                </a>
+
+              {/* Social Buttons */}
+              <div className="space-y-2">
+                {[
+                  {
+                    icon: "/mail-icon.svg",
+                    text: "Continue with Email",
+                    onClick: () => {
+                      onClose();
+                      setOpenEmailModal(true);
+                    },
+                  },
+                  {
+                    icon: "/g-icon.svg",
+                    text: "Continue with Google",
+                    onClick: () => toast.info("Google login coming soon!"),
+                  },
+                  {
+                    icon: "/fb-icon.svg",
+                    text: "Continue with Facebook",
+                    onClick: () => toast.info("Facebook login coming soon!"),
+                  },
+                  {
+                    icon: "/apple-icon.svg",
+                    text: "Continue with Apple",
+                    onClick: () => toast.info("Apple login coming soon!"),
+                  },
+                ].map(({ icon, text, onClick }, idx) => (
+                  <div key={idx}>
+                    <a
+                      className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
+                      href="javascript://"
+                      onClick={onClick}
+                    >
+                      <i className="w-[20px] text-center">
+                        <Image src={icon} alt="Icon" width={20} height={20} />
+                      </i>
+                      <span>{text}</span>
+                    </a>
+                  </div>
+                ))}
               </div>
-              <div>
-                <a
-                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
-                  href="javascript://"
-                >
-                  <i className="w-[20px] text-center">
-                    <Image
-                      src="/fb-icon.svg"
-                      alt="Icon"
-                      width={11}
-                      height={20}
-                    />
-                  </i>{" "}
-                  <span>Continue with Facebook</span>
-                </a>
+
+              {/* Signup Link */}
+              <div className="text-center mt-6">
+                <p className="text-base text-gray-600">
+                  Don’t have an account?{" "}
+                  <button
+                    onClick={() => {
+                      onClose();
+                      setOpenSignup(true);
+                    }}
+                    className="text-black font-semibold underline hover:no-underline"
+                  >
+                    Sign up
+                  </button>
+                </p>
               </div>
-              <div>
-                <a
-                  className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
-                  href="javascript://"
-                >
-                  <i className="w-[20px] text-center">
-                    <Image
-                      src="/apple-icon.svg"
-                      alt="Icon"
-                      width={18}
-                      height={15}
-                    />
-                  </i>{" "}
-                  <span>Continue with Apple</span>
-                </a>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      )}
-    </AnimatePresence>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* ✅ OTP Modal */}
+      <OtpModal
+        open={openOtp}
+        onClose={() => setOpenOtp(false)}
+        countryCode={countryCode}
+        phoneNumber={phoneNumber}
+      />
+
+      {/* ✅ Signup Modal */}
+      <CreateAccountModal
+        open={openSignup}
+        onClose={() => setOpenSignup(false)}
+        onLoginRedirect={() => {
+          setOpenSignup(false);
+          onClose();
+        }}
+      />
+      {/* ✅ Email Login Modal */}
+      <LoginSignupWithEmailModal
+        open={openEmailModal}
+        onClose={() => setOpenEmailModal(false)}
+        onOpenPhoneModal={() => {
+          setOpenEmailModal(false);
+          onClose();
+        }}
+        onContinue={(email) => {
+          setOpenEmailModal(false);
+          setOpenOtp(true);
+        }}
+      />
+    </>
   );
 }

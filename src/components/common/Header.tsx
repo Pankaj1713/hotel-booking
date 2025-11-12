@@ -3,16 +3,25 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import LoginSignupModal from "../modal/LoginSignup";
+import { useSelector } from "react-redux";
+import { useDispatch } from "react-redux";
+import { logout } from "@/store/slices/authSlice";
+import { useRouter } from "next/navigation";
 
 const Header = () => {
   const [open, setOpen] = useState(false);
   const [openModal, setOpenModal] = useState(false);
-  const [accountMenuOpen, setAccountMenuOpen] = useState(false); // desktop & mobile account dropdown
+  const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
   const accountBtnRef = useRef<HTMLButtonElement>(null);
   const accountDropdownRef = useRef<HTMLDivElement>(null);
 
+  const dispatch = useDispatch();
+  const router = useRouter();
+
   const toggleModal = () => setOpenModal((prev) => !prev);
+
+  const token = useSelector((state: any) => state.auth.token);
 
   // Close dropdown on outside click
   useEffect(() => {
@@ -33,6 +42,12 @@ const Header = () => {
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [accountMenuOpen]);
+
+  const handleLogout = () => {
+    dispatch(logout());
+    router.push("/");
+    setAccountMenuOpen(false);
+  };
 
   return (
     <header className="bg-primary sticky top-0 left-0 right-0 z-50 bg-white py-3 border-b-1 border-color-2">
@@ -89,14 +104,6 @@ const Header = () => {
                   height={21}
                 />
                 <span>Account</span>
-                {/* <svg
-                  className={`w-4 h-4 transition-transform ${accountMenuOpen ? "rotate-180" : ""}`}
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg> */}
               </button>
 
               <div
@@ -109,28 +116,36 @@ const Header = () => {
                       : "opacity-0 scale-95 pointer-events-none"
                   }`}
               >
-                <Link
-                  href="javascript://"
-                  className="block pb-3 mb-3 text-base border-b-1 border-color"
-                  onClick={toggleModal}
-                >
-                  Login/Sign Up
-                </Link>
+                {!token && (
+                  <Link
+                    href="javascript://"
+                    className="block pb-3 mb-3 text-base border-b-1 border-color"
+                    onClick={toggleModal}
+                  >
+                    Login/Sign Up
+                  </Link>
+                )}
+
                 <Link href="javascript://" className="block py-2 text-base">
                   Inbox
                 </Link>
-                <Link href="/dashboard/my-bookings" className="block py-2 text-base">
+                <Link
+                  href="/dashboard/my-bookings"
+                  className="block py-2 text-base"
+                >
                   My Bookings
                 </Link>
                 <Link href="/saved" className="block py-2 text-base">
                   Saved
                 </Link>
-                <Link
-                  href="javascript://"
-                  className="block pt-3 mt-3 text-base border-t-1 border-color"
-                >
-                  Logout
-                </Link>
+                {token && (
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left pt-3 mt-3 text-base border-t-1 border-color"
+                  >
+                    Logout
+                  </button>
+                )}
               </div>
             </div>
           </div>
@@ -220,25 +235,36 @@ const Header = () => {
                     : "max-h-0 opacity-0 scale-95"
                 }`}
               >
-                <Link
-                  href="javascript://"
-                  className="block py-2 text-base"
-                  onClick={toggleModal}
-                >
-                  Login/Sign Up
-                </Link>
+                {!token && (
+                  <Link
+                    href="javascript://"
+                    className="block pb-3 mb-3 text-base border-b-1 border-color"
+                    onClick={toggleModal}
+                  >
+                    Login/Sign Up
+                  </Link>
+                )}
+
                 <Link href="javascript://" className="block py-2 text-base">
                   Inbox
                 </Link>
-                <Link href="/dashboard/my-bookings" className="block py-2 text-base">
+                <Link
+                  href="/dashboard/my-bookings"
+                  className="block py-2 text-base"
+                >
                   My Bookings
                 </Link>
                 <Link href="/saved" className="block py-2 text-base">
                   Saved
                 </Link>
-                <Link href="javascript://" className="block py-2 text-base">
-                  Logout
-                </Link>
+                {token && (
+                  <button
+                    onClick={handleLogout}
+                    className="block w-full text-left pt-3 mt-3 text-base border-t-1 border-color"
+                  >
+                    Logout
+                  </button>
+                )}
               </div>
             </div>
           </nav>
