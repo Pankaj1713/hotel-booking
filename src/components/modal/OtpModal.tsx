@@ -12,6 +12,8 @@ import Cookies from "js-cookie";
 import axios from "axios";
 import UploadDocument from "./UploadDocument";
 import { useRouter } from "next/navigation";
+import { useDispatch } from "react-redux";
+import { setUser } from "@/store/slices/authSlice";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -40,6 +42,10 @@ export default function OtpModal({
   const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
   const token = Cookies.get("userToken");
   const loginMethod = Cookies.get("loginMethod");
+  const stored = Cookies.get("phoneLoginData");
+  const parsed = stored ? JSON.parse(stored) : null;
+  const dispatch = useDispatch();
+
   const router = useRouter();
 
   const startTimer = () => {
@@ -82,32 +88,31 @@ export default function OtpModal({
 
       if (res?.data?.statusCode === 200) {
         const newToken = res?.data?.data?.token;
-        const user = res?.data?.data?.user;
 
-        // ✅ Save new token if provided
-        if (newToken) {
-          Cookies.set("userToken", newToken, {
-            expires: 7,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "Strict",
-            path: "/",
-          });
-        }
+        Cookies.remove("userToken", { path: "/" });
 
-        // ✅ Check login method
-        const loginMethod = Cookies.get("loginMethod");
+        Cookies.set("userToken", newToken, {
+          expires: 7,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "Strict",
+          path: "/",
+        });
 
-        // ✅ Close OTP modal
-        onClose();
+        Cookies.remove("loginMethod", { path: "/" });
 
         if (loginMethod === "phoneNumber") {
-          Cookies.remove("loginMethod", { path: "/" });
+          dispatch(setUser({ token: newToken, user: parsed }));
+          Cookies.remove("phoneLoginData", { path: "/" });
+          onClose();
           router.push("/");
-        } else {
-          setOpenUploadModal(true);
+          toast.success("Login Successfully!");
+          return;
         }
+
+        onClose();
+        setOpenUploadModal(true);
+        toast.success("Login Successfully!");
       }
-      toast.success("Login Successfully!");
     } catch (err: any) {
       console.error(err);
       toast.error(err?.response?.data?.message || "Something went wrong!");

@@ -4,4 +4,5 @@ export const APIS = {
   VERIFY_OTP: "/user/auth/verifyOtp",
   VERIFY_EMAIL: "/user/auth/verifyEmailAccount",
   RESEND_OTP: "/user/auth/resendOtp",
+  UPLOAD_DOCUMENT: "/user/auth/uploadDocuments",
 };

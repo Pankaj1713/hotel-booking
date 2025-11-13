@@ -67,7 +67,6 @@ export default function CreateAccountModal({
     countryCode: "",
     phoneNumber: "",
   });
-  const dispatch = useDispatch();
   const handleSubmit = async (
     values: SignupFormValues,
     { setSubmitting }: any
@@ -93,7 +92,6 @@ export default function CreateAccountModal({
 
         const token = res?.value?.token;
 
-        // ✅ Save token securely in cookies
         if (token) {
           Cookies.set("userToken", token, {
             expires: 7, // keep for 7 days
@@ -114,7 +112,6 @@ export default function CreateAccountModal({
       }
     } catch (error: any) {
       console.error(error);
-      toast.error(error?.response?.data?.message || "Something went wrong!");
     } finally {
       setSubmitting(false);
     }

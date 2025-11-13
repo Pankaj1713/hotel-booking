@@ -62,17 +62,24 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
           sameSite: "Strict",
           path: "/",
         });
+      }
 
-        // ✅ Save login method too
+      if (res?.statusCode === 200) {
+        // Save user data (full response) in cookies only for phone number login
+        Cookies.set("phoneLoginData", JSON.stringify(res.data), {
+          expires: 7,
+          secure: process.env.NODE_ENV === "production",
+          sameSite: "Strict",
+          path: "/",
+        });
+
         Cookies.set("loginMethod", "phoneNumber", {
           expires: 7,
           secure: process.env.NODE_ENV === "production",
           sameSite: "Strict",
           path: "/",
         });
-      }
 
-      if (res?.statusCode === 200) {
         setPhoneNumber(numberWithoutCode);
         setOpenOtp(true);
         onClose();

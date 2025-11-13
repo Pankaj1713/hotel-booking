@@ -175,7 +175,7 @@ export default function LoginSignupWithEmailModal({
               </div>
 
               {/* Sign up link */}
-              <div className="text-center mt-6">
+              {/* <div className="text-center mt-6">
                 <p className="text-base text-gray-600">
                   Don’t have an account?{" "}
                   <button
@@ -188,7 +188,7 @@ export default function LoginSignupWithEmailModal({
                     Sign up
                   </button>
                 </p>
-              </div>
+              </div> */}
             </motion.div>
           </div>
         )}
