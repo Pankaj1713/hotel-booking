@@ -349,6 +349,7 @@ export default function CreateAccountModal({
                               onClose();
                               onLoginRedirect?.();
                             }}
+                            type="button"
                             className="text-black font-semibold underline hover:no-underline"
                           >
                             Login
