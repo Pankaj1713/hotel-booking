@@ -11,6 +11,14 @@ import CreateAccountModal from "./CreateAccountModal";
 import EnterPasswordModal from "./EnterPasswordModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
+import {
+  loginWithApple,
+  loginWithFacebook,
+  loginWithGoogle,
+} from "@/lib/Firebase/socialAuth";
+import { socialLoginAPI } from "@/lib/Firebase/socialLoginAPI";
+import { setUser } from "@/store/slices/authSlice";
+import { useDispatch } from "react-redux";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -42,6 +50,7 @@ export default function LoginSignupWithEmailModal({
   const [isPasswordModalOpen, setIsPasswordModalOpen] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
   const [enteredEmail, setEnteredEmail] = useState("");
+  const dispatch = useDispatch();
 
   const handleSubmit = async (
     values: { email: string },
@@ -143,17 +152,78 @@ export default function LoginSignupWithEmailModal({
                   {
                     icon: "/g-icon.svg",
                     text: "Continue with Google",
-                    onClick: () => toast.info("Google login coming soon!"),
+                    onClick: async () => {
+                      try {
+                        // 1️⃣ Firebase login
+                        const firebaseUser = await loginWithGoogle();
+
+                        // 2️⃣ Hit your API
+                        const apiRes = await socialLoginAPI(
+                          firebaseUser,
+                          "google"
+                        );
+                        dispatch(
+                          setUser({
+                            token: apiRes?.data?.token?.token,
+                            user: apiRes?.data?.user,
+                          })
+                        );
+                        toast.success("Logged in with Google!");
+                        onClose();
+                      } catch (err) {
+                        toast.error("Google login failed!");
+                      }
+                    },
                   },
+
                   {
                     icon: "/fb-icon.svg",
                     text: "Continue with Facebook",
-                    onClick: () => toast.info("Facebook login coming soon!"),
+                    onClick: async () => {
+                      try {
+                        const firebaseUser = await loginWithFacebook();
+                        const apiRes = await socialLoginAPI(
+                          firebaseUser,
+                          "facebook"
+                        );
+
+                        dispatch(
+                          setUser({
+                            token: apiRes?.data?.token?.token,
+                            user: apiRes?.data?.user,
+                          })
+                        );
+                        toast.success("Logged in with Facebook!");
+                        onClose();
+                      } catch (err) {
+                        toast.error("Facebook login failed!");
+                      }
+                    },
                   },
+
                   {
                     icon: "/apple-icon.svg",
                     text: "Continue with Apple",
-                    onClick: () => toast.info("Apple login coming soon!"),
+                    onClick: async () => {
+                      try {
+                        const firebaseUser = await loginWithApple();
+                        const apiRes = await socialLoginAPI(
+                          firebaseUser,
+                          "apple"
+                        );
+
+                        dispatch(
+                          setUser({
+                            token: apiRes?.data?.token?.token,
+                            user: apiRes?.data?.user,
+                          })
+                        );
+                        toast.success("Logged in with Apple!");
+                        onClose();
+                      } catch (err) {
+                        toast.error("Apple login failed!");
+                      }
+                    },
                   },
                 ].map(({ icon, text, onClick }, idx) => (
                   <div key={idx}>

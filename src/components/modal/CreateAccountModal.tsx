@@ -9,8 +9,6 @@ import Button from "../ui/Button";
 import PhoneInput, { CountryData } from "react-phone-input-2";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
-import { useDispatch } from "react-redux";
-import { setUser } from "@/store/slices/authSlice";
 import OtpModal from "./OtpModal";
 import Cookies from "js-cookie";
 
