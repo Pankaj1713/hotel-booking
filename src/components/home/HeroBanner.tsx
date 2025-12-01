@@ -2,188 +2,333 @@
 
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { useState, useRef, useEffect } from "react";
-import { DayPicker } from "react-day-picker";
-import type { DateRange } from "react-day-picker";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { format } from "date-fns";
-import "react-day-picker/dist/style.css";
+import Calendar from "../ui/Calendar";
+import { motion, useScroll, useTransform } from "framer-motion";
+import Button from "../ui/Button";
+import GooglePlacesInput from "../ui/GooglePlacesInput";
 
 const HeroBanner = () => {
-  const router = useRouter();
-  const [dateRange, setDateRange] = useState<DateRange | undefined>();
   const [showCalendar, setShowCalendar] = useState<
     "checkin" | "checkout" | null
   >(null);
+  const [showGuests, setShowGuests] = useState(false);
+  const [destination, setDestination] = useState("");
+  const [isCompact, setIsCompact] = useState(false);
 
-  const checkInRef = useRef<HTMLDivElement | null>(null);
-  const checkOutRef = useRef<HTMLDivElement | null>(null);
+  const isMobile = typeof window !== "undefined" && window.innerWidth < 768;
 
-  const handleSearch = () => {
-    router.push("/listing");
-  };
+  const [dates, setDates] = useState({
+    checkIn: null as Date | null,
+    checkOut: null as Date | null,
+  });
 
-  const today = new Date();
+  const [guests, setGuests] = useState({
+    rooms: 1,
+    adults: 1,
+    children: 0,
+  });
 
-  // ✅ Close calendar when clicking outside
+  const router = useRouter();
+  const checkInRef = useRef<HTMLDivElement>(null);
+  const checkOutRef = useRef<HTMLDivElement>(null);
+  const guestsRef = useRef<HTMLDivElement>(null);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  const { scrollY } = useScroll();
+
+  const SHRINK_START = 300;
+  const SHRINK_END = 480;
+
+  const scale = useTransform(scrollY, [SHRINK_START, SHRINK_END], [1, 0.85]);
+  const translateY = useTransform(
+    scrollY,
+    [SHRINK_START, SHRINK_END],
+    [0, -20]
+  );
+
+  const animatedScale = isMobile ? 1 : scale;
+  const animatedY = isMobile ? 0 : translateY;
+
+  const formatDate = (d: Date | null) => (d ? format(d, "MMM dd") : "");
+
+  const handleDateSelect = useCallback(
+    (date: Date) => {
+      let { checkIn, checkOut } = dates;
+
+      if (!checkIn || (checkIn && checkOut)) {
+        setDates({ checkIn: date, checkOut: null });
+        return false;
+      }
+
+      if (date < checkIn) {
+        setDates({ checkIn: date, checkOut: null });
+        return false;
+      }
+
+      setDates({ checkIn, checkOut: date });
+      return true;
+    },
+    [dates]
+  );
+
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        checkInRef.current &&
-        !checkInRef.current.contains(event.target as Node) &&
-        checkOutRef.current &&
-        !checkOutRef.current.contains(event.target as Node)
-      ) {
-        setShowCalendar(null);
+    const handleScroll = () => {
+      const triggerPoint = 50;
+
+      if (window.scrollY > triggerPoint && !isCompact) {
+        setIsCompact(true);
+      } else if (window.scrollY <= triggerPoint && isCompact) {
+        setIsCompact(false);
       }
     };
 
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [isCompact]);
 
-  return (
-    <section className="relative">
-      <Image
-        src="/hero-banner.png"
-        alt="Hero Banner"
-        width={1920}
-        height={800}
-        priority
-        className="w-full h-[508px] object-cover rounded-bl-[30px] rounded-br-[30px]"
-        sizes="100vw"
-      />
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const isGuestsBtn = (e.target as HTMLElement).closest(
+        ".guest-control-button"
+      );
 
-      <div className="absolute left-0 right-0 top-60 z-10 px-8">
-        <h2 className="font-bold text-white text-center text-[44px]">
-          Stay the Way You Imagine
-        </h2>
+      if (!isGuestsBtn && !guestsRef.current?.contains(e.target as Node)) {
+        setShowGuests(false);
+      }
+    };
+
+    if (showGuests) document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [showGuests]);
+
+  const handleSearch = () => {
+    const query = {
+      destination,
+      checkIn: dates.checkIn ? dates.checkIn.toISOString() : "",
+      checkOut: dates.checkOut ? dates.checkOut.toISOString() : "",
+      rooms: guests.rooms,
+      adults: guests.adults,
+      children: guests.children,
+    };
+
+    const params = new URLSearchParams(query as any).toString();
+
+    router.push(`/listing?${params}`);
+  };
+
+  const CounterRow = ({
+    label,
+    value,
+    min,
+    subLabel,
+    onChange,
+  }: {
+    label: string;
+    value: number;
+    min: number;
+    subLabel?: string;
+    onChange: (v: number) => void;
+  }) => (
+    <div className="flex justify-between items-center py-3">
+      <div className="flex flex-col">
+        <span className="font-semibold text-base">{label}</span>
+        {subLabel && <span className="text-sm text-gray-500">{subLabel}</span>}
       </div>
 
-      <div className="bg-white rounded-[16px] p-[20px] shadow-[0_12px_24px_0_rgba(0,0,0,0.12)] max-w-[1165px] mx-8 xl:mx-auto z-10 relative top-[-47px]">
+      <div className="flex items-center gap-3">
+        <button
+          disabled={value === min}
+          className="w-8 h-8 border rounded-full text-lg disabled:opacity-40"
+          onClick={() => onChange(value - 1)}
+        >
+          −
+        </button>
+        <span className="w-6 text-center">{value}</span>
+        <button
+          className="w-8 h-8 border rounded-full text-lg"
+          onClick={() => onChange(value + 1)}
+        >
+          +
+        </button>
+      </div>
+    </div>
+  );
+
+  return (
+    <>
+      <section className="relative" ref={sectionRef}>
+        <Image
+          src="/hero-banner.png"
+          alt="Hero Banner"
+          width={1920}
+          height={800}
+          priority
+          className="w-full h-[508px] object-cover rounded-bl-[30px] rounded-br-[30px]"
+        />
+
+        <div className="absolute left-0 right-0 top-60 z-10 px-8 text-center">
+          <h2 className="text-white text-[44px] font-bold">
+            Stay the Way You Imagine
+          </h2>
+        </div>
+      </section>
+
+      <motion.div
+        style={{
+          scale: animatedScale,
+          y: animatedY,
+        }}
+        className="bg-white rounded-[16px] p-[20px] shadow-lg max-w-[1165px] mx-8 xl:mx-auto md:sticky md:top-[120px] z-40 origin-top
+"
+      >
         <div className="flex flex-col sm:flex-row gap-[10px]">
-          {/* Destination */}
           <div className="relative w-full sm:w-[281px]">
-            <input
-              className="rounded-[9px] font-light border border-[#ccc] h-[60px] px-[16px] pe-12 text-[#353535] placeholder-[#606060] w-full"
-              type="text"
-              placeholder="Destination"
+            <GooglePlacesInput
+              value={destination}
+              onChange={(v) => setDestination(v)}
+              onSelect={(place) => {
+                setDestination(place.formatted_address || "");
+                console.log("Selected place:", place);
+              }}
             />
-            <i className="absolute top-5 right-5 z-10">
-              <Image
-                src="/location-icon.svg"
-                alt="Icon"
-                width={14}
-                height={20}
-              />
-            </i>
+
+            <Image
+              src="/location-icon.svg"
+              width={14}
+              height={20}
+              className="absolute top-5 right-5"
+              alt=""
+            />
           </div>
 
-          {/* Check-in */}
           <div ref={checkInRef} className="relative w-full sm:w-[181px]">
             <button
-              onClick={() =>
-                setShowCalendar(showCalendar === "checkin" ? null : "checkin")
-              }
-              className="rounded-[9px] font-light border border-[#ccc] h-[60px] px-[16px] text-[#353535] placeholder-[#606060] w-full text-left flex items-center justify-between hover:bg-gray-50"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowGuests(false);
+                setShowCalendar(showCalendar === "checkin" ? null : "checkin");
+              }}
+              className="rounded-[9px] border h-[60px] px-[16px] w-full flex justify-between items-center"
             >
-              <span
-                className={
-                  dateRange?.from ? "text-[#353535]" : "text-[#606060]"
-                }
-              >
-                {dateRange?.from
-                  ? format(dateRange.from, "MMM dd")
-                  : "Check-in"}
+              <span>
+                {dates.checkIn ? formatDate(dates.checkIn) : "Check-in"}
               </span>
-              <Image
-                src="/calender-icon.svg"
-                alt="Icon"
-                width={21}
-                height={21}
-              />
+              <Image src="/calender-icon.svg" width={21} height={21} alt="" />
             </button>
 
             {showCalendar === "checkin" && (
-              <div className="absolute top-full mt-2 bg-white border border-[#ccc] rounded-[9px] shadow-lg z-20 p-4">
-                <DayPicker
-                  className="horizontal-calendar"
-                  mode="range"
-                  selected={dateRange}
-                  onSelect={setDateRange}
-                  numberOfMonths={1}
-                  disabled={{ before: today }}
+              <div className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50 border">
+                <Calendar
+                  checkIn={dates.checkIn}
+                  checkOut={dates.checkOut}
+                  onDateSelect={(d) =>
+                    handleDateSelect(d) && setShowCalendar(null)
+                  }
                 />
               </div>
             )}
           </div>
 
-          {/* Check-out */}
           <div ref={checkOutRef} className="relative w-full sm:w-[181px]">
             <button
-              onClick={() =>
-                setShowCalendar(showCalendar === "checkout" ? null : "checkout")
-              }
-              className="rounded-[9px] font-light border border-[#ccc] h-[60px] px-[16px] text-[#353535] placeholder-[#606060] w-full text-left flex items-center justify-between hover:bg-gray-50"
+              onClick={() => {
+                setShowGuests(false);
+                setShowCalendar(
+                  showCalendar === "checkout" ? null : "checkout"
+                );
+              }}
+              className="rounded-[9px] border h-[60px] px-[16px] w-full flex justify-between items-center"
             >
-              <span
-                className={dateRange?.to ? "text-[#353535]" : "text-[#606060]"}
-              >
-                {dateRange?.to ? format(dateRange.to, "MMM dd") : "Check-out"}
+              <span>
+                {dates.checkOut ? formatDate(dates.checkOut) : "Check-out"}
               </span>
-              <Image
-                src="/calender-icon.svg"
-                alt="Icon"
-                width={21}
-                height={21}
-              />
+              <Image src="/calender-icon.svg" width={21} height={21} alt="" />
             </button>
 
             {showCalendar === "checkout" && (
-              <div className="absolute top-full mt-2 bg-white border border-[#ccc] rounded-[9px] shadow-lg z-20 p-4">
-                <DayPicker
-                  className="horizontal-calendar"
-                  mode="range"
-                  selected={dateRange}
-                  onSelect={setDateRange}
-                  numberOfMonths={1}
-                  disabled={{ before: today }}
+              <div className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50 border">
+                <Calendar
+                  checkIn={dates.checkIn}
+                  checkOut={dates.checkOut}
+                  onDateSelect={(d) => {
+                    const done = handleDateSelect(d);
+                    if (done) {
+                      setShowCalendar(null);
+                      setShowGuests(true);
+                    }
+                  }}
                 />
               </div>
             )}
           </div>
 
-          {/* Person */}
+          {/* GUESTS FIELD */}
           <div className="relative w-full sm:w-[241px]">
             <input
-              className="rounded-[9px] font-light border border-[#ccc] h-[60px] px-[16px] pe-12 text-[#353535] placeholder-[#606060] w-full"
-              type="text"
-              placeholder="Person"
+              readOnly
+              className="rounded-[9px] border h-[60px] px-[16px] pe-12 w-full cursor-pointer guest-control-button"
+              onClick={(e) => {
+                e.stopPropagation();
+                setShowCalendar(null);
+                setShowGuests(true);
+              }}
+              value={`${guests.adults} Adult${
+                guests.children ? ` · ${guests.children} Child` : ""
+              }· ${guests.rooms} Room`}
             />
-            <i className="absolute top-5 right-5 z-10">
-              <Image src="/user-icon.svg" alt="Icon" width={14} height={20} />
-            </i>
+            <Image
+              src="/user-icon.svg"
+              width={14}
+              height={20}
+              className="absolute top-5 right-5"
+              alt=""
+            />
+
+            {showGuests && (
+              <div
+                ref={guestsRef}
+                className="absolute top-full mt-10 bg-white rounded-[16px] shadow-xl p-4 border w-[300px] z-50"
+              >
+                <h3 className="text-lg font-bold mb-2">Guests & Rooms</h3>
+
+                <CounterRow
+                  label="Rooms"
+                  subLabel="Number of rooms"
+                  value={guests.rooms}
+                  min={1}
+                  onChange={(v) => setGuests({ ...guests, rooms: v })}
+                />
+                <CounterRow
+                  label="Adults"
+                  subLabel="Ages 13+"
+                  value={guests.adults}
+                  min={1}
+                  onChange={(v) => setGuests({ ...guests, adults: v })}
+                />
+                <CounterRow
+                  label="Children"
+                  subLabel="Ages 2–12"
+                  value={guests.children}
+                  min={0}
+                  onChange={(v) => setGuests({ ...guests, children: v })}
+                />
+
+                <Button onClick={() => setShowGuests(false)} className="w-full">
+                  Done
+                </Button>
+              </div>
+            )}
           </div>
 
-          {/* Search Button */}
-          <div className="relative w-full sm:w-[192px]">
-            <button
-              onClick={handleSearch}
-              className="primary-btn justify-center items-center gap-2 h-[60px] w-full flex"
-            >
-              <i>
-                <Image
-                  src="/search-icon.svg"
-                  alt="Icon"
-                  width={16}
-                  height={16}
-                />
-              </i>
-              <span>Search</span>
-            </button>
-          </div>
+          <Button onClick={handleSearch} className="primary-btn">
+            <Image src="/search-icon.svg" width={16} height={16} alt="" />
+            <span className="ml-2">Search</span>
+          </Button>
         </div>
-      </div>
-    </section>
+      </motion.div>
+    </>
   );
 };
 

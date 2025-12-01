@@ -4,7 +4,7 @@ const herobanner = () => (
   <div>
     <div className="flex justify-between items-center mb-10">
       <div>
-        <h2 className="text-[40px] leading-[1.2]">
+        <h2 className="md:text-[40px] text-[20px] leading-[1.2]">
           Explore Stays on{" "}
           <strong className="primary-text-color block">Lebnon Rental</strong>{" "}
         </h2>
