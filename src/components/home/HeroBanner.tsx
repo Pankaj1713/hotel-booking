@@ -35,6 +35,8 @@ const HeroBanner = () => {
   const checkOutRef = useRef<HTMLDivElement>(null);
   const guestsRef = useRef<HTMLDivElement>(null);
   const sectionRef = useRef<HTMLDivElement>(null);
+  const checkInCalendarRef = useRef<HTMLDivElement>(null);
+  const checkOutCalendarRef = useRef<HTMLDivElement>(null);
 
   const { scrollY } = useScroll();
 
@@ -90,18 +92,43 @@ const HeroBanner = () => {
 
   useEffect(() => {
     const handler = (e: MouseEvent) => {
-      const isGuestsBtn = (e.target as HTMLElement).closest(
-        ".guest-control-button"
-      );
+      const target = e.target as Node;
 
-      if (!isGuestsBtn && !guestsRef.current?.contains(e.target as Node)) {
+      const clickedInsideCheckIn =
+        checkInCalendarRef.current &&
+        checkInCalendarRef.current.contains(target);
+
+      const clickedInsideCheckOut =
+        checkOutCalendarRef.current &&
+        checkOutCalendarRef.current.contains(target);
+
+      const clickedCheckInButton = checkInRef.current?.contains(target);
+      const clickedCheckOutButton = checkOutRef.current?.contains(target);
+
+      const clickedInsideGuests =
+        guestsRef.current && guestsRef.current.contains(target);
+
+      const clickedGuestsButton =
+        guestsRef.current?.parentElement?.contains(target);
+
+      if (
+        showCalendar &&
+        !clickedInsideCheckIn &&
+        !clickedInsideCheckOut &&
+        !clickedCheckInButton &&
+        !clickedCheckOutButton
+      ) {
+        setShowCalendar(null);
+      }
+
+      if (showGuests && !clickedInsideGuests && !clickedGuestsButton) {
         setShowGuests(false);
       }
     };
 
-    if (showGuests) document.addEventListener("mousedown", handler);
+    document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
-  }, [showGuests]);
+  }, [showCalendar, showGuests]);
 
   const handleSearch = () => {
     const query = {
@@ -219,13 +246,14 @@ const HeroBanner = () => {
             </button>
 
             {showCalendar === "checkin" && (
-              <div className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50 border">
+              <div
+                ref={checkInCalendarRef}
+                className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50"
+              >
                 <Calendar
                   checkIn={dates.checkIn}
                   checkOut={dates.checkOut}
-                  onDateSelect={(d) =>
-                    handleDateSelect(d) && setShowCalendar(null)
-                  }
+                  onDateSelect={(d) => handleDateSelect(d)}
                 />
               </div>
             )}
@@ -248,17 +276,14 @@ const HeroBanner = () => {
             </button>
 
             {showCalendar === "checkout" && (
-              <div className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50 border">
+              <div
+                ref={checkOutCalendarRef}
+                className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50"
+              >
                 <Calendar
                   checkIn={dates.checkIn}
                   checkOut={dates.checkOut}
-                  onDateSelect={(d) => {
-                    const done = handleDateSelect(d);
-                    if (done) {
-                      setShowCalendar(null);
-                      setShowGuests(true);
-                    }
-                  }}
+                  onDateSelect={(d) => handleDateSelect(d)}
                 />
               </div>
             )}
@@ -274,9 +299,7 @@ const HeroBanner = () => {
                 setShowCalendar(null);
                 setShowGuests(true);
               }}
-              value={`${guests.adults} Adult${
-                guests.children ? ` · ${guests.children} Child` : ""
-              }· ${guests.rooms} Room`}
+              value={`${guests.adults} Adult`}
             />
             <Image
               src="/user-icon.svg"
@@ -289,7 +312,7 @@ const HeroBanner = () => {
             {showGuests && (
               <div
                 ref={guestsRef}
-                className="absolute top-full mt-10 bg-white rounded-[16px] shadow-xl p-4 border w-[300px] z-50"
+                className="absolute top-full mt-10 bg-white rounded-[16px] shadow-xl p-4 w-[300px] z-50"
               >
                 <h3 className="text-lg font-bold mb-2">Guests & Rooms</h3>
 
@@ -302,7 +325,7 @@ const HeroBanner = () => {
                 />
                 <CounterRow
                   label="Adults"
-                  subLabel="Ages 13+"
+                  subLabel="Ages 18+"
                   value={guests.adults}
                   min={1}
                   onChange={(v) => setGuests({ ...guests, adults: v })}

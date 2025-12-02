@@ -2,13 +2,16 @@
 
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { isSameDay } from "date-fns"; // Helper function for robust date comparisons
+import { isSameDay } from "date-fns";
 
 interface CalendarProps {
   onDateSelect: (date: Date) => void;
   checkIn: Date | null;
   checkOut: Date | null;
 }
+
+const normalize = (d: Date) =>
+  new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
 export default function Calendar({
   onDateSelect,
@@ -33,65 +36,90 @@ export default function Calendar({
       new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1)
     );
 
-  const isRange = (date: Date) =>
-    checkIn && checkOut && date > checkIn && date < checkOut;
+  const nCheckIn = checkIn ? normalize(checkIn) : null;
+  const nCheckOut = checkOut ? normalize(checkOut) : null;
+
+  const isRange = (date: Date) => {
+    const d = normalize(date);
+    return (
+      nCheckIn !== null && nCheckOut !== null && d > nCheckIn && d < nCheckOut
+    );
+  };
 
   const isSelected = (date: Date) => {
-    if (checkIn && isSameDay(date, checkIn)) return "start";
-    if (checkOut && isSameDay(date, checkOut)) return "end";
+    const d = normalize(date);
+    if (nCheckIn && isSameDay(d, nCheckIn)) return "start";
+    if (nCheckOut && isSameDay(d, nCheckOut)) return "end";
     return null;
   };
 
-  const disabled = (date: Date) =>
-    date < new Date(new Date().setHours(0, 0, 0, 0));
+  const disabled = (date: Date) => {
+    const today = normalize(new Date());
+    return normalize(date) < today;
+  };
 
   const renderMonth = (monthDate: Date) => {
     const daysInMonth = getDaysInMonth(monthDate);
-    // Adjusted: Sunday is 0, Monday is 1, ..., Saturday is 6.
-    // getDay() returns 0 for Sunday. To start grid at Monday (1), we adjust.
+    // start grid on Monday
     const firstDay = (getFirstDayOfMonth(monthDate) + 6) % 7;
 
     const dayNames = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-
     const days = [];
 
-    // Empty divs for leading blank spaces
-    for (let i = 0; i < firstDay; i++) days.push(<div key={`e-${i}`} />);
+    // leading blanks
+    for (let i = 0; i < firstDay; i++)
+      days.push(<div key={`e-${monthDate.toISOString()}-${i}`} />);
 
     for (let d = 1; d <= daysInMonth; d++) {
       const date = new Date(monthDate.getFullYear(), monthDate.getMonth(), d);
+      const dNorm = normalize(date);
 
       const isDis = disabled(date);
       const sel = isSelected(date);
       const inRange = isRange(date);
 
-      const baseClasses =
-        "py-2 text-sm transition font-medium h-10 w-10 flex items-center justify-center";
-      let styleClasses = "";
-
-      if (isDis) {
-        styleClasses = "text-gray-300 cursor-not-allowed";
-      } else if (sel === "start" || sel === "end") {
-        styleClasses = "bg-rose-500 text-white rounded-full";
-        // Special class for range ends to ensure full coverage
-        if (sel === "start" && checkOut) styleClasses += " rounded-r-none";
-        if (sel === "end" && checkIn) styleClasses += " rounded-l-none";
-      } else if (inRange) {
-        styleClasses = "bg-rose-100 text-slate-800 rounded-none";
-      } else {
-        styleClasses = "hover:bg-gray-100 text-slate-800 rounded-full";
-      }
-      // -----------------------------------------------------
-
       days.push(
-        <button
-          key={d}
-          disabled={isDis}
-          onClick={() => !isDis && onDateSelect(date)}
-          className={`${baseClasses} ${styleClasses}`}
-        >
-          {d}
-        </button>
+        <div key={d} className="relative flex justify-center items-center">
+          {inRange && (
+            <span
+              className="absolute top-0 bottom-0 bg-[#E6EBEE]"
+              style={{ left: "-4px", right: "-4px", zIndex: 1 }}
+            />
+          )}
+
+          {sel === "start" && nCheckOut && (
+            <span
+              className="absolute top-0 bottom-0 bg-[#E6EBEE]"
+              style={{ left: "50%", right: "-4px", zIndex: 1 }}
+            />
+          )}
+
+          {sel === "end" && nCheckIn && (
+            <span
+              className="absolute top-0 bottom-0 bg-[#E6EBEE]"
+              style={{ left: "-4px", right: "50%", zIndex: 1 }}
+            />
+          )}
+
+          <button
+            disabled={isDis}
+            onClick={() => {
+              if (isDis) return;
+              onDateSelect(dNorm);
+            }}
+            className={`relative z-10 h-10 w-10 flex items-center justify-center
+              ${
+                sel === "start" || sel === "end"
+                  ? "bg-[#073A56] text-white rounded-full"
+                  : isDis
+                  ? "text-gray-300"
+                  : "text-slate-800"
+              }
+            `}
+          >
+            {d}
+          </button>
+        </div>
       );
     }
 
@@ -106,41 +134,38 @@ export default function Calendar({
           </h3>
         </div>
 
-        {/* Day Name Row */}
         <div className="grid grid-cols-7 gap-1 text-xs text-slate-500 font-semibold uppercase border-b pb-1">
-          {dayNames.map((d) => (
-            <div key={d} className="text-center py-1">
-              {d}
+          {dayNames.map((dn) => (
+            <div key={dn} className="text-center py-1">
+              {dn}
             </div>
           ))}
         </div>
 
-        {/* Date Grid */}
         <div className="grid grid-cols-7 gap-1 mt-2">{days}</div>
       </div>
     );
   };
 
   return (
-    <div className="bg-white rounded-3xl p-6 shadow-2xl border border-gray-100">
-      <div className="flex justify-between mb-4 pb-2 border-b">
+    <div className="w-full bg-white rounded-3xl p-6 shadow-2xl">
+      <div className="flex justify-between mb-6 pb-4 border-b">
         <button
           onClick={prevMonth}
           className="p-2 border rounded-full text-gray-600 hover:bg-gray-100 transition-colors"
-          title="Previous Month"
         >
           <ChevronLeft size={20} />
         </button>
+
         <button
           onClick={nextMonth}
           className="p-2 border rounded-full text-gray-600 hover:bg-gray-100 transition-colors"
-          title="Next Month"
         >
           <ChevronRight size={20} />
         </button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 w-full">
         {renderMonth(currentMonth)}
         {renderMonth(
           new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1)

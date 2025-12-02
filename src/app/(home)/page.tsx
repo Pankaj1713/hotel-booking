@@ -9,12 +9,36 @@ import DownloadAppsSection from "@/components/home/DownloadApps";
 import ReviewsSection from "@/components/home/Reviews";
 import FaqSection from "@/components/home/Faq";
 export default function Home() {
+  const demoListings = [
+    {
+      id: 1,
+      title: "Seaside Serenity Villa",
+      price: 100,
+      rating: 4.5,
+      reviews: 150,
+      location: "Beirut, Lebanon, Middle East",
+      image: "/product.png",
+      isWishlisted: false,
+    },
+    {
+      id: 2,
+      title: "Mountain View Apartment",
+      price: 120,
+      rating: 4.7,
+      reviews: 98,
+      location: "Beirut, Lebanon, Middle East",
+      image: "/product.png",
+      isWishlisted: true,
+    },
+    // Add as many as you want...
+  ];
+
   return (
     <div>
       <HeroSection />
       <section className="mt-4">
         <div className="container mx-auto">
-          <ExploreSection />
+          <ExploreSection listings={demoListings} />
         </div>
       </section>
       <section className="mt-20">

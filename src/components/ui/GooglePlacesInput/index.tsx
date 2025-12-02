@@ -1,5 +1,4 @@
 "use client";
-
 import { useEffect, useRef } from "react";
 
 interface Props {
@@ -24,7 +23,7 @@ export default function GooglePlacesInput({
       inputRef.current!,
       {
         fields: ["formatted_address", "geometry", "name"],
-        types: ["geocode"], // or ["(cities)"] for cities only
+        types: ["geocode"],
       }
     );
 
