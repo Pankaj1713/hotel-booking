@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-
 * {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -15,14 +14,13 @@ html {
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-optical-sizing: auto;
   font-size: 16px;
   line-height: 1.2;
   font-weight: 400;
   font-style: normal;
   color: #353535;
-
 }
 
 button {
@@ -30,19 +28,19 @@ button {
 }
 
 a:hover {
-  color: #073A56;
+  color: #073a56;
 }
 
 .primary-text-color {
-  color: #073A56;
+  color: #073a56;
 }
 
 .primary-bg-color {
-  background-color: #073A56;
+  background-color: #073a56;
 }
 
 .primary-border-color {
-  border-color: #073A56;
+  border-color: #073a56;
 }
 
 .dark-text-color {
@@ -54,23 +52,23 @@ a:hover {
 }
 
 .border-color {
-  border-color: #D9D7D7;
+  border-color: #d9d7d7;
 }
 
 .border-color-2 {
-  border-color: #E5E5E5;
+  border-color: #e5e5e5;
 }
 
 .gray-bg-color-1 {
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
 }
 
 .gray-bg-color-2 {
-  background-color: #F3F3F3;
+  background-color: #f3f3f3;
 }
 
 .primary-btn {
-  background-color: #073A56;
+  background-color: #073a56;
   font-size: 16px;
   padding: 18px 44px;
   color: #ffffff;
@@ -79,7 +77,8 @@ a:hover {
   display: inline-flex;
   justify-content: center;
 
-  transition: background-color 0.4s cubic-bezier(.19, 1, .22, 1), color 0.4s cubic-bezier(.19, 1, .22, 1), box-shadow 0.3s;
+  transition: background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    color 0.4s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s;
 }
 
 .primary-btn:hover {
@@ -88,11 +87,10 @@ a:hover {
   box-shadow: 0 4px 18px rgba(7, 58, 86, 0.22);
 }
 
-
 .outline-btn {
-  border: solid 1px #073A56;
+  border: solid 1px #073a56;
   border-radius: 9px;
-  color: #073A56;
+  color: #073a56;
   font-size: 16px;
   display: flex;
   align-items: center;
@@ -101,7 +99,8 @@ a:hover {
   padding: 0 36px;
   cursor: pointer;
   justify-content: center;
-  transition: background-color 0.4s cubic-bezier(.19, 1, .22, 1), color 0.4s cubic-bezier(.19, 1, .22, 1), box-shadow 0.3s;
+  transition: background-color 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    color 0.4s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.3s;
 }
 
 .outline-btn i {
@@ -109,11 +108,10 @@ a:hover {
   transform: translateX(0);
   transition: transform 200ms ease;
   will-change: transform;
-
 }
 
 .outline-btn:hover {
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
 }
 
 .outline-btn:hover i {
@@ -140,8 +138,6 @@ a:hover {
   position: relative;
 }
 
-
-
 .modal-overlay {
   position: fixed;
   inset: 0;
@@ -159,7 +155,7 @@ a:hover {
 .form-control {
   height: 56px;
   border-radius: 9px;
-  border: solid 1px #D9D7D7;
+  border: solid 1px #d9d7d7;
   padding: 16px;
   font-size: 16px;
   font-weight: 400;
@@ -178,7 +174,7 @@ textarea.form-control {
 
 .form-control:focus {
   outline: none;
-  border-color: #073A56;
+  border-color: #073a56;
   box-shadow: 0 0 8px rgba(7, 58, 86, 0.5);
 }
 
@@ -187,21 +183,17 @@ textarea.form-control {
   font-weight: 300;
 }
 
-
 .select-control {
   appearance: none;
   -webkit-appearance: none;
   -moz-appearance: none;
   position: relative;
   cursor: pointer;
-  background-image:
-    url("data:image/svg+xml;utf8,<svg fill='%23353535' height='20' viewBox='0 0 10 6' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M0 0l5 6 5-6z'/></svg>");
+  background-image: url("data:image/svg+xml;utf8,<svg fill='%23353535' height='20' viewBox='0 0 10 6' width='20' xmlns='http://www.w3.org/2000/svg'><path d='M0 0l5 6 5-6z'/></svg>");
   background-repeat: no-repeat;
   background-position: right 16px center;
   background-size: 12px;
 }
-
-
 
 /* custom check box start */
 
@@ -227,7 +219,7 @@ textarea.form-control {
   font-size: 16px;
   height: 48px;
   padding: 0 16px;
-  border: solid 1px #D9D7D7;
+  border: solid 1px #d9d7d7;
   border-radius: 24px;
   display: flex;
   justify-items: center;
@@ -236,15 +228,15 @@ textarea.form-control {
 }
 
 .custom-check-bx .checkmark:hover {
-  background-color: #F1F1F1;
+  background-color: #f1f1f1;
 }
 
-.custom-check-bx input:checked~.checkmark {
-  border-color: #073A56;
-  color: #073A56;
+.custom-check-bx input:checked ~ .checkmark {
+  border-color: #073a56;
+  color: #073a56;
 }
 
-.custom-check-bx input:checked~.checkmark .default-icon {
+.custom-check-bx input:checked ~ .checkmark .default-icon {
   display: none;
 }
 
@@ -252,7 +244,7 @@ textarea.form-control {
   display: none;
 }
 
-.custom-check-bx input:checked~.checkmark .active-icon {
+.custom-check-bx input:checked ~ .checkmark .active-icon {
   display: block;
 }
 
@@ -262,20 +254,17 @@ textarea.form-control {
   display: none;
 }
 
-.custom-check-bx input:checked~.checkmark:after {
+.custom-check-bx input:checked ~ .checkmark:after {
   display: block;
 }
 
-
 /* custom check box end */
 
-
-@media (max-width:1365px) {
+@media (max-width: 1365px) {
   .container {
     max-width: 90%;
   }
 }
-
 
 /* width */
 ::-webkit-scrollbar {
@@ -302,9 +291,8 @@ textarea.form-control {
   scrollbar-width: none;
 }
 
-
-.custom-radio-btn input:checked~.checkmark {
-  background-color: #F2F2F2;
+.custom-radio-btn input:checked ~ .checkmark {
+  background-color: #f2f2f2;
   border: solid 1px #353535;
 }
 
@@ -314,10 +302,9 @@ textarea.form-control {
   display: none;
 }
 
-.custom-radio-btn input:checked~.checkmark:after {
+.custom-radio-btn input:checked ~ .checkmark:after {
   display: block;
 }
-
 
 /* custom radio button end */
 
@@ -335,4 +322,17 @@ textarea.form-control {
 
 .animate-fadeIn {
   animation: fadeIn 0.2s ease-out;
+}
+
+@layer utilities {
+  /* Hide scrollbar for Chrome, Safari and Opera */
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Hide scrollbar for IE, Edge and Firefox */
+  .no-scrollbar {
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
+  }
 }

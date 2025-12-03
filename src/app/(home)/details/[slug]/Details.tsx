@@ -1,10 +1,13 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
 import CreateWishlistModal from "@/components/modal/createWishlist";
 import FlagModal from "@/components/modal/flag";
 import Calendar from "@/components/ui/Calendar";
+import CounterRow from "@/components/ui/CounterRow";
+import Button from "@/components/ui/Button";
+import { pluralize } from "@/utils/utils";
 
 const sections = [
   "photos",
@@ -32,6 +35,19 @@ const Details = ({ hotelId }: { hotelId: string }) => {
     checkOut: after3Days,
   });
 
+  const [showGuests, setShowGuests] = useState(false);
+  const [guests, setGuests] = useState({
+    rooms: 1,
+    adults: 1,
+    children: 0,
+  });
+
+  const checkInRef = useRef<HTMLDivElement>(null);
+  const checkOutRef = useRef<HTMLDivElement>(null);
+  const guestsRef = useRef<HTMLDivElement>(null);
+  const checkInCalendarRef = useRef<HTMLDivElement>(null);
+  const checkOutCalendarRef = useRef<HTMLDivElement>(null);
+
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -41,18 +57,59 @@ const Details = ({ hotelId }: { hotelId: string }) => {
       window.scrollTo({ top: y, behavior: "smooth" });
     }
   };
+  let lastScrollY = 0;
+
+  useEffect(() => {
+    const handler = (e: MouseEvent) => {
+      const target = e.target as Node;
+
+      const clickedInsideCheckIn =
+        checkInCalendarRef.current &&
+        checkInCalendarRef.current.contains(target);
+
+      const clickedInsideCheckOut =
+        checkOutCalendarRef.current &&
+        checkOutCalendarRef.current.contains(target);
+
+      const clickedCheckInButton = checkInRef.current?.contains(target);
+      const clickedCheckOutButton = checkOutRef.current?.contains(target);
+
+      const clickedInsideGuests =
+        guestsRef.current && guestsRef.current.contains(target);
+
+      const clickedGuestsButton =
+        guestsRef.current?.parentElement?.contains(target);
+
+      if (
+        !clickedInsideCheckIn &&
+        !clickedInsideCheckOut &&
+        !clickedCheckInButton &&
+        !clickedCheckOutButton
+      )
+        if (showGuests && !clickedInsideGuests && !clickedGuestsButton) {
+          setShowGuests(false);
+        }
+    };
+
+    document.addEventListener("mousedown", handler);
+    return () => document.removeEventListener("mousedown", handler);
+  }, [showGuests]);
 
   useEffect(() => {
     const handleScroll = () => {
+      if (window.scrollY === lastScrollY) return;
+
+      lastScrollY = window.scrollY;
+
       let current = "";
 
       sections.forEach((section) => {
         const el = document.getElementById(section);
-        if (el) {
-          const top = el.getBoundingClientRect().top;
-          if (top <= 120) {
-            current = section;
-          }
+        if (!el) return;
+
+        const top = el.getBoundingClientRect().top;
+        if (top <= 120) {
+          current = section;
         }
       });
 
@@ -62,26 +119,49 @@ const Details = ({ hotelId }: { hotelId: string }) => {
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [activeSection]);
   const handleDetailsDateSelect = (date: Date) => {
     let { checkIn, checkOut } = demoDates;
 
-    // If no check-in selected OR range completed → reset & set new check-in
     if (!checkIn || (checkIn && checkOut)) {
       setDemoDates({ checkIn: date, checkOut: null });
       return;
     }
 
-    // If selecting a date before check-in → reset
     if (date < checkIn) {
       setDemoDates({ checkIn: date, checkOut: null });
       return;
     }
 
-    // Otherwise set check-out
     setDemoDates({ checkIn, checkOut: date });
+  };
+
+  const handleRequestToBook = () => {
+    const payload = {
+      checkIn: demoDates.checkIn ? demoDates.checkIn.toISOString() : null,
+      checkOut: demoDates.checkOut ? demoDates.checkOut.toISOString() : null,
+      rooms: guests.rooms,
+      adults: guests.adults,
+      children: guests.children,
+    };
+
+    console.log("REQUEST TO BOOK DATA:", payload);
+  };
+
+  const scrollLeft = () => {
+    document.getElementById("similar-scroll")?.scrollBy({
+      left: -350,
+      behavior: "smooth",
+    });
+  };
+
+  const scrollRight = () => {
+    document.getElementById("similar-scroll")?.scrollBy({
+      left: 350,
+      behavior: "smooth",
+    });
   };
 
   return (
@@ -132,8 +212,7 @@ const Details = ({ hotelId }: { hotelId: string }) => {
           </div>
         </div>
 
-        {/* scroll to nav start */}
-        <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-22 bg-white z-10">
+        <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-22 bg-white z-50">
           {sections.map((section) => (
             <button
               key={section}
@@ -148,7 +227,6 @@ const Details = ({ hotelId }: { hotelId: string }) => {
             </button>
           ))}
         </div>
-        {/* scroll to nav end */}
 
         <section id="photos" className="photos">
           <div className="flex gap-1 sm:gap-4">
@@ -494,52 +572,118 @@ const Details = ({ hotelId }: { hotelId: string }) => {
                   for 2 nights
                 </p>
                 <div className="rounded-[12px] border border-color-2 p-6">
-                  <div className="flex justify-between border-b-1 border-color-2 pb-4 mb-4 px-4">
-                    <div>
-                      <p className="flex gap-4 text-base">
-                        Check-in{" "}
-                        <Image
-                          src="/calender-black-icon-2.svg"
-                          alt="Icon"
-                          width={20}
-                          height={20}
-                        />
-                      </p>
-                      <p className="text-base mt-2.5">
-                        {demoDates.checkIn
-                          ? demoDates.checkIn.toLocaleDateString("en-GB")
-                          : "--/--/----"}
-                      </p>
+                  <div className="flex justify-between border-b-1 border-color-2 pb-4 mb-4">
+                    <div ref={checkInRef} className="relative">
+                      <div
+                        onClick={() => {
+                          setShowGuests(false);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <p className="flex gap-4 text-base">
+                          Check-in{" "}
+                          <Image
+                            src="/calender-black-icon-2.svg"
+                            width={20}
+                            height={20}
+                            alt=""
+                          />
+                        </p>
+                        <p className="text-base mt-2.5">
+                          {demoDates.checkIn
+                            ? demoDates.checkIn.toLocaleDateString("en-GB")
+                            : "--/--/----"}
+                        </p>
+                      </div>
                     </div>
 
-                    <div className="border-l-1 border-color-2 pl-4">
-                      <p className="flex gap-4 text-base">
-                        Check-out{" "}
-                        <Image
-                          src="/calender-black-icon-2.svg"
-                          alt="Icon"
-                          width={20}
-                          height={20}
-                        />
-                      </p>
-                      <p className="text-base mt-2.5">
-                        {demoDates.checkOut
-                          ? demoDates.checkOut.toLocaleDateString("en-GB")
-                          : "--/--/----"}
-                      </p>
+                    <div ref={checkOutRef} className="relative">
+                      <div
+                        onClick={() => {
+                          setShowGuests(false);
+                        }}
+                        className="cursor-pointer"
+                      >
+                        <p className="flex gap-4 text-base">
+                          Check-out{" "}
+                          <Image
+                            src="/calender-black-icon-2.svg"
+                            width={20}
+                            height={20}
+                            alt=""
+                          />
+                        </p>
+                        <p className="text-base mt-2.5">
+                          {demoDates.checkOut
+                            ? demoDates.checkOut.toLocaleDateString("en-GB")
+                            : "--/--/----"}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div>
-                    <p className="flex gap-4 text-lg">Guests</p>
-                    <p className="text-base mt-2">2 adults</p>
+                  <div ref={guestsRef} className="relative">
+                    <div
+                      onClick={() => {
+                        setShowGuests(true);
+                      }}
+                      className="cursor-pointer"
+                    >
+                      <p className="text-lg">Guests</p>
+                      <p className="text-base mt-2">
+                        {`${pluralize(guests.rooms, "Room")}, ${pluralize(
+                          guests.adults,
+                          "Adult"
+                        )}, ${pluralize(guests.children, "Child")}`}
+                      </p>
+                    </div>
+
+                    {showGuests && (
+                      <div
+                        className="absolute left-1/2 -translate-x-1/2 mt-6 
+      bg-white rounded-[16px] shadow-xl p-4 w-[300px] z-50"
+                      >
+                        <h3 className="text-lg font-bold mb-2">
+                          Guests & Rooms
+                        </h3>
+                        <CounterRow
+                          label="Rooms"
+                          value={guests.rooms}
+                          min={1}
+                          onChange={(v) => setGuests({ ...guests, rooms: v })}
+                        />
+
+                        <CounterRow
+                          label="Adults"
+                          min={1}
+                          value={guests.adults}
+                          onChange={(v) => setGuests({ ...guests, adults: v })}
+                        />
+
+                        <CounterRow
+                          label="Children"
+                          min={0}
+                          value={guests.children}
+                          onChange={(v) =>
+                            setGuests({ ...guests, children: v })
+                          }
+                        />
+
+                        <button
+                          className="primary-btn w-full mt-3"
+                          onClick={() => setShowGuests(false)}
+                        >
+                          Done
+                        </button>
+                      </div>
+                    )}
                   </div>
                 </div>
 
                 <div className="mt-8">
-                  <a className="primary-btn w-full block" href="javascript://">
+                  <Button onClick={handleRequestToBook} className="w-full">
                     Request to Book
-                  </a>
+                  </Button>
                 </div>
               </div>
 
@@ -560,7 +704,6 @@ const Details = ({ hotelId }: { hotelId: string }) => {
               </div>
             </div>
           </div>
-          {/* right sidebar end */}
         </div>
 
         <div>
@@ -719,9 +862,9 @@ const Details = ({ hotelId }: { hotelId: string }) => {
         <div className="flex justify-between items-center mb-8">
           <h2 className="text-[40px] font-semibold">Similar listings</h2>
           <div className="sm:flex gap-2 hidden">
-            <a
-              className="flex justify-center items-center w-[48px] h-[48px] bg-[#073A56] rounded-[9px] transition-colors duration-300 ease-in-out hover:bg-[#08548a]"
-              href="javascript://"
+            <button
+              onClick={scrollLeft}
+              className="flex justify-center items-center w-[48px] h-[48px] bg-[#073A56] rounded-[9px] hover:bg-[#08548a]"
             >
               <Image
                 src="/arrow-snav-white-left.svg"
@@ -729,10 +872,11 @@ const Details = ({ hotelId }: { hotelId: string }) => {
                 width={16}
                 height={13}
               />
-            </a>
-            <a
-              className="flex justify-center items-center w-[48px] h-[48px] bg-[#073A56] rounded-[9px] transition-colors duration-300 ease-in-out hover:bg-[#08548a]"
-              href="javascript://"
+            </button>
+
+            <button
+              onClick={scrollRight}
+              className="flex justify-center items-center w-[48px] h-[48px] bg-[#073A56] rounded-[9px] hover:bg-[#08548a]"
             >
               <Image
                 src="/arrow-snav-white-right.svg"
@@ -740,78 +884,88 @@ const Details = ({ hotelId }: { hotelId: string }) => {
                 width={16}
                 height={13}
               />
-            </a>
+            </button>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 mb-16">
-          {[...Array(4)].map((_, i) => (
-            <div
-              key={i}
-              className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden"
-            >
-              <div className="relative">
-                <a
-                  className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]"
-                  href="javascript://"
-                ></a>
-                <Image
-                  src="/product.png"
-                  alt="Icon"
-                  width={305}
-                  height={220}
-                  className="w-full h-[220px]"
-                />
-              </div>
-              <div className="p-4">
-                <div className="space-y-2">
-                  <h4 className="text-base font-semibold cursor-pointer hover:underline">
-                    Seaside Serenity Villa
-                  </h4>
-                  <p className="flex items-center gap-1.5">
-                    <i>
-                      <Image
-                        src="/star-icon.svg"
-                        alt="Icon"
-                        width={16}
-                        height={16}
-                      />
-                    </i>
-                    <span className="text-sm">4.5 (150)</span>
-                  </p>
-                  <p className="flex items-center gap-1.5">
-                    <i>
-                      <Image
-                        src="/location2-icon.svg"
-                        alt="Icon"
-                        width={12}
-                        height={15}
-                      />
-                    </i>{" "}
-                    <span>Beirut, Lebanon, Middle East</span>{" "}
-                  </p>
+        <div className="relative">
+          <div
+            id="similar-scroll"
+            className="flex gap-5 overflow-x-auto scroll-smooth no-scrollbar pb-16"
+          >
+            {[1, 2, 3, 4, 5, 6, 7, 8].map((_, i) => (
+              <div
+                key={i}
+                className="min-w-[300px] md:min-w-[350px] xl:min-w-[320px] card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden"
+              >
+                <div className="relative">
+                  <a
+                    className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]"
+                    href="javascript://"
+                  ></a>
+                  <Image
+                    src="/product.png"
+                    alt="Icon"
+                    width={305}
+                    height={220}
+                    className="w-full h-[220px]"
+                  />
                 </div>
-                <div className="flex justify-between mt-6">
-                  <p className="primary-text-color">
-                    <strong>$100</strong>/night
-                  </p>
-                  <a className="flex gap-1.5 items-center" href="javascript://">
-                    <span className="underline hover:no-underline">
-                      View Details
-                    </span>{" "}
-                    <i>
-                      <Image
-                        src="/arrow-right-icon.svg"
-                        alt="Icon"
-                        width={16}
-                        height={13}
-                      />
-                    </i>
-                  </a>
+
+                <div className="p-4">
+                  <div className="space-y-2">
+                    <h4 className="text-base font-semibold cursor-pointer hover:underline">
+                      Seaside Serenity Villa
+                    </h4>
+                    <p className="flex items-center gap-1.5">
+                      <i>
+                        <Image
+                          src="/star-icon.svg"
+                          alt="Icon"
+                          width={16}
+                          height={16}
+                        />
+                      </i>
+                      <span className="text-sm">4.5 (150)</span>
+                    </p>
+                    <p className="flex items-center gap-1.5">
+                      <i>
+                        <Image
+                          src="/location2-icon.svg"
+                          alt="Icon"
+                          width={12}
+                          height={15}
+                        />
+                      </i>{" "}
+                      <span>Beirut, Lebanon, Middle East</span>
+                    </p>
+                  </div>
+
+                  <div className="flex justify-between mt-6">
+                    <p className="primary-text-color">
+                      <strong>$100</strong>/night
+                    </p>
+                    <a
+                      className="flex gap-1.5 items-center"
+                      href="javascript://"
+                    >
+                      <span className="underline hover:no-underline">
+                        View Details
+                      </span>
+                      <i>
+                        <Image
+                          src="/arrow-right-icon.svg"
+                          alt="Icon"
+                          width={16}
+                          height={13}
+                        />
+                      </i>
+                    </a>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
       <CreateWishlistModal

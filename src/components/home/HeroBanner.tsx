@@ -8,6 +8,8 @@ import Calendar from "../ui/Calendar";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Button from "../ui/Button";
 import GooglePlacesInput from "../ui/GooglePlacesInput";
+import CounterRow from "../ui/CounterRow";
+import { pluralize } from "@/utils/utils";
 
 const HeroBanner = () => {
   const [showCalendar, setShowCalendar] = useState<
@@ -145,44 +147,6 @@ const HeroBanner = () => {
     router.push(`/listing?${params}`);
   };
 
-  const CounterRow = ({
-    label,
-    value,
-    min,
-    subLabel,
-    onChange,
-  }: {
-    label: string;
-    value: number;
-    min: number;
-    subLabel?: string;
-    onChange: (v: number) => void;
-  }) => (
-    <div className="flex justify-between items-center py-3">
-      <div className="flex flex-col">
-        <span className="font-semibold text-base">{label}</span>
-        {subLabel && <span className="text-sm text-gray-500">{subLabel}</span>}
-      </div>
-
-      <div className="flex items-center gap-3">
-        <button
-          disabled={value === min}
-          className="w-8 h-8 border rounded-full text-lg disabled:opacity-40"
-          onClick={() => onChange(value - 1)}
-        >
-          −
-        </button>
-        <span className="w-6 text-center">{value}</span>
-        <button
-          className="w-8 h-8 border rounded-full text-lg"
-          onClick={() => onChange(value + 1)}
-        >
-          +
-        </button>
-      </div>
-    </div>
-  );
-
   return (
     <>
       <section className="relative" ref={sectionRef}>
@@ -299,7 +263,7 @@ const HeroBanner = () => {
                 setShowCalendar(null);
                 setShowGuests(true);
               }}
-              value={`${guests.adults} Adult`}
+              value={`${pluralize(guests.adults, "Adult")}`}
             />
             <Image
               src="/user-icon.svg"
