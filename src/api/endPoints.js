@@ -6,4 +6,7 @@ export const APIS = {
   RESEND_OTP: "/user/auth/resendOtp",
   UPLOAD_DOCUMENT: "/user/auth/uploadDocuments",
   AUTH_LOGIN: "/user/auth/socialLogin",
+  CREATE_PROPERTY: "/app/createProperty",
+  GET_MY_LISTING: "/app/getMyProperties",
+  UPDATE_PROPERTY: "/app/editProperty",
 };

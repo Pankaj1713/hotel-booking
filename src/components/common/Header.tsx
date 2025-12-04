@@ -109,8 +109,7 @@ const Header = () => {
 
               <div
                 ref={accountDropdownRef}
-                className={`account-dropdown w-[322px] absolute right-0 mt-2 rounded-[16px] shadow-[4px_0px_24px_0px_#0000001F] bg-white p-5 z-20
-                  transition-all duration-300 origin-top
+                className={`account-dropdown w-[322px] absolute right-0 mt-2 rounded-[16px] shadow-[4px_0px_24px_0px_#0000001F] bg-white p-5 z-20 transition-all duration-300 origin-top
                   ${
                     accountMenuOpen
                       ? "opacity-100 scale-100"

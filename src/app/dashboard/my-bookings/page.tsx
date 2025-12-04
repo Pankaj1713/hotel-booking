@@ -12,7 +12,7 @@ const Req = () => {
             <h5 className="text-[24px] font-semibold mb-6">My Bookings</h5>
             <div>
                {/* Tabs Header */}
-               <div className="overflow-x-auto border border-color rounded-full">
+               <div className="overflow-x-auto no-scrollbar border border-color rounded-full">
                   <div className="flex justify-center min-w-[650px]">
                      <button
                         onClick={() => setActiveTab("requests")}

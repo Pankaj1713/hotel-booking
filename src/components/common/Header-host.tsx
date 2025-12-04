@@ -22,7 +22,7 @@ const steps = [
   "publish", // Step 14 (if you have one)
 ];
 
-export default function HostHeaderWithProgress() {
+export default function HostHeader() {
   const router = useRouter();
   const pathname = usePathname();
   const [currentStep, setCurrentStep] = useState(1);

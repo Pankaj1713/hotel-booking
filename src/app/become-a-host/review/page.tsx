@@ -3,6 +3,7 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import Link from "next/link";
+import HostHeader from "@/components/common/Header-host";
 export default function Home() {
   const router = useRouter();
 
@@ -15,6 +16,7 @@ export default function Home() {
   };
   return (
     <div>
+      <HostHeader />
       <div className="container mx-auto">
         <div className="flex flex-col xl:flex-row">
           <div className="w-full xl:w-[55%] relative ">
@@ -128,7 +130,7 @@ export default function Home() {
                     Add a Payout Method
                   </h5>
                   <p className="light-text-color text-sm mt-0.5 pl-[45px]">
-                   {` You'll need to set up your payouts in order to get paid.`}
+                    {` You'll need to set up your payouts in order to get paid.`}
                   </p>
                   <a
                     className="text-[#073A56] mt-4 font-medium ml-[45px] underline inline-flex gap-2 items-center hover:no-underline"

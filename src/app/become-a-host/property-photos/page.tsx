@@ -1,45 +1,128 @@
 "use client";
+import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function PropertyPhotos() {
   const router = useRouter();
 
+  const [photos, setPhotos] = useState<File[]>([]);
+  const [previewUrls, setPreviewUrls] = useState<string[]>([]);
+  const [coverIndex, setCoverIndex] = useState<number | null>(null);
+
+  // ---------------------------
+  // HANDLE FILE UPLOAD
+  // ---------------------------
+  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files) return;
+
+    const fileArray = Array.from(files);
+
+    // Update File objects
+    const updatedPhotos = [...photos, ...fileArray];
+    setPhotos(updatedPhotos);
+
+    // Create preview URLs
+    const newUrls = fileArray.map((file) => URL.createObjectURL(file));
+    const updatedUrls = [...previewUrls, ...newUrls];
+    setPreviewUrls(updatedUrls);
+
+    // Set default cover photo when first upload happens
+    if (coverIndex === null && updatedUrls.length > 0) {
+      setCoverIndex(0);
+    }
+  };
+
+  // ---------------------------
+  // DELETE Photo
+  // ---------------------------
+  const handleDelete = (index: number) => {
+    const updatedPhotos = [...photos];
+    const updatedPreviews = [...previewUrls];
+
+    updatedPhotos.splice(index, 1);
+    updatedPreviews.splice(index, 1);
+
+    setPhotos(updatedPhotos);
+    setPreviewUrls(updatedPreviews);
+
+    // FIX: Reset cover logic after deletion
+    if (index === coverIndex) {
+      // Deleted the cover photo
+      setCoverIndex(updatedPreviews.length ? 0 : null);
+    } else if (coverIndex !== null && index < coverIndex) {
+      // Shift cover index if a photo before cover is removed
+      setCoverIndex(coverIndex - 1);
+    }
+  };
+
+  // ---------------------------
+  // SET COVER PHOTO
+  // ---------------------------
+  const handleSetCover = (index: number) => {
+    setCoverIndex(index);
+  };
+
+  const handleReplacePhoto = (
+    e: React.ChangeEvent<HTMLInputElement>,
+    index: number
+  ) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Replace File object
+    const updatedPhotos = [...photos];
+    updatedPhotos[index] = file;
+    setPhotos(updatedPhotos);
+
+    // Replace preview URL
+    const updatedPreviews = [...previewUrls];
+    updatedPreviews[index] = URL.createObjectURL(file);
+    setPreviewUrls(updatedPreviews);
+  };
+
+  // ---------------------------
+  // NEXT Button
+  // ---------------------------
   const handleNext = () => {
+    const payload = { photos, previewUrls, coverIndex };
+    console.log({ payload });
+
     router.push("/become-a-host/create-title");
   };
 
-  const handleBack = () => {
-    router.back();
-  };
+  const handleBack = () => router.back();
 
   return (
     <div>
+      <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
-          <div className="w-full xl:w-[55%] relative ">
+          <div className="w-full xl:w-[55%] relative">
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
               <h2 className="text-[32px] font-bold my-8">
                 Add photos to your listing{" "}
                 <span className="text-[24px] font-medium">
                   (Choose at least 5 photos)
-                </span>{" "}
+                </span>
               </h2>
+
               <p className="mb-8 leading-5 light-text-color">
                 Upload at least one photo to publish your listing. We strongly
-                suggest adding multiple photos to attract attention to your
-                listing. Do not include images of your stay name or contact
-                information.
+                suggest adding multiple photos to attract attention.
               </p>
 
+              {/* Upload Box */}
               <div className="w-full h-[196px] border border-dashed border-color-2 rounded-[12px] relative">
                 <div className="absolute w-full h-full flex justify-center items-center">
                   <div>
                     <i className="flex justify-center mb-5">
                       <Image
                         src="/upload-gray-icon.svg"
-                        alt="Icon"
+                        alt="Upload"
                         width={28}
                         height={34}
                       />
@@ -47,97 +130,88 @@ export default function PropertyPhotos() {
                     <span className="primary-btn">Upload Photos</span>
                   </div>
                 </div>
+
                 <input
                   className="absolute w-full h-full cursor-pointer opacity-0"
                   type="file"
+                  multiple
+                  accept="image/*"
+                  onChange={handleFileUpload}
                 />
               </div>
 
-              <div className="grid grid-cols-2 gap-1 mt-7">
-                <div className="relative">
-                  <div className="flex flex-col sm:flex-row justify-between absolute top-3 left-3 right-3 bottom-3">
-                    <div>
-                      <span className="text-[12px] text-white bg-[rgba(18,18,18,0.48)] px-2 py-1 rounded-[4px]">
-                        Cover Photo
-                      </span>
-                    </div>
-                    <div className="flex gap-1">
-                      <a
-                        className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center  transition-colors duration-300 ease-in-out hover:bg-gray-200"
-                        href="javascript://"
-                      >
-                        <Image
-                          src="/pencil-black-icon.svg"
-                          alt="Icon"
-                          width={14}
-                          height={14}
-                        />
-                      </a>
+              {/* Uploaded Images */}
+              {previewUrls.length > 0 && (
+                <div className="grid grid-cols-2 gap-1 mt-7">
+                  {previewUrls.map((src, index) => (
+                    <div className="relative" key={index}>
+                      {/* Hidden file input for editing */}
+                      <input
+                        type="file"
+                        accept="image/*"
+                        className="hidden"
+                        id={`edit-input-${index}`}
+                        onChange={(e) => handleReplacePhoto(e, index)}
+                      />
 
-                      <a
-                        className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center  transition-colors duration-300 ease-in-out hover:bg-red-200"
-                        href="javascript://"
-                      >
-                        <Image
-                          src="/delete-black-icon.svg"
-                          alt="Icon"
-                          width={11}
-                          height={14}
-                        />
-                      </a>
-                    </div>
-                  </div>
-                  <Image
-                    src="/product.png"
-                    alt="Icon"
-                    width={340}
-                    height={176}
-                    className="w-full h-[176px] rounded-[12px] object-cover"
-                  />
-                </div>
-                <div className="relative">
-                  <div className="flex flex-col sm:flex-row justify-between absolute top-3 left-3 right-3 bottom-3">
-                    <div>
-                      <span className="text-[12px] text-white bg-[rgba(18,18,18,0.48)] px-2 py-1 rounded-[4px]">
-                        Cover Photo
-                      </span>
-                    </div>
-                    <div className="flex gap-1">
-                      <a
-                        className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center  transition-colors duration-300 ease-in-out hover:bg-gray-200"
-                        href="javascript://"
-                      >
-                        <Image
-                          src="/pencil-black-icon.svg"
-                          alt="Icon"
-                          width={14}
-                          height={14}
-                        />
-                      </a>
+                      {/* Overlay Controls */}
+                      <div className="flex flex-col sm:flex-row justify-between absolute top-3 left-3 right-3 bottom-3">
+                        <div>
+                          {coverIndex === index && (
+                            <span className="text-[12px] text-white bg-[rgba(18,18,18,0.48)] px-2 py-1 rounded-[4px]">
+                              Cover Photo
+                            </span>
+                          )}
+                        </div>
 
-                      <a
-                        className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center  transition-colors duration-300 ease-in-out hover:bg-red-200"
-                        href="javascript://"
-                      >
-                        <Image
-                          src="/delete-black-icon.svg"
-                          alt="Icon"
-                          width={11}
-                          height={14}
-                        />
-                      </a>
+                        <div className="flex gap-1">
+                          {/* Edit (replace photo) */}
+                          <button
+                            onClick={() =>
+                              document
+                                .getElementById(`edit-input-${index}`)
+                                ?.click()
+                            }
+                            className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center hover:bg-gray-200"
+                          >
+                            <Image
+                              src="/pencil-black-icon.svg"
+                              alt="Edit Photo"
+                              width={14}
+                              height={14}
+                            />
+                          </button>
+
+                          {/* Delete */}
+                          <button
+                            onClick={() => handleDelete(index)}
+                            className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center hover:bg-red-200"
+                          >
+                            <Image
+                              src="/delete-black-icon.svg"
+                              alt="Delete"
+                              width={11}
+                              height={14}
+                            />
+                          </button>
+                        </div>
+                      </div>
+
+                      {/* Image */}
+                      <Image
+                        src={src}
+                        alt="Uploaded"
+                        width={340}
+                        height={176}
+                        className="w-full h-[176px] rounded-[12px] object-cover"
+                      />
                     </div>
-                  </div>
-                  <Image
-                    src="/product.png"
-                    alt="Icon"
-                    width={340}
-                    height={176}
-                    className="w-full h-[176px] rounded-[12px] object-cover"
-                  />
+                  ))}
                 </div>
-              </div>
+              )}
             </div>
+
+            {/* Footer Buttons */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
                 <Button
@@ -155,9 +229,10 @@ export default function PropertyPhotos() {
                 </Button>
 
                 <Button
-                  className="flex items-center gap-5"
                   onClick={handleNext}
                   variant="primary"
+                  disabled={photos.length < 5}
+                  className="flex items-center gap-5 disabled:opacity-50"
                 >
                   Next
                   <Image
@@ -170,10 +245,12 @@ export default function PropertyPhotos() {
               </div>
             </div>
           </div>
-          <div className="w-[45%] hidden xl:flex ">
+
+          {/* Right Side */}
+          <div className="w-[45%] hidden xl:flex">
             <Image
               src="/step-seven-img.png"
-              alt="Icon"
+              alt="Side Banner"
               className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
               height={1024}

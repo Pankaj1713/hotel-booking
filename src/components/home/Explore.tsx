@@ -95,6 +95,8 @@ const HeroBanner = ({ listings }: { listings: Listing[] }) => (
 
               <Link
                 href={`/details/${item.id}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex gap-1.5 items-center"
               >
                 <span className="underline hover:no-underline">

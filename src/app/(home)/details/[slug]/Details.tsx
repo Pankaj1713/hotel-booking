@@ -212,7 +212,7 @@ const Details = ({ hotelId }: { hotelId: string }) => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-22 bg-white z-50">
+        <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-22 bg-white z-10">
           {sections.map((section) => (
             <button
               key={section}

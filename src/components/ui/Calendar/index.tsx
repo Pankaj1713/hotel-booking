@@ -152,14 +152,14 @@ export default function Calendar({
       <div className="flex justify-between mb-6 pb-4 border-b">
         <button
           onClick={prevMonth}
-          className="p-2 border rounded-full text-gray-600 hover:bg-gray-100 transition-colors"
+          className="p-2 border rounded-full text-white bg-[#353535] transition-colors"
         >
           <ChevronLeft size={20} />
         </button>
 
         <button
           onClick={nextMonth}
-          className="p-2 border rounded-full text-gray-600 hover:bg-gray-100 transition-colors"
+          className="p-2 border rounded-full text-white bg-[#353535] transition-colors"
         >
           <ChevronRight size={20} />
         </button>

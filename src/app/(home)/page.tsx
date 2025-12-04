@@ -30,7 +30,6 @@ export default function Home() {
       image: "/product.png",
       isWishlisted: true,
     },
-    // Add as many as you want...
   ];
 
   return (

@@ -1,145 +1,91 @@
 "use client";
 
+import { APIS } from "@/api/endPoints";
+import { postAPI } from "@/api/services";
+import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
 
 export default function PropertyType() {
   const router = useRouter();
+  const [placeCategory, setPlaceCategory] = useState<string>("House");
 
-  const handleNext = () => {
-    router.push("/become-a-host/places");
+  const PROPERTY_TYPES = [
+    { label: "House", icon: "/home-black-icon.svg" },
+    { label: "Apartment", icon: "/apartment-black-icon.svg" },
+    { label: "Guesthouse", icon: "/ghouse-black-icon.svg" },
+    { label: "Hotel", icon: "/hotel-black-icon.svg" },
+    { label: "Dom", icon: "/dom-black-icon.svg" },
+    { label: "Cabin", icon: "/cabin-black-icon.svg" },
+  ];
+
+  const handleNext = async () => {
+    const payload = { placeCategory, stepCount: 1 };
+
+    // const res = await postAPI(APIS.CREATE_PROPERTY, payload);
+    // if (res) {
+    //   const id = res?.data?._id;
+    //   localStorage.setItem("propertyId", id);
+    // }
+    router.push(`/become-a-host/places`);
   };
 
-  const handleBack = () => {
-    router.back();
-  };
+  const handleBack = () => router.back();
 
   return (
     <div>
+      <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
-          <div className="w-full xl:w-[55%] relative ">
+          <div className="w-full xl:w-[55%] relative">
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
               <h2 className="text-[32px] font-bold my-8">
                 What kind of place will you host?
               </h2>
 
+              {/* Dynamic Property Type List */}
               <div className="grid grid-cols-2 gap-3">
-                <label className="custom-radio-btn cursor-pointer">
-                  <input
-                    className="absolute opacity-0"
-                    type="radio"
-                    defaultChecked
-                    name="radio"
-                  />
-                  <span className="h-[64px] gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                    <i>
-                      <Image
-                        src="/home-black-icon.svg"
-                        alt="Icon"
-                        width={24}
-                        height={23}
-                      />
-                    </i>{" "}
-                    House
-                  </span>
-                </label>
-                <label className="custom-radio-btn cursor-pointer">
-                  <input
-                    className="absolute opacity-0"
-                    type="radio"
-                    name="radio"
-                  />
-                  <span className="h-[64px]  gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                    <i>
-                      <Image
-                        src="/apartment-black-icon.svg"
-                        alt="Icon"
-                        width={22}
-                        height={22}
-                      />
-                    </i>
-                    Apartment
-                  </span>
-                </label>
-                <label className="custom-radio-btn cursor-pointer">
-                  <input
-                    className="absolute opacity-0"
-                    type="radio"
-                    name="radio"
-                  />
-                  <span className="h-[64px]  gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                    <i>
-                      <Image
-                        src="/ghouse-black-icon.svg"
-                        alt="Icon"
-                        width={24}
-                        height={24}
-                      />
-                    </i>
-                    Guesthouse
-                  </span>
-                </label>
+                {PROPERTY_TYPES.map((item) => (
+                  <label
+                    key={item.label}
+                    className="custom-radio-btn cursor-pointer"
+                  >
+                    <input
+                      className="absolute opacity-0"
+                      type="radio"
+                      name="placeCategory"
+                      value={item.label}
+                      checked={placeCategory === item.label}
+                      onChange={() => setPlaceCategory(item.label)}
+                    />
 
-                <label className="custom-radio-btn cursor-pointer">
-                  <input
-                    className="absolute opacity-0"
-                    type="radio"
-                    name="radio"
-                  />
-                  <span className="h-[64px] gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                    <i>
-                      <Image
-                        src="/hotel-black-icon.svg"
-                        alt="Icon"
-                        width={24}
-                        height={24}
-                      />
-                    </i>
-                    Guesthouse
-                  </span>
-                </label>
-
-                <label className="custom-radio-btn cursor-pointer">
-                  <input
-                    className="absolute opacity-0"
-                    type="radio"
-                    name="radio"
-                  />
-                  <span className="h-[64px]  gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                    <i>
-                      <Image
-                        src="/dom-black-icon.svg"
-                        alt="Icon"
-                        width={24}
-                        height={24}
-                      />
-                    </i>
-                    Dom
-                  </span>
-                </label>
-
-                <label className="custom-radio-btn cursor-pointer">
-                  <input
-                    className="absolute opacity-0"
-                    type="radio"
-                    name="radio"
-                  />
-                  <span className="h-[64px] gap-2 flex justify-center items-center checkmark text-base font-medium rounded-[64px] border border-color-2 transition-colors duration-300 ease-in-out hover:bg-gray-100">
-                    <i>
-                      <Image
-                        src="/cabin-black-icon.svg"
-                        alt="Icon"
-                        width={24}
-                        height={23}
-                      />
-                    </i>
-                    Cabin
-                  </span>
-                </label>
+                    <span
+                      className={`
+                        h-[64px] gap-2 flex justify-center items-center checkmark 
+                        text-base font-medium rounded-[64px]
+                        border border-color-2 transition-colors duration-300 ease-in-out
+                        hover:bg-gray-100
+                        ${placeCategory === item.label ? "bg-gray-100" : ""}
+                      `}
+                    >
+                      <i>
+                        <Image
+                          src={item.icon}
+                          alt="Icon"
+                          width={24}
+                          height={24}
+                        />
+                      </i>
+                      {item.label}
+                    </span>
+                  </label>
+                ))}
               </div>
             </div>
+
+            {/* Footer */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
                 <Button
@@ -172,10 +118,11 @@ export default function PropertyType() {
               </div>
             </div>
           </div>
-          <div className="w-[45%] hidden xl:flex ">
+
+          <div className="w-[45%] hidden xl:flex">
             <Image
               src="/step-two-img.png"
-              alt="Icon"
+              alt="Step Image"
               className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
               height={1024}

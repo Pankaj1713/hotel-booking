@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
+import HostHeader from "@/components/common/Header-host";
 
 export default function Listing() {
   const [room, setroom] = useState(1);
@@ -33,6 +34,7 @@ export default function Listing() {
 
   return (
     <div>
+      <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
           {/* Left Section */}

@@ -3,6 +3,7 @@ import { useState } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
+import HostHeader from "@/components/common/Header-host";
 
 interface AccordionProps {
   title: string;
@@ -72,6 +73,7 @@ export default function FewQuestions() {
   };
   return (
     <div>
+       <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
           <div className="w-full xl:w-[55%] relative">

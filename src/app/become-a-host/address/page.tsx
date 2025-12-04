@@ -1,4 +1,5 @@
 "use client";
+import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
@@ -14,6 +15,7 @@ export default function Address() {
   };
   return (
     <div>
+      <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
           <div className="w-full xl:w-[55%] relative ">

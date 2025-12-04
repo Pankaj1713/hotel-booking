@@ -20,7 +20,7 @@ AxiosInstance.interceptors.request.use(
   (config) => {
     const accessToken = store.getState()?.auth?.token;
     if (accessToken) {
-      config.headers["Bearer"] = ` ${accessToken}`;
+      config.headers["Authorization"] = `Bearer ${accessToken}`;
     }
 
     return config;
@@ -38,11 +38,14 @@ AxiosInstance.interceptors.response.use(
 
       if (unauthorizedCodes.includes(status)) {
         toast.error(data?.message || "Unauthorized");
-        store.dispatch(logout());
+        // store.dispatch(logout());
+        // if (typeof window !== "undefined") {
+        //   window.location.href = "/";
+        // }
         return;
       }
 
-      toast.error(data?.message || "Server error occurred");
+      toast.error(data?.data || "Server error occurred");
     } else {
       toast.error("Network error. Please try again.");
     }
