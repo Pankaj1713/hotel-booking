@@ -43,3 +43,19 @@ export async function uploadToS3(file) {
     };
   }
 }
+
+export async function deleteFromS3(fileName) {
+  const s3 = new AWS.S3();
+
+  const params = {
+    Bucket: process.env.NEXT_PUBLIC_AWS_BUCKET_NAME,
+    Key: fileName,
+  };
+
+  try {
+    await s3.deleteObject(params).promise();
+    return { success: true };
+  } catch (err) {
+    return { success: false, error: err.message };
+  }
+}

@@ -22,7 +22,11 @@ const steps = [
   "publish", // Step 14 (if you have one)
 ];
 
-export default function HostHeader() {
+export default function HostHeader({
+  onSaveExit,
+}: {
+  onSaveExit?: () => void;
+}) {
   const router = useRouter();
   const pathname = usePathname();
   const [currentStep, setCurrentStep] = useState(1);
@@ -36,7 +40,8 @@ export default function HostHeader() {
   const totalSteps = steps.length;
   const percent = Math.min((currentStep / totalSteps) * 100, 100);
 
-  const handleSaveExit = () => {
+  const handleSaveExit = async () => {
+    if (onSaveExit) await onSaveExit();
     router.push("/dashboard");
   };
 
@@ -47,15 +52,16 @@ export default function HostHeader() {
         <div className="container mx-auto">
           <div className="flex h-20 items-center justify-between">
             {/* Left */}
-            <Link
-              href="/help-center"
-              className="text-gray-600 text-base"
-            >
+            <Link href="/help-center" className="text-gray-600 text-base">
               Help Center
             </Link>
 
             {/* Center Logo */}
-            <Link href="/" aria-label="Home" className="inline-flex items-center">
+            <Link
+              href="/"
+              aria-label="Home"
+              className="inline-flex items-center"
+            >
               <Image src="/logo.svg" alt="Logo" width={168} height={52} />
             </Link>
 

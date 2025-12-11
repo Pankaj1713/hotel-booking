@@ -13,8 +13,6 @@ export default function Places() {
   const propertyId =
     typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
 
-  console.log({ propertyId });
-
   const [placeType, setPlaceType] = useState<string>("entire-place");
 
   const placeOptions = [
@@ -23,9 +21,6 @@ export default function Places() {
     { value: "shared-room", label: "A Shared Room" },
   ];
 
-  // FETCH EXISTING PROPERTY DETAILS (DYNAMIC)
-
-  // HANDLE NEXT STEP
   const handleNext = async () => {
     if (!propertyId) {
       console.error("No propertyId found!");
@@ -38,12 +33,7 @@ export default function Places() {
       stepCount: 2,
     };
 
-    // console.log({ payload });
-
-    // const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
-
-    // console.log("Response:", res);
-
+    const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
     router.push("/become-a-host/rooms-and-guests");
   };
 
@@ -53,7 +43,7 @@ export default function Places() {
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           {/* LEFT SIDE CONTENT */}

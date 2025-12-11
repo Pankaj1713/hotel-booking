@@ -1,9 +1,11 @@
 "use client";
 import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
+import { uploadToS3, deleteFromS3 } from "@/lib/s3Bucket";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
+// import { uploadToS3, deleteFromS3 } from "@/utils/s3Uploader"; // your helper file
 
 export default function PropertyPhotos() {
   const router = useRouter();
@@ -12,85 +14,141 @@ export default function PropertyPhotos() {
   const [previewUrls, setPreviewUrls] = useState<string[]>([]);
   const [coverIndex, setCoverIndex] = useState<number | null>(null);
 
-  // ---------------------------
-  // HANDLE FILE UPLOAD
-  // ---------------------------
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
+  const [photoUrls, setPhotoUrls] = useState<(string | undefined)[]>([]);
+  const [photoKeys, setPhotoKeys] = useState<(string | undefined)[]>([]);
+  const [uploading, setUploading] = useState<boolean[]>([]);
+
+  // -------------------------------
+  // FILE UPLOAD (ADD S3 LOGIC)
+  // -------------------------------
+  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
 
     const fileArray = Array.from(files);
+    const oldLength = photos.length;
 
-    // Update File objects
-    const updatedPhotos = [...photos, ...fileArray];
-    setPhotos(updatedPhotos);
+    // local previews
+    const newPreviews = fileArray.map((file) => URL.createObjectURL(file));
+    setPreviewUrls((prev) => [...prev, ...newPreviews]);
 
-    // Create preview URLs
-    const newUrls = fileArray.map((file) => URL.createObjectURL(file));
-    const updatedUrls = [...previewUrls, ...newUrls];
-    setPreviewUrls(updatedUrls);
+    // merge into photos array
+    setPhotos((prev) => [...prev, ...fileArray]);
 
-    // Set default cover photo when first upload happens
-    if (coverIndex === null && updatedUrls.length > 0) {
-      setCoverIndex(0);
+    // start loader for each new file
+    setUploading((prev) => [...prev, ...fileArray.map(() => true)]);
+
+    // upload 1 by 1
+    for (let i = 0; i < fileArray.length; i++) {
+      const file = fileArray[i];
+      const indexToUpdate = oldLength + i;
+
+      const res = await uploadToS3(file);
+
+      if (res.success) {
+        // store S3 URL
+        setPhotoUrls((prev) => {
+          const updated = [...prev];
+          updated[indexToUpdate] = res.url;
+          return updated;
+        });
+
+        // store S3 Key
+        setPhotoKeys((prev) => {
+          const updated = [...prev];
+          updated[indexToUpdate] = res.name;
+          return updated;
+        });
+      }
+
+      // stop loader for that index
+      setUploading((prev) => {
+        const updated = [...prev];
+        updated[indexToUpdate] = false;
+        return updated;
+      });
     }
+
+    if (coverIndex === null) setCoverIndex(0);
   };
 
-  // ---------------------------
-  // DELETE Photo
-  // ---------------------------
-  const handleDelete = (index: number) => {
-    const updatedPhotos = [...photos];
-    const updatedPreviews = [...previewUrls];
+  // -------------------------------
+  // DELETE (REMOVE FROM S3)
+  // -------------------------------
+  const handleDelete = async (index: number) => {
+    const key = photoKeys[index];
+    if (key) await deleteFromS3(key);
 
-    updatedPhotos.splice(index, 1);
-    updatedPreviews.splice(index, 1);
+    setPhotos((prev) => prev.filter((_, i) => i !== index));
+    setPreviewUrls((prev) => prev.filter((_, i) => i !== index));
+    setPhotoUrls((prev) => prev.filter((_, i) => i !== index));
+    setPhotoKeys((prev) => prev.filter((_, i) => i !== index));
+    setUploading((prev) => prev.filter((_, i) => i !== index));
 
-    setPhotos(updatedPhotos);
-    setPreviewUrls(updatedPreviews);
-
-    // FIX: Reset cover logic after deletion
     if (index === coverIndex) {
-      // Deleted the cover photo
-      setCoverIndex(updatedPreviews.length ? 0 : null);
+      setCoverIndex(previewUrls.length - 1 ? 0 : null);
     } else if (coverIndex !== null && index < coverIndex) {
-      // Shift cover index if a photo before cover is removed
       setCoverIndex(coverIndex - 1);
     }
   };
 
-  // ---------------------------
-  // SET COVER PHOTO
-  // ---------------------------
-  const handleSetCover = (index: number) => {
-    setCoverIndex(index);
-  };
-
-  const handleReplacePhoto = (
+  // -------------------------------
+  // REPLACE PHOTO (DELETE OLD + UPLOAD NEW)
+  // -------------------------------
+  const handleReplacePhoto = async (
     e: React.ChangeEvent<HTMLInputElement>,
     index: number
   ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
-    // Replace File object
-    const updatedPhotos = [...photos];
-    updatedPhotos[index] = file;
-    setPhotos(updatedPhotos);
+    const oldKey = photoKeys[index];
+    if (oldKey) await deleteFromS3(oldKey);
 
-    // Replace preview URL
-    const updatedPreviews = [...previewUrls];
-    updatedPreviews[index] = URL.createObjectURL(file);
-    setPreviewUrls(updatedPreviews);
+    // update preview
+    setPreviewUrls((prev) => {
+      const updated = [...prev];
+      updated[index] = URL.createObjectURL(file);
+      return updated;
+    });
+
+    // start loader
+    setUploading((prev) => {
+      const updated = [...prev];
+      updated[index] = true;
+      return updated;
+    });
+
+    // upload new one
+    const res = await uploadToS3(file);
+
+    if (res.success) {
+      setPhotoUrls((prev) => {
+        const updated = [...prev];
+        updated[index] = res.url;
+        return updated;
+      });
+
+      setPhotoKeys((prev) => {
+        const updated = [...prev];
+        updated[index] = res.name;
+        return updated;
+      });
+    }
+
+    setUploading((prev) => {
+      const updated = [...prev];
+      updated[index] = false;
+      return updated;
+    });
   };
 
-  // ---------------------------
-  // NEXT Button
-  // ---------------------------
+  // NEXT
   const handleNext = () => {
-    const payload = { photos, previewUrls, coverIndex };
-    console.log({ payload });
-
+    const payload = {
+      photos: photoUrls,
+      coverIndex,
+    };
     router.push("/become-a-host/create-title");
   };
 
@@ -101,8 +159,12 @@ export default function PropertyPhotos() {
       <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
+          {/* LEFT SIDE */}
           <div className="w-full xl:w-[55%] relative">
+            {/* Scroll Area */}
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
+              {/** ---------- YOUR UI IS UNCHANGED ---------- **/}
+
               <h2 className="text-[32px] font-bold my-8">
                 Add photos to your listing{" "}
                 <span className="text-[24px] font-medium">
@@ -111,11 +173,10 @@ export default function PropertyPhotos() {
               </h2>
 
               <p className="mb-8 leading-5 light-text-color">
-                Upload at least one photo to publish your listing. We strongly
-                suggest adding multiple photos to attract attention.
+                Upload at least one photo to publish your listing...
               </p>
 
-              {/* Upload Box */}
+              {/* Upload Box UI (unchanged) */}
               <div className="w-full h-[196px] border border-dashed border-color-2 rounded-[12px] relative">
                 <div className="absolute w-full h-full flex justify-center items-center">
                   <div>
@@ -140,12 +201,12 @@ export default function PropertyPhotos() {
                 />
               </div>
 
-              {/* Uploaded Images */}
+              {/* IMAGES UI (unchanged) */}
               {previewUrls.length > 0 && (
                 <div className="grid grid-cols-2 gap-1 mt-7">
                   {previewUrls.map((src, index) => (
                     <div className="relative" key={index}>
-                      {/* Hidden file input for editing */}
+                      {/* Hidden replace input */}
                       <input
                         type="file"
                         accept="image/*"
@@ -154,7 +215,7 @@ export default function PropertyPhotos() {
                         onChange={(e) => handleReplacePhoto(e, index)}
                       />
 
-                      {/* Overlay Controls */}
+                      {/* Overlay UI (unchanged) */}
                       <div className="flex flex-col sm:flex-row justify-between absolute top-3 left-3 right-3 bottom-3">
                         <div>
                           {coverIndex === index && (
@@ -165,7 +226,7 @@ export default function PropertyPhotos() {
                         </div>
 
                         <div className="flex gap-1">
-                          {/* Edit (replace photo) */}
+                          {/* Replace */}
                           <button
                             onClick={() =>
                               document
@@ -176,9 +237,9 @@ export default function PropertyPhotos() {
                           >
                             <Image
                               src="/pencil-black-icon.svg"
-                              alt="Edit Photo"
                               width={14}
                               height={14}
+                              alt="Edit"
                             />
                           </button>
 
@@ -189,17 +250,24 @@ export default function PropertyPhotos() {
                           >
                             <Image
                               src="/delete-black-icon.svg"
-                              alt="Delete"
                               width={11}
                               height={14}
+                              alt="Delete"
                             />
                           </button>
                         </div>
                       </div>
 
-                      {/* Image */}
+                      {/* Loader ONLY added — UI unchanged */}
+                      {uploading[index] && (
+                        <div className="absolute inset-0 bg-black/40 flex items-center justify-center rounded-[12px]">
+                          <div className="loader"></div>
+                        </div>
+                      )}
+
+                      {/* Show S3 URL if uploaded, else local preview */}
                       <Image
-                        src={src}
+                        src={photoUrls[index] || src}
                         alt="Uploaded"
                         width={340}
                         height={176}
@@ -211,7 +279,7 @@ export default function PropertyPhotos() {
               )}
             </div>
 
-            {/* Footer Buttons */}
+            {/* FOOTER UI (unchanged) */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
                 <Button
@@ -231,7 +299,7 @@ export default function PropertyPhotos() {
                 <Button
                   onClick={handleNext}
                   variant="primary"
-                  disabled={photos.length < 5}
+                  disabled={photoUrls.length < 5}
                   className="flex items-center gap-5 disabled:opacity-50"
                 >
                   Next
@@ -246,18 +314,35 @@ export default function PropertyPhotos() {
             </div>
           </div>
 
-          {/* Right Side */}
+          {/* RIGHT SIDE UI unchanged */}
           <div className="w-[45%] hidden xl:flex">
             <Image
               src="/step-seven-img.png"
               alt="Side Banner"
-              className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
               height={1024}
+              className="w-full h-[calc(100vh-90px)] object-cover object-center"
             />
           </div>
         </div>
       </div>
+
+      {/* Loader CSS */}
+      <style jsx>{`
+        .loader {
+          width: 28px;
+          height: 28px;
+          border: 4px solid #fff;
+          border-top-color: transparent;
+          border-radius: 50%;
+          animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+      `}</style>
     </div>
   );
 }

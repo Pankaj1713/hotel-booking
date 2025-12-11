@@ -24,11 +24,11 @@ export default function PropertyType() {
   const handleNext = async () => {
     const payload = { placeCategory, stepCount: 1 };
 
-    // const res = await postAPI(APIS.CREATE_PROPERTY, payload);
-    // if (res) {
-    //   const id = res?.data?._id;
-    //   localStorage.setItem("propertyId", id);
-    // }
+    const res = await postAPI(APIS.CREATE_PROPERTY, payload);
+    if (res) {
+      const id = res?.data?._id;
+      localStorage.setItem("propertyId", id);
+    }
     router.push(`/become-a-host/places`);
   };
 
@@ -36,7 +36,7 @@ export default function PropertyType() {
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           <div className="w-full xl:w-[55%] relative">

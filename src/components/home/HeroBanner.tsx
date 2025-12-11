@@ -181,7 +181,6 @@ const HeroBanner = () => {
               onChange={(v) => setDestination(v)}
               onSelect={(place) => {
                 setDestination(place.formatted_address || "");
-                console.log("Selected place:", place);
               }}
             />
 

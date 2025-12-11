@@ -4,15 +4,20 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
+import { putAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
 
 export default function RoomsAndGuests() {
-  const [guests, setguests] = useState(1);
+  const [guestCapacity, setGuestCapacity] = useState(1);
   const [bedrooms, setbedrooms] = useState(1);
   const [beds, setbeds] = useState(1);
   const [bathrooms, setBathrooms] = useState(1);
-  const [nannies, setNannies] = useState(1);
+  const [nanniesOrDriversRoom, setNanniesOrDriversRoom] = useState(1);
 
   const router = useRouter();
+
+  const propertyId =
+    typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
 
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
@@ -28,8 +33,31 @@ export default function RoomsAndGuests() {
     setter(value + 1);
   };
 
-  const handleNext = () => {
-    router.push("/become-a-host/address");
+  const handleNext = async () => {
+    if (!propertyId) {
+      console.error("Property ID not found");
+      return;
+    }
+
+    const payload = {
+      propertyId,
+      guestCapacity,
+      bedrooms,
+      beds,
+      bathrooms,
+      nanniesOrDriversRoom,
+      stepCount: 3,
+    };
+
+    try {
+      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+
+      if (res?.status === 200) {
+        router.push("/become-a-host/address");
+      }
+    } catch (error) {
+      console.error("Submission failed:", error);
+    }
   };
 
   const handleBack = () => {
@@ -38,7 +66,7 @@ export default function RoomsAndGuests() {
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           {/* Left Section */}
@@ -55,17 +83,17 @@ export default function RoomsAndGuests() {
                   <div className="flex items-center space-x-3">
                     <button
                       type="button"
-                      onClick={() => decrement(setguests, guests)}
+                      onClick={() => decrement(setGuestCapacity, guestCapacity)}
                       className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
                     <span className="text-sm block w-7 text-center">
-                      {guests}
+                      {guestCapacity}
                     </span>
                     <button
                       type="button"
-                      onClick={() => increment(setguests, guests)}
+                      onClick={() => increment(setGuestCapacity, guestCapacity)}
                       className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +
@@ -151,17 +179,21 @@ export default function RoomsAndGuests() {
                   <div className="flex items-center space-x-3">
                     <button
                       type="button"
-                      onClick={() => decrement(setNannies, nannies)}
+                      onClick={() =>
+                        decrement(setNanniesOrDriversRoom, nanniesOrDriversRoom)
+                      }
                       className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
                     <span className="text-sm block w-7 text-center">
-                      {nannies}
+                      {nanniesOrDriversRoom}
                     </span>
                     <button
                       type="button"
-                      onClick={() => increment(setNannies, nannies)}
+                      onClick={() =>
+                        increment(setNanniesOrDriversRoom, nanniesOrDriversRoom)
+                      }
                       className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +

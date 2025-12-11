@@ -7,6 +7,7 @@ const nextConfig = {
     ignoreBuildErrors: true,
   },
   images: {
+    domains: ["lebanonb.s3.me-south-1.amazonaws.com"],
     remotePatterns: [
       {
         protocol: "https",

@@ -147,7 +147,6 @@ const Details = ({ hotelId }: { hotelId: string }) => {
       children: guests.children,
     };
 
-    console.log("REQUEST TO BOOK DATA:", payload);
   };
 
   const scrollLeft = () => {

@@ -5,15 +5,23 @@ import { ChevronDown } from "lucide-react";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
+import { putAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
 
 interface AccordionProps {
   title: string;
   options: string[];
+  selected: string[];
+  setSelected: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
-const Accordion = ({ title, options }: AccordionProps) => {
+const Accordion = ({
+  title,
+  options,
+  selected,
+  setSelected,
+}: AccordionProps) => {
   const [isOpen, setIsOpen] = useState(false);
-  const [selected, setSelected] = useState<string[]>([]);
 
   const handleCheckboxChange = (option: string) => {
     setSelected((prev) =>
@@ -51,7 +59,7 @@ const Accordion = ({ title, options }: AccordionProps) => {
             {options.map((option) => (
               <label
                 key={option}
-                className="flex items-center gap-3  cursor-pointer"
+                className="flex items-center gap-3 cursor-pointer"
               >
                 <input
                   type="checkbox"
@@ -71,10 +79,36 @@ const Accordion = ({ title, options }: AccordionProps) => {
 };
 
 export default function Amenities() {
+  const [standoutAmenities, setStandoutAmenities] = useState<string[]>([]);
+  const [guestFavorites, setGuestFavourites] = useState<string[]>([]);
+  const [safetyItems, setSafetyItems] = useState<string[]>([]);
   const router = useRouter();
 
-  const handleNext = () => {
-    router.push("/become-a-host/property-photos");
+  const handleNext = async () => {
+    const propertyId =
+      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+
+    if (!propertyId) return;
+
+    const payload = {
+      propertyId,
+      amenities: {
+        standoutAmenities,
+        guestFavorites,
+        safetyItems,
+      },
+      stepCount: 5,
+    };
+
+    try {
+      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+
+      if (res?.data) {
+        router.push("/become-a-host/property-photos");
+      }
+    } catch (error) {
+      console.error("Failed to submit amenities", error);
+    }
   };
 
   const handleBack = () => {
@@ -83,7 +117,7 @@ export default function Amenities() {
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           <div className="w-full xl:w-[55%] relative">
@@ -106,6 +140,8 @@ export default function Amenities() {
                     "Outdoor Dinning Area",
                     "Exercise Equipment",
                   ]}
+                  selected={standoutAmenities}
+                  setSelected={setStandoutAmenities}
                 />
                 <Accordion
                   title="Guests Favourite"
@@ -120,6 +156,8 @@ export default function Amenities() {
                     "Dedicated Workspace",
                     "Outdoor Shower",
                   ]}
+                  selected={guestFavorites}
+                  setSelected={setGuestFavourites}
                 />
                 <Accordion
                   title="Safety Items"
@@ -129,6 +167,8 @@ export default function Amenities() {
                     "Carbon Monoxide Alarm",
                     "Fire Extinguisher",
                   ]}
+                  selected={safetyItems}
+                  setSelected={setSafetyItems}
                 />
               </div>
             </div>
