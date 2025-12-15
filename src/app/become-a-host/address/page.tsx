@@ -1,46 +1,119 @@
 "use client";
+
 import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+
+type LatLng = {
+  lat: number;
+  lng: number;
+};
+
 export default function Address() {
   const router = useRouter();
 
-  const handleNext = () => {
+  const addressRef = useRef<HTMLInputElement | null>(null);
+
+  const [address, setAddress] = useState<string>("");
+  const [latLng, setLatLng] = useState<LatLng | null>(null);
+
+  // ✅ Initialize Google Places Autocomplete
+  useEffect(() => {
+    if (!window.google || !addressRef.current) return;
+
+    const autocomplete = new google.maps.places.Autocomplete(
+      addressRef.current,
+      {
+        types: ["geocode"],
+      }
+    );
+
+    autocomplete.addListener("place_changed", () => {
+      const place: google.maps.places.PlaceResult = autocomplete.getPlace();
+
+      if (!place.geometry || !place.geometry.location) return;
+
+      const lat = place.geometry.location.lat();
+      const lng = place.geometry.location.lng();
+
+      setAddress(place.formatted_address ?? "");
+      setLatLng({ lat, lng });
+    });
+  }, []);
+
+  // ✅ Use Current Location
+  const handleCurrentLocation = (): void => {
+    if (!navigator.geolocation) return;
+
+    navigator.geolocation.getCurrentPosition(
+      (position: GeolocationPosition) => {
+        const lat = position.coords.latitude;
+        const lng = position.coords.longitude;
+
+        setLatLng({ lat, lng });
+
+        const geocoder = new google.maps.Geocoder();
+        geocoder.geocode(
+          { location: { lat, lng } },
+          (
+            results: google.maps.GeocoderResult[] | null,
+            status: google.maps.GeocoderStatus
+          ) => {
+            if (status === "OK" && results && results[0]) {
+              setAddress(results[0].formatted_address);
+            }
+          }
+        );
+      }
+    );
+  };
+
+  const handleNext = (): void => {
     router.push("/become-a-host/amenities");
   };
 
-  const handleBack = () => {
-    router.back();
-  };
   return (
     <div>
       <HostHeader />
+
       <div className="container mx-auto">
         <div className="flex">
-          <div className="w-full xl:w-[55%] relative ">
+          {/* LEFT */}
+          <div className="w-full xl:w-[55%] relative">
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
               <h2 className="text-[32px] font-bold my-8">
                 Where is your place located?
               </h2>
-              <div className="space-y-1">
-                <div>
+
+              <div className="space-y-4">
+                {/* Address input */}
+                <input
+                  ref={addressRef}
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  className="form-control"
+                  type="text"
+                  placeholder="Enter your address"
+                />
+
+                {/* Current location */}
+                <div
+                  className="relative cursor-pointer"
+                  onClick={handleCurrentLocation}
+                >
                   <input
-                    className="form-control"
+                    className="form-control !pl-17 cursor-pointer"
                     type="text"
-                    placeholder="Enter your address"
+                    placeholder="Use my current location"
+                    readOnly
                   />
-                </div>
-                <div className="relative">
-                  <input
-                    className="form-control !pl-17"
-                    type="text"
-                    placeholder="Use my current  location"
-                  />
-                  <i className="absolute my-auto left-4 top-0 bottom-0  bg-[#073A56] w-[40px] h-[40px] rounded-full flex justify-center items-center">
+
+                  <i className="absolute my-auto left-4 top-0 bottom-0 bg-[#073A56] w-[40px] h-[40px] rounded-full flex justify-center items-center">
                     <Image
                       src="/location-icon3.svg"
-                      alt="Icon"
+                      alt="Location"
                       width={17}
                       height={17}
                     />
@@ -48,45 +121,34 @@ export default function Address() {
                 </div>
               </div>
             </div>
+
+            {/* FOOTER */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
-                <Button
-                  onClick={handleBack}
-                  variant="transparent"
-                  className="flex items-center gap-5"
-                >
-                  <Image
-                    src="/chevron-arrow-black-left.svg"
-                    alt="Back"
-                    width={7}
-                    height={11}
-                  />
+                <Button variant="transparent" onClick={() => router.back()}>
                   Back
                 </Button>
 
-                <Button
-                  className="flex items-center gap-5"
-                  onClick={handleNext}
-                  variant="primary"
-                >
+                <Button variant="primary" onClick={handleNext}>
                   Next
-                  <Image
-                    src="/chevron-arrow-white-right.svg"
-                    alt="Next"
-                    width={7}
-                    height={11}
-                  />
                 </Button>
               </div>
             </div>
           </div>
-          <div className="w-[45%] hidden xl:flex ">
-            <iframe
-              className="w-full h-[calc(100vh-90px)] object-cover object-center"
-              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d2965.0824050173574!2d-93.63905729999999!3d41.998507000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sWebFilings%2C+University+Boulevard%2C+Ames%2C+IA!5e0!3m2!1sen!2sus!4v1390839289319"
-              width="100%"
-              height="100%"
-            ></iframe>
+
+          {/* RIGHT MAP */}
+          <div className="w-[45%] hidden xl:flex">
+            {latLng ? (
+              <iframe
+                className="w-full h-[calc(100vh-90px)]"
+                loading="lazy"
+                src={`https://www.google.com/maps?q=${latLng.lat},${latLng.lng}&z=15&output=embed`}
+              />
+            ) : (
+              <div className="w-full h-full bg-gray-200 flex items-center justify-center">
+                Select a location
+              </div>
+            )}
           </div>
         </div>
       </div>

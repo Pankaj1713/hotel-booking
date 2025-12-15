@@ -2,10 +2,11 @@ import axios from "axios";
 import { logout } from "@/store/slices/authSlice";
 import store from "@/store/store";
 import { toast } from "sonner";
+import { deleteCookie } from "cookies-next";
 
 const unauthorizedCodes = [401];
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
+export const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
 
 // Create Axios Instance
 const AxiosInstance = axios.create({
@@ -38,10 +39,11 @@ AxiosInstance.interceptors.response.use(
 
       if (unauthorizedCodes.includes(status)) {
         toast.error(data?.message || "Unauthorized");
-        // store.dispatch(logout());
-        // if (typeof window !== "undefined") {
-        //   window.location.href = "/";
-        // }
+        deleteCookie("userToken", { path: "/" });
+        store.dispatch(logout());
+        if (typeof window !== "undefined") {
+          window.location.href = "/";
+        }
         return;
       }
 

@@ -52,7 +52,7 @@ export default function RoomsAndGuests() {
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (res?.status === 200) {
+      if (res) {
         router.push("/become-a-host/address");
       }
     } catch (error) {

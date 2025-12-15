@@ -1,4 +1,6 @@
 "use client";
+import { APIS } from "@/api/endPoints";
+import { putAPI } from "@/api/services";
 import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import { uploadToS3, deleteFromS3 } from "@/lib/s3Bucket";
@@ -144,19 +146,37 @@ export default function PropertyPhotos() {
   };
 
   // NEXT
-  const handleNext = () => {
+  const handleNext = async () => {
+    const propertyId =
+      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+
+    if (!propertyId) return;
+
     const payload = {
-      photos: photoUrls,
-      coverIndex,
+      propertyId,
+      photos: photoUrls.map((url) => ({
+        type: "image",
+        url,
+      })),
+      stepCount: 6,
     };
-    router.push("/become-a-host/create-title");
+
+    try {
+      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+
+      if (res) {
+        router.push("/become-a-host/create-title");
+      }
+    } catch (error) {
+      console.error("Failed to submit photos", error);
+    }
   };
 
   const handleBack = () => router.back();
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           {/* LEFT SIDE */}

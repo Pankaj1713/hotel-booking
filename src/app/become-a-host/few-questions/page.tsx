@@ -73,7 +73,7 @@ export default function FewQuestions() {
   };
   return (
     <div>
-       <HostHeader />
+      <HostHeader />
       <div className="container mx-auto">
         <div className="flex">
           <div className="w-full xl:w-[55%] relative">

@@ -10,7 +10,7 @@ import PhoneInput, { CountryData } from "react-phone-input-2";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import OtpModal from "./OtpModal";
-import Cookies from "js-cookie";
+import { setCookie } from "cookies-next";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -91,11 +91,15 @@ export default function CreateAccountModal({
         const token = res?.value?.token;
 
         if (token) {
-          Cookies.set("userToken", token, {
-            expires: 7, // keep for 7 days
-            secure: process.env.NODE_ENV === "production", // only over HTTPS
-            sameSite: "Strict",
-            path: "/", // available throughout your app
+          setCookie("userToken", token, {
+            maxAge: 60 * 60 * 24 * 7, // 7 days
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax", // ✅ REQUIRED
+            path: "/",
+            domain:
+              process.env.NODE_ENV === "production"
+                ? ".lebanon-rental.com"
+                : "localhost",
           });
         }
 

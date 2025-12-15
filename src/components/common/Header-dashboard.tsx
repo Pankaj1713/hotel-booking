@@ -20,7 +20,7 @@ const DashboardHeader = () => {
 
   const pathname = usePathname();
 
-  const userName = useSelector((state: any) => state?.auth?.user.name);
+  const userName = useSelector((state: any) => state?.auth?.user?.name);
 
   useEffect(() => {
     setOpen(false);

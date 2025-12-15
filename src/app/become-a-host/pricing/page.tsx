@@ -4,9 +4,11 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
+import { putAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
 
 export default function Listing() {
-  const [room, setroom] = useState(1);
+  const [price, setPrice] = useState(1);
   const [checked, setChecked] = useState(false);
 
   const router = useRouter();
@@ -24,8 +26,27 @@ export default function Listing() {
     setter(value + 1);
   };
 
-  const handleNext = () => {
-    router.push("/become-a-host/few-questions");
+  const handleNext = async () => {
+    const propertyId =
+      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+
+    if (!propertyId) return;
+
+    const payload = {
+      propertyId,
+      basePrice: price,
+      stepCount: 8,
+    };
+
+    try {
+      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+
+      if (res) {
+        router.push("/become-a-host/few-questions");
+      }
+    } catch (error) {
+      console.error("Failed to submit price", error);
+    }
   };
 
   const handleBack = () => {
@@ -34,7 +55,7 @@ export default function Listing() {
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           {/* Left Section */}
@@ -50,7 +71,7 @@ export default function Listing() {
               <div className="flex items-center justify-between border border-color-2 p-[24px] rounded-[16px] mt-6">
                 <button
                   type="button"
-                  onClick={() => decrement(setroom, room)}
+                  onClick={() => decrement(setPrice, price)}
                   className="border-2 border-[#073A56] rounded-full w-[27px] h-[27px] flex items-center justify-center select-none cursor-pointer"
                 >
                   <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">
@@ -58,11 +79,11 @@ export default function Listing() {
                   </span>
                 </button>
                 <span className="text-[48px] font-semibold block w-7 text-center">
-                  ${room}
+                  ${price}
                 </span>
                 <button
                   type="button"
-                  onClick={() => increment(setroom, room)}
+                  onClick={() => increment(setPrice, price)}
                   className="border-2 border-[#073A56] rounded-full w-[27px] h-[27px] flex items-center justify-center select-none cursor-pointerr"
                 >
                   <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">

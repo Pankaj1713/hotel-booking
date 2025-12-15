@@ -103,7 +103,7 @@ export default function Amenities() {
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (res?.data) {
+      if (res) {
         router.push("/become-a-host/property-photos");
       }
     } catch (error) {

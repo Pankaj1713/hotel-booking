@@ -1,53 +1,101 @@
 "use client";
+
+import { APIS } from "@/api/endPoints";
+import { putAPI } from "@/api/services";
 import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
+import { useState } from "react";
+
+const TITLE_LIMIT = 50;
+const DESC_LIMIT = 200;
+
 export default function CreateTitle() {
   const router = useRouter();
 
-  const handleNext = () => {
-    router.push("/become-a-host/pricing");
+  const [title, setTitle] = useState<string>("");
+  const [description, setDescription] = useState<string>("");
+
+  const handleNext = async () => {
+    const propertyId =
+      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+
+    if (!propertyId) return;
+
+    const payload = {
+      propertyId,
+      title,
+      description,
+      stepCount: 7,
+    };
+
+    try {
+      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+
+      if (res) {
+        router.push("/become-a-host/pricing");
+      }
+    } catch (error) {
+      console.error("Failed to submit title", error);
+    }
   };
 
-  const handleBack = () => {
+  const handleBack = (): void => {
     router.back();
   };
 
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
+
       <div className="container mx-auto">
         <div className="flex">
-          <div className="w-full xl:w-[55%] relative ">
+          {/* LEFT */}
+          <div className="w-full xl:w-[55%] relative">
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
               <h2 className="text-[32px] font-bold my-8">
                 Create a title for your listing?
               </h2>
+
               <p className="mb-8 light-text-color leading-6">
-                {` Catch guest's attention with a listing title that highlights
-                what makes your place special. This can not be your business
-                name.`}
+                Catch guest&apos;s attention with a listing title that
+                highlights what makes your place special. This cannot be your
+                business name.
               </p>
 
+              {/* TITLE */}
               <div>
                 <input
                   className="form-control"
                   placeholder="Enter title"
                   type="text"
+                  value={title}
+                  maxLength={TITLE_LIMIT}
+                  onChange={(e) => setTitle(e.target.value)}
                 />
-                <p className="font-medium text-end mt-2">0/50</p>
+
+                <p
+                  className={`font-medium text-end mt-2 ${
+                    title.length === TITLE_LIMIT
+                      ? "text-red-500"
+                      : "text-gray-500"
+                  }`}
+                >
+                  {title.length}/{TITLE_LIMIT}
+                </p>
               </div>
 
+              {/* DESCRIPTION */}
               <div className="mt-10">
                 <h5 className="text-[20px] font-bold">
                   Describe your place to guests
                 </h5>
+
                 <p className="mt-5 light-text-color leading-6">
-                  Write a quick summary of your place. You can highlight what is
-                  special about your space, your business and how you will
-                  interact with guests. Do not include business name or contact
-                  information.
+                  Write a quick summary of your place. Highlight what is special
+                  about your space and how you will interact with guests. Do not
+                  include business name or contact information.
                 </p>
               </div>
 
@@ -55,10 +103,24 @@ export default function CreateTitle() {
                 <textarea
                   className="form-control textarea"
                   placeholder="Type here..."
-                ></textarea>
-                <p className="font-medium text-end mt-2">0/200</p>
+                  value={description}
+                  maxLength={DESC_LIMIT}
+                  onChange={(e) => setDescription(e.target.value)}
+                />
+
+                <p
+                  className={`font-medium text-end mt-2 ${
+                    description.length === DESC_LIMIT
+                      ? "text-red-500"
+                      : "text-gray-500"
+                  }`}
+                >
+                  {description.length}/{DESC_LIMIT}
+                </p>
               </div>
             </div>
+
+            {/* FOOTER */}
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">
               <div className="border-t border-color-2 pt-4 flex justify-between items-center">
                 <Button
@@ -79,6 +141,7 @@ export default function CreateTitle() {
                   className="flex items-center gap-5"
                   onClick={handleNext}
                   variant="primary"
+                  disabled={!title || !description}
                 >
                   Next
                   <Image
@@ -91,10 +154,12 @@ export default function CreateTitle() {
               </div>
             </div>
           </div>
-          <div className="w-[45%] hidden xl:flex ">
+
+          {/* RIGHT IMAGE */}
+          <div className="w-[45%] hidden xl:flex">
             <Image
               src="/step-eight-img.png"
-              alt="Icon"
+              alt="Preview"
               className="w-full h-[calc(100vh-90px)] object-cover object-center"
               width={614}
               height={1024}

@@ -8,12 +8,12 @@ import OtpInput from "react-otp-input";
 import Button from "../ui/Button";
 import { toast } from "sonner";
 import { APIS } from "@/api/endPoints";
-import Cookies from "js-cookie";
 import axios from "axios";
 import UploadDocument from "./UploadDocument";
 import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/store/slices/authSlice";
+import { deleteCookie, getCookie, setCookie } from "cookies-next";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -40,9 +40,9 @@ export default function OtpModal({
   const [resending, setResending] = useState(false);
 
   const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
-  const token = Cookies.get("userToken");
-  const loginMethod = Cookies.get("loginMethod");
-  const stored = Cookies.get("phoneLoginData");
+  const token = getCookie("userToken") as string | undefined;
+  const loginMethod = getCookie("loginMethod") as string | undefined;
+  const stored = getCookie("phoneLoginData") as string | undefined;
   const parsed = stored ? JSON.parse(stored) : null;
   const dispatch = useDispatch();
 
@@ -75,47 +75,99 @@ export default function OtpModal({
   });
 
   // ✅ Handle OTP verification
+  // const handleVerify = async (values: { otp: string }) => {
+  //   try {
+  //     const payload = { otp: values.otp };
+
+  //     const res = await axios.put(`${BASE_URL}${APIS.VERIFY_OTP}`, payload, {
+  //       headers: {
+  //         Authorization: `Bearer ${token}`,
+  //         "Content-Type": "application/json",
+  //       },
+  //     });
+
+  //     if (res?.data?.statusCode === 200) {
+  //       const newToken = res?.data?.data?.token;
+
+  //       Cookies.remove("userToken", { path: "/" });
+
+  //       Cookies.set("userToken", newToken, {
+  //         expires: 7,
+  //         secure: process.env.NODE_ENV === "production",
+  //         sameSite: "Strict",
+  //         path: "/",
+  //       });
+
+  //       Cookies.remove("loginMethod", { path: "/" });
+
+  //       if (loginMethod === "phoneNumber") {
+  //         dispatch(setUser({ token: newToken, user: parsed }));
+  //         Cookies.remove("phoneLoginData", { path: "/" });
+  //         onClose();
+  //         router.push("/");
+  //         toast.success("Login Successfully!");
+  //         return;
+  //       }
+
+  //       onClose();
+  //       setOpenUploadModal(true);
+  //       toast.success("Login Successfully!");
+  //     }
+  //   } catch (err: any) {
+  //     console.error(err);
+  //     toast.error(err?.response?.data?.message || "Something went wrong!");
+  //   }
+  // };
+
   const handleVerify = async (values: { otp: string }) => {
     try {
-      const payload = { otp: values.otp };
-
-      const res = await axios.put(`${BASE_URL}${APIS.VERIFY_OTP}`, payload, {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
+      const res = await axios.put(
+        `${BASE_URL}${APIS.VERIFY_OTP}`,
+        { otp: values.otp },
+        {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+            "Content-Type": "application/json",
+          },
+        }
+      );
 
       if (res?.data?.statusCode === 200) {
         const newToken = res?.data?.data?.token;
 
-        Cookies.remove("userToken", { path: "/" });
+        if (newToken) {
+          const cookieOptions = {
+            maxAge: 60 * 60 * 24 * 7, // 7 days
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax" as const,
+            path: "/",
+            domain:
+              process.env.NODE_ENV === "production"
+                ? ".lebanon-rental.com"
+                : "localhost",
+          };
+          deleteCookie("userToken", { path: "/" });
+          setCookie("userToken", newToken, cookieOptions);
+        }
 
-        Cookies.set("userToken", newToken, {
-          expires: 7,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "Strict",
-          path: "/",
-        });
-
-        Cookies.remove("loginMethod", { path: "/" });
+        deleteCookie("loginMethod", { path: "/" });
 
         if (loginMethod === "phoneNumber") {
           dispatch(setUser({ token: newToken, user: parsed }));
-          Cookies.remove("phoneLoginData", { path: "/" });
+          deleteCookie("phoneLoginData", { path: "/" });
           onClose();
           router.push("/");
-          toast.success("Login Successfully!");
+          toast.success("Login successfully!");
           return;
         }
 
         onClose();
         setOpenUploadModal(true);
-        toast.success("Login Successfully!");
+        toast.success("Login successfully!");
       }
     } catch (err: any) {
       console.error(err);
-      toast.error(err?.response?.data?.message || "Something went wrong!");
+      toast.error(err?.response?.data?.message || "Invalid OTP");
     }
   };
 

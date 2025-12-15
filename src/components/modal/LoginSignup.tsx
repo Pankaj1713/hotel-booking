@@ -13,7 +13,6 @@ import CreateAccountModal from "./CreateAccountModal";
 import LoginSignupWithEmailModal from "./LoginSignupWithEmailModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
-import Cookies from "js-cookie";
 import {
   loginWithApple,
   loginWithFacebook,
@@ -22,6 +21,7 @@ import {
 import { useDispatch } from "react-redux";
 import { setUser } from "@/store/slices/authSlice";
 import { socialLoginAPI } from "@/lib/Firebase/socialLoginAPI";
+import { setCookie } from "cookies-next";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.92 },
@@ -56,44 +56,40 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
     const payload = {
       phoneNumber: numberWithoutCode,
-      countryCode: `${dialCode}`,
+      countryCode: dialCode,
       loginMethod: "phoneNumber",
     };
 
     try {
       const res = await postAPI(APIS.LOGIN, payload);
-      const token = res?.value?.token;
-
-      if (token) {
-        Cookies.set("userToken", token, {
-          expires: 7,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "Strict",
-          path: "/",
-        });
-      }
 
       if (res?.statusCode === 200) {
-        // Save user data (full response) in cookies only for phone number login
-        Cookies.set("phoneLoginData", JSON.stringify(res.data), {
-          expires: 7,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "Strict",
-          path: "/",
-        });
+        const token: string | undefined = res?.value?.token;
 
-        Cookies.set("loginMethod", "phoneNumber", {
-          expires: 7,
-          secure: process.env.NODE_ENV === "production",
-          sameSite: "Strict",
-          path: "/",
-        });
+        if (token) {
+          const cookieOptions = {
+            maxAge: 60 * 60 * 24 * 7, // 7 days
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "lax" as const,
+            path: "/",
+            domain:
+              process.env.NODE_ENV === "production"
+                ? ".lebanon-rental.com"
+                : "localhost",
+          };
+
+          setCookie("userToken", token, cookieOptions);
+
+          setCookie("phoneLoginData", JSON.stringify(res.data), cookieOptions);
+
+          setCookie("loginMethod", "phoneNumber", cookieOptions);
+        }
 
         setPhoneNumber(numberWithoutCode);
         setOpenOtp(true);
         onClose();
       }
-    } catch (error: any) {
+    } catch (error) {
       console.error(error);
     } finally {
       setSubmitting(false);
@@ -229,12 +225,14 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                           firebaseUser,
                           "google"
                         );
+                        const token = apiRes?.data?.token?.token;
                         dispatch(
                           setUser({
-                            token: apiRes?.data?.token?.token,
+                            token: token,
                             user: apiRes?.data?.user,
                           })
                         );
+                        setCookie("userToken", token);
                         toast.success("Logged in with Google!");
                         onClose();
                       } catch (err) {

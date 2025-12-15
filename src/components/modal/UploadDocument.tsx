@@ -6,10 +6,10 @@ import { motion, AnimatePresence } from "framer-motion";
 import Button from "../ui/Button";
 import { uploadToS3 } from "@/lib/s3Bucket";
 import { APIS } from "@/api/endPoints";
-import Cookies from "js-cookie";
 import axios from "axios";
 import { setUser } from "@/store/slices/authSlice";
 import { useDispatch } from "react-redux";
+import { getCookie } from "cookies-next";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -34,7 +34,7 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState("");
 
-  const token = Cookies.get("userToken");
+  const token = getCookie("userToken") as string | undefined;
   const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
   const dispatch = useDispatch();
 

@@ -4,6 +4,7 @@ import "./globals.css";
 import Providers from "../store/Provider";
 import OnlineStatusWrapper from "@/components/OfflineScreen/OnlineStatusWrapper";
 import ToastProvider from "@/components/ui/Toaster";
+import Script from "next/script";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -49,7 +50,13 @@ export default function RootLayout({
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
         <Providers>
-          <OnlineStatusWrapper>{children}</OnlineStatusWrapper>
+          <OnlineStatusWrapper>
+            {children}{" "}
+            <Script
+              src={`https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&libraries=places`}
+              strategy="afterInteractive"
+            />
+          </OnlineStatusWrapper>
 
           <ToastProvider />
         </Providers>
