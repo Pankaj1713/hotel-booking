@@ -30,10 +30,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div
-          className="modal-overlay"
-          onClick={onClose}
-        >
+        <div className="modal-overlay" onClick={onClose}>
           <motion.div
             className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
             variants={modalVariants}
@@ -50,29 +47,25 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
               ×
             </button> */}
             <h2 className="modal-heading mb-8">Cancel Request</h2>
-            
+
             <div>
               <div className="form-group">
-              <select className="form-control select-control">
-                <option>Select reason</option>
-                <option>Select reason</option>
-                <option>Select reason</option>
-              </select>
-            </div>
-              <div className="form-group">
-                <textarea className="form-control"  placeholder="Explain us here..."></textarea>
+                <select className="form-control select-control">
+                  <option>Select reason</option>
+                  <option>Select reason</option>
+                  <option>Select reason</option>
+                </select>
               </div>
-
+              <div className="form-group">
+                <textarea
+                  className="form-control"
+                  placeholder="Explain us here..."
+                ></textarea>
+              </div>
             </div>
             <div className="text-center mt-8">
-              <button 
-                className="primary-btn min-w-[243px]"
-              >
-                Submit
-              </button>
+              <button className="primary-btn min-w-[243px]">Submit</button>
             </div>
-
-
           </motion.div>
         </div>
       )}

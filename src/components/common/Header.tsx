@@ -55,7 +55,7 @@ const Header = () => {
       <div className="container mx-auto">
         <div className="flex h-16 items-center justify-between">
           {/* Desktop nav */}
-          <nav className="hidden lg:flex items-center gap-8">
+          <nav className="hidden lg:flex items-center gap-8 font-semibold">
             <Link className="light-text-color text-base" href="/shorts">
               Shorts
             </Link>
@@ -73,7 +73,7 @@ const Header = () => {
           </Link>
 
           {/* Right actions (desktop) */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8  font-semibold">
             <Link
               className="light-text-color text-base flex gap-1.5 items-center"
               href="javascript://"
@@ -116,6 +116,13 @@ const Header = () => {
                       : "opacity-0 scale-95 pointer-events-none"
                   }`}
               >
+                <Link
+                  href="javascript://"
+                  className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
+                >
+                  My Account
+                </Link>
+
                 {!token && (
                   <Link
                     href="javascript://"
@@ -129,6 +136,10 @@ const Header = () => {
                 <Link href="javascript://" className="block py-2 text-base">
                   Inbox
                 </Link>
+                <Link href="/notification" className="block py-2 text-base">
+                  Notification
+                </Link>
+
                 <Link
                   href="/dashboard/my-bookings"
                   className="block py-2 text-base"
@@ -235,6 +246,12 @@ const Header = () => {
                     : "max-h-0 opacity-0 scale-95"
                 }`}
               >
+                <Link
+                  href="javascript://"
+                  className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
+                >
+                  My Account
+                </Link>
                 {!token && (
                   <Link
                     href="javascript://"
@@ -248,6 +265,11 @@ const Header = () => {
                 <Link href="javascript://" className="block py-2 text-base">
                   Inbox
                 </Link>
+
+                <Link href="/notification" className="block py-2 text-base">
+                  Notification
+                </Link>
+
                 <Link
                   href="/dashboard/my-bookings"
                   className="block py-2 text-base"

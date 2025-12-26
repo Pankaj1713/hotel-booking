@@ -170,9 +170,9 @@ const DashboardHeader = () => {
           </Link>
 
           {/* Right actions (desktop) */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-8 font-semibold">
             <Link
-              className="light-text-color text-base"
+              className="light-text-color text-base font-semibold"
               href="/"
               onClick={closeAllMenus}
             >
