@@ -8,6 +8,7 @@ import Calendar from "@/components/ui/Calendar";
 import CounterRow from "@/components/ui/CounterRow";
 import Button from "@/components/ui/Button";
 import { pluralize } from "@/utils/utils";
+import Link from "next/link";
 
 const sections = [
   "photos",
@@ -318,21 +319,21 @@ const Details = ({ hotelId }: { hotelId: string }) => {
 
               <div className="flex justify-between items-center flex-1">
                 <div>
-                  <a
+                  <Link
                     className="bg-[#BDBDBD] dark-text-color h-[56px] px-10 flex rounded-[9px] justify-center items-center transition-colors duration-300 ease-in-out hover:bg-gray-200"
-                    href="javascript://"
+                    href="#"
                   >
                     Message Host
-                  </a>
+                  </Link>
                 </div>
-                <a href="javascript://">
+                <Link href="#">
                   <Image
                     src="/flag-black-icon.svg"
                     alt="Icon"
                     width={18}
                     height={19}
                   />
-                </a>
+                </Link>
               </div>
             </div>
             <div className="border-t-1 border-color-2 mt-4 mb-7"></div>

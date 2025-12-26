@@ -9,7 +9,7 @@ import DownloadAppsSection from "@/components/home/DownloadApps";
 import ReviewsSection from "@/components/home/Reviews";
 import FaqSection from "@/components/home/Faq";
 export default function Home() {
-  const demoListings = [
+  let demoListings = [
     {
       id: 1,
       title: "Seaside Serenity Villa",
