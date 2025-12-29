@@ -85,7 +85,7 @@ const Header = () => {
             </Link>
             <Link
               className="light-text-color text-base"
-              href="/become-a-host/get-started"
+              href="/become-a-host/home-host"
             >
               List Your property
             </Link>
@@ -116,12 +116,14 @@ const Header = () => {
                       : "opacity-0 scale-95 pointer-events-none"
                   }`}
               >
-                <Link
-                  href="javascript://"
-                  className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
-                >
-                  My Account
-                </Link>
+                {token && (
+                  <Link
+                    href="javascript://"
+                    className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
+                  >
+                    My Account
+                  </Link>
+                )}
 
                 {!token && (
                   <Link
@@ -246,12 +248,14 @@ const Header = () => {
                     : "max-h-0 opacity-0 scale-95"
                 }`}
               >
-                <Link
-                  href="javascript://"
-                  className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
-                >
-                  My Account
-                </Link>
+                {token && (
+                  <Link
+                    href="javascript://"
+                    className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
+                  >
+                    My Account
+                  </Link>
+                )}
                 {!token && (
                   <Link
                     href="javascript://"

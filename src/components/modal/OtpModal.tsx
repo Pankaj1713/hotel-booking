@@ -74,51 +74,6 @@ export default function OtpModal({
       .required("Please enter the OTP"),
   });
 
-  // ✅ Handle OTP verification
-  // const handleVerify = async (values: { otp: string }) => {
-  //   try {
-  //     const payload = { otp: values.otp };
-
-  //     const res = await axios.put(`${BASE_URL}${APIS.VERIFY_OTP}`, payload, {
-  //       headers: {
-  //         Authorization: `Bearer ${token}`,
-  //         "Content-Type": "application/json",
-  //       },
-  //     });
-
-  //     if (res?.data?.statusCode === 200) {
-  //       const newToken = res?.data?.data?.token;
-
-  //       Cookies.remove("userToken", { path: "/" });
-
-  //       Cookies.set("userToken", newToken, {
-  //         expires: 7,
-  //         secure: process.env.NODE_ENV === "production",
-  //         sameSite: "Strict",
-  //         path: "/",
-  //       });
-
-  //       Cookies.remove("loginMethod", { path: "/" });
-
-  //       if (loginMethod === "phoneNumber") {
-  //         dispatch(setUser({ token: newToken, user: parsed }));
-  //         Cookies.remove("phoneLoginData", { path: "/" });
-  //         onClose();
-  //         router.push("/");
-  //         toast.success("Login Successfully!");
-  //         return;
-  //       }
-
-  //       onClose();
-  //       setOpenUploadModal(true);
-  //       toast.success("Login Successfully!");
-  //     }
-  //   } catch (err: any) {
-  //     console.error(err);
-  //     toast.error(err?.response?.data?.message || "Something went wrong!");
-  //   }
-  // };
-
   const handleVerify = async (values: { otp: string }) => {
     try {
       const res = await axios.put(
