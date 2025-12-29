@@ -5,7 +5,9 @@ import RentalSection from "@/components/home-host/Rental";
 import HostingStepsSection from "@/components/home-host/HostingSteps";
 import FaqHostSection from "@/components/home-host/FaqHost";
 import HostHeader from "@/components/common/Header-host";
+import { useRouter } from "next/navigation";
 export default function HomeHost() {
+  const router = useRouter();
   const handleNext = () => {
     router.push("/become-a-host/get-started");
   };

@@ -45,7 +45,13 @@ export default function HostHeader({
   // 3. Determine if progress bar should be hidden
   const isLandingPage = type === "landing-page";
 
-  const handleSaveExit = async () => {
+  const handlePrimaryAction = async () => {
+    if (isLandingPage) {
+      router.push("/become-a-host/get-started");
+      return;
+    }
+
+    // normal save & exit flow
     if (onSaveExit) await onSaveExit();
     router.push("/dashboard");
   };
@@ -68,7 +74,7 @@ export default function HostHeader({
             </Link>
 
             <button
-              onClick={handleSaveExit}
+              onClick={handlePrimaryAction}
               className="bg-[#0a2540] hover:bg-[#102c52] text-white px-6 py-2 rounded-md text-sm font-medium transition"
             >
               {isLandingPage ? "Get Started" : "Save & Exit"}
