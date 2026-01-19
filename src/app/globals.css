@@ -336,3 +336,32 @@ textarea.form-control {
     scrollbar-width: none; /* Firefox */
   }
 }
+
+/* Custom Multi-Range Slider Styles */
+.range-input::-webkit-slider-thumb {
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #b0b0b0;
+  cursor: pointer;
+  pointer-events: auto; /* Re-enable pointer events for the handle */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: transform 0.1s ease;
+}
+
+.range-input::-webkit-slider-thumb:active {
+  transform: scale(1.1);
+}
+
+.range-input::-moz-range-thumb {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid #b0b0b0;
+  cursor: pointer;
+  pointer-events: auto;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}

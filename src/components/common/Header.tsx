@@ -3,14 +3,13 @@ import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import LoginSignupModal from "../modal/LoginSignup";
-import { useSelector } from "react-redux";
-import { useDispatch } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import { logout } from "@/store/slices/authSlice";
 import { useRouter } from "next/navigation";
 import { RootState } from "@/store/store";
 
 const Header = () => {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false); // Mobile Menu
   const [openModal, setOpenModal] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
 
@@ -19,27 +18,23 @@ const Header = () => {
 
   const dispatch = useDispatch();
   const router = useRouter();
+  const token = useSelector((state: RootState) => state.auth.token);
 
   const toggleModal = () => setOpenModal((prev) => !prev);
-
-  const token = useSelector((state: RootState) => state.auth.token);
 
   // Close dropdown on outside click
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
       const target = event.target as Node;
-
       if (
         accountMenuOpen &&
         accountDropdownRef.current &&
         !accountDropdownRef.current.contains(target) &&
-        accountBtnRef.current &&
-        !accountBtnRef.current.contains(target)
+        !accountBtnRef.current?.contains(target)
       ) {
         setAccountMenuOpen(false);
       }
     }
-
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, [accountMenuOpen]);
@@ -51,175 +46,208 @@ const Header = () => {
   };
 
   return (
-    <header className="bg-primary sticky top-0 left-0 right-0 z-50 bg-white py-3 border-b-1 border-color-2">
-      <div className="container mx-auto">
-        <div className="flex h-16 items-center justify-between">
-          {/* Desktop nav */}
+    <header className="bg-white sticky top-0 left-0 right-0 z-999 py-3 border-b border-color-2">
+      <div className="container mx-auto px-4">
+        <div className="relative flex h-16 items-center justify-between">
+          {/* --- 1. LEFT SIDE: Desktop Navigation --- */}
           <nav className="hidden lg:flex items-center gap-8 font-semibold">
-            <Link className="light-text-color text-base" href="/shorts">
+            <Link
+              className="light-text-color text-base hover:text-black transition-colors"
+              href="/shorts"
+            >
               Shorts
             </Link>
-            <Link className="light-text-color text-base" href="/help-center">
+            <Link
+              className="light-text-color text-base hover:text-black transition-colors"
+              href="/help-center"
+            >
               Help Center
             </Link>
-            <Link className="light-text-color text-base" href="/about-us">
+            <Link
+              className="light-text-color text-base hover:text-black transition-colors"
+              href="/about-us"
+            >
               About us
             </Link>
           </nav>
 
-          {/* Logo */}
-          <Link href="/" aria-label="Home" className="inline-flex items-center">
-            <Image src="/logo.svg" alt="logo" width={168} height={52} />
+          {/* --- 2. CENTER: Logo (Centered on Mobile, Auto on Desktop) --- */}
+          <Link
+            href="/"
+            aria-label="Home"
+            className="flex items-center absolute left-1/2 -translate-x-1/2 lg:static lg:translate-x-0"
+          >
+            <Image
+              src="/logo.svg"
+              alt="logo"
+              width={160}
+              height={48}
+              priority
+            />
           </Link>
 
-          {/* Right actions (desktop) */}
-          <div className="hidden lg:flex items-center gap-8  font-semibold">
-            <Link
-              className="light-text-color text-base flex gap-1.5 items-center"
-              href="javascript://"
-            >
-              <i>
-                <Image src="/mob.svg" alt="Profile" width={14} height={20} />
-              </i>
-              <span>Get the app</span>
-            </Link>
-            <Link
-              className="light-text-color text-base"
-              href="/become-a-host/home-host"
-            >
-              List Your property
-            </Link>
-
-            {/* Account dropdown */}
-            <div className="relative">
-              <button
-                type="button"
-                ref={accountBtnRef}
-                className="light-text-color text-base flex items-center gap-2 cursor-pointer"
-                onClick={() => setAccountMenuOpen((v) => !v)}
+          {/* --- 3. RIGHT SIDE: Actions & Hamburger --- */}
+          <div className="flex items-center gap-4 lg:gap-8">
+            {/* Desktop Only Actions */}
+            <div className="hidden lg:flex items-center gap-8 font-semibold">
+              <Link
+                className="light-text-color text-base flex gap-1.5 items-center hover:text-black"
+                href="/"
               >
-                <Image
-                  src="/profile-ph.svg"
-                  alt="Profile"
-                  width={21}
-                  height={21}
-                />
-                <span>Account</span>
-              </button>
-
-              <div
-                ref={accountDropdownRef}
-                className={`account-dropdown w-[322px] absolute right-0 mt-2 rounded-[16px] shadow-[4px_0px_24px_0px_#0000001F] bg-white p-5 z-20 transition-all duration-300 origin-top
-                  ${
-                    accountMenuOpen
-                      ? "opacity-100 scale-100"
-                      : "opacity-0 scale-95 pointer-events-none"
-                  }`}
+                <Image src="/mob.svg" alt="App" width={14} height={20} />
+                <span>Get the app</span>
+              </Link>
+              <Link
+                className="light-text-color text-base hover:text-black"
+                href="/become-a-host/home-host"
               >
-                {token && (
-                  <Link
-                    href="javascript://"
-                    className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
-                  >
-                    My Account
-                  </Link>
-                )}
+                List Your property
+              </Link>
 
-                {!token && (
-                  <Link
-                    href="javascript://"
-                    className="block pb-3 mb-3 text-base border-b-1 border-color"
-                    onClick={toggleModal}
-                  >
-                    Login/Sign Up
-                  </Link>
-                )}
-
-                <Link href="javascript://" className="block py-2 text-base">
-                  Inbox
-                </Link>
-                <Link href="/notification" className="block py-2 text-base">
-                  Notification
-                </Link>
-
-                <Link
-                  href="/dashboard/my-bookings"
-                  className="block py-2 text-base"
+              {/* Account Dropdown */}
+              <div className="relative">
+                <button
+                  type="button"
+                  ref={accountBtnRef}
+                  className="light-text-color text-base flex items-center gap-2 cursor-pointer outline-none"
+                  onClick={() => setAccountMenuOpen((v) => !v)}
                 >
-                  My Bookings
-                </Link>
-                <Link href="/saved" className="block py-2 text-base">
-                  Saved
-                </Link>
-                {token && (
-                  <button
-                    onClick={handleLogout}
-                    className="block w-full text-left pt-3 mt-3 text-base border-t-1 border-color"
+                  <Image
+                    src="/profile-ph.svg"
+                    alt="Profile"
+                    width={24}
+                    height={24}
+                  />
+                  <span>Account</span>
+                </button>
+
+                <div
+                  ref={accountDropdownRef}
+                  className={`account-dropdown w-[280px] absolute right-0 mt-3 rounded-2xl shadow-xl bg-white p-4 z-20 transition-all duration-300 origin-top-right border border-gray-100
+                    ${
+                      accountMenuOpen
+                        ? "opacity-100 scale-100"
+                        : "opacity-0 scale-95 pointer-events-none"
+                    }`}
+                >
+                  {token ? (
+                    <Link
+                      href="/profile"
+                      className="block w-full pb-3 mb-2 text-base border-b border-gray-100 font-medium"
+                    >
+                      My Account
+                    </Link>
+                  ) : (
+                    <button
+                      onClick={toggleModal}
+                      className="block w-full text-left pb-3 mb-2 text-base border-b border-gray-100 font-medium"
+                    >
+                      Login/Sign Up
+                    </button>
+                  )}
+                  <Link
+                    href="/inbox"
+                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
                   >
-                    Logout
-                  </button>
-                )}
+                    Inbox
+                  </Link>
+                  <Link
+                    href="/notification"
+                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                  >
+                    Notification
+                  </Link>
+                  <Link
+                    href="/dashboard/my-bookings"
+                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                  >
+                    My Bookings
+                  </Link>
+                  <Link
+                    href="/saved"
+                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                  >
+                    Saved
+                  </Link>
+
+                  {token && (
+                    <button
+                      onClick={handleLogout}
+                      className="block w-full text-left pt-3 mt-2 text-sm border-t border-gray-100 text-red-500 font-medium"
+                    >
+                      Logout
+                    </button>
+                  )}
+                </div>
               </div>
             </div>
-          </div>
 
-          {/* Mobile hamburger */}
-          <button
-            type="button"
-            aria-label="Toggle menu"
-            aria-expanded={open}
-            onClick={() => setOpen((v) => !v)}
-            className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded border border-white/20 text-dark"
-          >
-            <span className="sr-only">Open menu</span>
-            <svg
-              className={`h-7 w-7 transition-transform ${
-                open ? "border-2 primary-border-color" : ""
-              }`}
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              aria-hidden="true"
+            {/* --- MOBILE HAMBURGER (Pushed to the right via flex) --- */}
+            <button
+              type="button"
+              aria-label="Toggle menu"
+              onClick={() => setOpen((v) => !v)}
+              className="lg:hidden inline-flex h-10 w-10 items-center justify-center rounded-full bg-gray-50 text-dark transition-colors hover:bg-gray-100"
             >
-              <path d="M3 6h18M3 12h18M3 18h18" />
-            </svg>
-          </button>
+              <svg
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth="2.5"
+              >
+                {open ? (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M6 18L18 6M6 6l12 12"
+                  />
+                ) : (
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M4 6h16M4 12h16M4 18h16"
+                  />
+                )}
+              </svg>
+            </button>
+          </div>
         </div>
 
-        {/* Mobile panel */}
+        {/* --- MOBILE OVERLAY PANEL --- */}
         <div
-          className={`lg:hidden overflow-hidden transition-[max-height,opacity] duration-300 fixed left-0 right-0 top-22 py-4 px-6 bg-[#F1F1F1] ${
-            open ? "max-h-[600px] opacity-100" : "max-h-0 opacity-0"
+          className={`lg:hidden overflow-hidden transition-all duration-300 ease-in-out fixed left-0 right-0 top-[88px] bg-white shadow-2xl z-40 px-6 border-t border-gray-100 ${
+            open
+              ? "max-h-screen opacity-100 py-6"
+              : "max-h-0 opacity-0 pointer-events-none"
           }`}
         >
-          <nav className="flex flex-col gap-3 py-3 border-t border-white/10">
-            <Link className="light-text-color text-base" href="/shorts">
+          <nav className="flex flex-col gap-4 font-medium">
+            <Link onClick={() => setOpen(false)} href="/shorts">
               Shorts
             </Link>
-            <Link className="light-text-color text-base" href="/help-center">
+            <Link onClick={() => setOpen(false)} href="/help-center">
               Help Center
             </Link>
-            <Link className="light-text-color text-base" href="/about-us">
+            <Link onClick={() => setOpen(false)} href="/about-us">
               About us
             </Link>
             <Link
-              className="light-text-color text-base"
+              onClick={() => setOpen(false)}
               href="/become-a-host/get-started"
+              className="text-primary-blue font-bold"
             >
               List Your property
             </Link>
 
-            <div className="h-px bg-white/10 my-2 border-t border-t-[#D9D7D7]" />
+            <div className="h-px bg-gray-100 my-2" />
 
-            {/* Mobile Account */}
             <div className="flex flex-col">
               <button
-                type="button"
-                className="light-text-color text-base py-2 flex items-center justify-between w-full"
-                onClick={() => setAccountMenuOpen((v) => !v)}
+                className="flex items-center justify-between w-full py-2"
+                onClick={() => setAccountMenuOpen(!accountMenuOpen)}
               >
-                <span>Account</span>
+                <span className="font-bold">Account Settings</span>
                 <svg
                   className={`w-4 h-4 transition-transform ${
                     accountMenuOpen ? "rotate-180" : ""
@@ -227,10 +255,6 @@ const Header = () => {
                   fill="none"
                   viewBox="0 0 24 24"
                   stroke="currentColor"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    setAccountMenuOpen((v) => !v);
-                  }}
                 >
                   <path
                     strokeLinecap="round"
@@ -242,51 +266,29 @@ const Header = () => {
               </button>
 
               <div
-                className={`overflow-hidden transition-all duration-300 origin-top ${
-                  accountMenuOpen
-                    ? "max-h-52 opacity-100 scale-100"
-                    : "max-h-0 opacity-0 scale-95"
+                className={`flex flex-col gap-3 pl-2 transition-all duration-300 ${
+                  accountMenuOpen ? "max-h-80 mt-3" : "max-h-0 overflow-hidden"
                 }`}
               >
-                {token && (
-                  <Link
-                    href="javascript://"
-                    className="block w-full pb-3 mb-3 text-base border-b-1 border-color"
-                  >
+                {token ? (
+                  <Link href="/profile" className="py-1">
                     My Account
                   </Link>
-                )}
-                {!token && (
-                  <Link
-                    href="javascript://"
-                    className="block pb-3 mb-3 text-base border-b-1 border-color"
-                    onClick={toggleModal}
-                  >
+                ) : (
+                  <button onClick={toggleModal} className="text-left py-1">
                     Login/Sign Up
-                  </Link>
+                  </button>
                 )}
-
-                <Link href="javascript://" className="block py-2 text-base">
-                  Inbox
+                <Link href="/notification" className="py-1">
+                  Notifications
                 </Link>
-
-                <Link href="/notification" className="block py-2 text-base">
-                  Notification
-                </Link>
-
-                <Link
-                  href="/dashboard/my-bookings"
-                  className="block py-2 text-base"
-                >
+                <Link href="/dashboard/my-bookings" className="py-1">
                   My Bookings
-                </Link>
-                <Link href="/saved" className="block py-2 text-base">
-                  Saved
                 </Link>
                 {token && (
                   <button
                     onClick={handleLogout}
-                    className="block w-full text-left pt-3 mt-3 text-base border-t-1 border-color"
+                    className="text-left text-red-500 font-bold py-2 border-t border-gray-100 mt-2"
                   >
                     Logout
                   </button>
@@ -296,6 +298,7 @@ const Header = () => {
           </nav>
         </div>
       </div>
+
       <LoginSignupModal open={openModal} onClose={toggleModal} />
     </header>
   );

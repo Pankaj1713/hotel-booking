@@ -27,7 +27,6 @@ const HeroBanner = () => {
   });
 
   const [guests, setGuests] = useState({
-    rooms: 1,
     adults: 1,
     children: 0,
   });
@@ -80,14 +79,12 @@ const HeroBanner = () => {
   useEffect(() => {
     const handleScroll = () => {
       const triggerPoint = 50;
-
       if (window.scrollY > triggerPoint && !isCompact) {
         setIsCompact(true);
       } else if (window.scrollY <= triggerPoint && isCompact) {
         setIsCompact(false);
       }
     };
-
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, [isCompact]);
@@ -95,21 +92,12 @@ const HeroBanner = () => {
   useEffect(() => {
     const handler = (e: MouseEvent) => {
       const target = e.target as Node;
-
-      const clickedInsideCheckIn =
-        checkInCalendarRef.current &&
-        checkInCalendarRef.current.contains(target);
-
+      const clickedInsideCheckIn = checkInCalendarRef.current?.contains(target);
       const clickedInsideCheckOut =
-        checkOutCalendarRef.current &&
-        checkOutCalendarRef.current.contains(target);
-
+        checkOutCalendarRef.current?.contains(target);
       const clickedCheckInButton = checkInRef.current?.contains(target);
       const clickedCheckOutButton = checkOutRef.current?.contains(target);
-
-      const clickedInsideGuests =
-        guestsRef.current && guestsRef.current.contains(target);
-
+      const clickedInsideGuests = guestsRef.current?.contains(target);
       const clickedGuestsButton =
         guestsRef.current?.parentElement?.contains(target);
 
@@ -122,12 +110,10 @@ const HeroBanner = () => {
       ) {
         setShowCalendar(null);
       }
-
       if (showGuests && !clickedInsideGuests && !clickedGuestsButton) {
         setShowGuests(false);
       }
     };
-
     document.addEventListener("mousedown", handler);
     return () => document.removeEventListener("mousedown", handler);
   }, [showCalendar, showGuests]);
@@ -137,13 +123,10 @@ const HeroBanner = () => {
       destination,
       checkIn: dates.checkIn ? dates.checkIn.toISOString() : "",
       checkOut: dates.checkOut ? dates.checkOut.toISOString() : "",
-      rooms: guests.rooms,
       adults: guests.adults,
       children: guests.children,
     };
-
     const params = new URLSearchParams(query as any).toString();
-
     router.push(`/listing?${params}`);
   };
 
@@ -158,7 +141,6 @@ const HeroBanner = () => {
           priority
           className="w-full h-[508px] object-cover rounded-bl-[30px] rounded-br-[30px]"
         />
-
         <div className="absolute left-0 right-0 top-60 z-10 px-8 text-center">
           <h2 className="text-white text-[44px] font-bold">
             Stay the Way You Imagine
@@ -167,23 +149,19 @@ const HeroBanner = () => {
       </section>
 
       <motion.div
-        style={{
-          scale: animatedScale,
-          y: animatedY,
-        }}
-        className="bg-white rounded-[16px] p-[20px] shadow-lg max-w-[1165px] mx-8 xl:mx-auto md:sticky md:top-[120px] z-40 origin-top
-"
+        style={{ scale: animatedScale, y: animatedY }}
+        className="relative bg-white rounded-[16px] p-[20px] shadow-lg max-w-[1165px] mx-8 xl:mx-auto md:sticky md:top-[120px] z-40 origin-top"
       >
         <div className="flex flex-col sm:flex-row gap-[10px]">
+          {/* DESTINATION */}
           <div className="relative w-full sm:w-[281px]">
             <GooglePlacesInput
               value={destination}
               onChange={(v) => setDestination(v)}
-              onSelect={(place) => {
-                setDestination(place.formatted_address || "");
-              }}
+              onSelect={(place) =>
+                setDestination(place.formatted_address || "")
+              }
             />
-
             <Image
               src="/location-icon.svg"
               width={14}
@@ -193,6 +171,7 @@ const HeroBanner = () => {
             />
           </div>
 
+          {/* CHECK-IN BUTTON */}
           <div ref={checkInRef} className="relative w-full sm:w-[181px]">
             <button
               onClick={(e) => {
@@ -207,21 +186,9 @@ const HeroBanner = () => {
               </span>
               <Image src="/calender-icon.svg" width={21} height={21} alt="" />
             </button>
-
-            {showCalendar === "checkin" && (
-              <div
-                ref={checkInCalendarRef}
-                className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50"
-              >
-                <Calendar
-                  checkIn={dates.checkIn}
-                  checkOut={dates.checkOut}
-                  onDateSelect={(d) => handleDateSelect(d)}
-                />
-              </div>
-            )}
           </div>
 
+          {/* CHECK-OUT BUTTON */}
           <div ref={checkOutRef} className="relative w-full sm:w-[181px]">
             <button
               onClick={() => {
@@ -237,26 +204,13 @@ const HeroBanner = () => {
               </span>
               <Image src="/calender-icon.svg" width={21} height={21} alt="" />
             </button>
-
-            {showCalendar === "checkout" && (
-              <div
-                ref={checkOutCalendarRef}
-                className="absolute left-1/2 -translate-x-1/2 mt-10 bg-white rounded-[20px] shadow-xl w-[90vw] max-w-[700px] z-50"
-              >
-                <Calendar
-                  checkIn={dates.checkIn}
-                  checkOut={dates.checkOut}
-                  onDateSelect={(d) => handleDateSelect(d)}
-                />
-              </div>
-            )}
           </div>
 
           {/* GUESTS FIELD */}
           <div className="relative w-full sm:w-[241px]">
             <input
               readOnly
-              className="rounded-[9px] border h-[60px] px-[16px] pe-12 w-full cursor-pointer guest-control-button"
+              className="rounded-[9px] border h-[60px] px-[16px] pe-12 w-full cursor-pointer"
               onClick={(e) => {
                 e.stopPropagation();
                 setShowCalendar(null);
@@ -277,15 +231,7 @@ const HeroBanner = () => {
                 ref={guestsRef}
                 className="absolute top-full mt-10 bg-white rounded-[16px] shadow-xl p-4 w-[300px] z-50"
               >
-                <h3 className="text-lg font-bold mb-2">Guests & Rooms</h3>
-
-                <CounterRow
-                  label="Rooms"
-                  subLabel="Number of rooms"
-                  value={guests.rooms}
-                  min={1}
-                  onChange={(v) => setGuests({ ...guests, rooms: v })}
-                />
+                <h3 className="text-lg font-bold mb-2">Guests</h3>
                 <CounterRow
                   label="Adults"
                   subLabel="Ages 18+"
@@ -300,7 +246,6 @@ const HeroBanner = () => {
                   min={0}
                   onChange={(v) => setGuests({ ...guests, children: v })}
                 />
-
                 <Button onClick={() => setShowGuests(false)} className="w-full">
                   Done
                 </Button>
@@ -313,6 +258,24 @@ const HeroBanner = () => {
             <span className="ml-2">Search</span>
           </Button>
         </div>
+
+        {/* FULL WIDTH CALENDAR DROP-DOWN */}
+        {showCalendar && (
+          <div
+            ref={
+              showCalendar === "checkin"
+                ? checkInCalendarRef
+                : checkOutCalendarRef
+            }
+            className="absolute left-0 right-0 mt-10 bg-white rounded-[20px] shadow-2xl z-50 overflow-hidden"
+          >
+            <Calendar
+              checkIn={dates.checkIn}
+              checkOut={dates.checkOut}
+              onDateSelect={(d) => handleDateSelect(d)}
+            />
+          </div>
+        )}
       </motion.div>
     </>
   );
