@@ -24,10 +24,10 @@ const steps = [
 
 export default function HostHeader({
   onSaveExit,
-  type, // 1. Add 'type' to your props
+  type,
 }: {
   onSaveExit?: () => void;
-  type?: string; // 2. Define the type here
+  type?: string;
 }) {
   const router = useRouter();
   const pathname = usePathname();
@@ -42,7 +42,6 @@ export default function HostHeader({
   const totalSteps = steps.length;
   const percent = Math.min((currentStep / totalSteps) * 100, 100);
 
-  // 3. Determine if progress bar should be hidden
   const isLandingPage = type === "landing-page";
 
   const handlePrimaryAction = async () => {
@@ -51,31 +50,43 @@ export default function HostHeader({
       return;
     }
 
-    // normal save & exit flow
     if (onSaveExit) await onSaveExit();
     router.push("/dashboard");
   };
 
   return (
     <>
-      <header className="sticky top-0 left-0 right-0 bg-white z-50 border-b border-gray-200">
-        <div className="container mx-auto">
-          <div className="flex h-20 items-center justify-between">
-            <Link href="/help-center" className="text-gray-600 text-base">
+      {/* HEADER */}
+      <header className="sticky top-0 z-50 bg-white border-b border-gray-200">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="flex h-16 sm:h-20 items-center justify-between">
+            {/* Left */}
+            <Link
+              href="/help-center"
+              className="text-sm sm:text-base text-gray-600 hidden sm:block"
+            >
               Help Center
             </Link>
 
+            {/* Center Logo */}
             <Link
               href="/"
               aria-label="Home"
-              className="inline-flex items-center"
+              className="flex items-center justify-center"
             >
-              <Image src="/logo.svg" alt="Logo" width={168} height={52} />
+              <Image
+                src="/logo.svg"
+                alt="Logo"
+                width={140}
+                height={44}
+                className="w-[120px] sm:w-[168px] h-auto"
+              />
             </Link>
 
+            {/* Right Button */}
             <button
               onClick={handlePrimaryAction}
-              className="bg-[#0a2540] hover:bg-[#102c52] text-white px-6 py-2 rounded-md text-sm font-medium transition"
+              className="bg-[#0a2540] hover:bg-[#102c52] text-white px-4 sm:px-6 py-2 rounded-md text-xs sm:text-sm font-medium transition"
             >
               {isLandingPage ? "Get Started" : "Save & Exit"}
             </button>
@@ -83,13 +94,13 @@ export default function HostHeader({
         </div>
       </header>
 
-      {/* 4. Conditionally render the progress bar */}
+      {/* PROGRESS BAR */}
       {!isLandingPage && (
-        <div className="w-full h-[6px]">
+        <div className="w-full h-[4px] sm:h-[6px] bg-gray-100">
           <div
             className="h-full bg-[#008a2e] rounded-r-full transition-all duration-500 ease-in-out"
             style={{ width: `${percent}%` }}
-          ></div>
+          />
         </div>
       )}
     </>

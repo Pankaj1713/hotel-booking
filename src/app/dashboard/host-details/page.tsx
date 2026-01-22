@@ -15,7 +15,7 @@ const sections = [
   "reviews",
 ];
 
-const Details = () => {
+const HostDetails = () => {
   const [activeSection, setActiveSection] = useState("photos");
   const [showModal, WishListShowModal] = useState(false);
 
@@ -538,4 +538,4 @@ const Details = () => {
   );
 };
 
-export default Details;
+export default HostDetails;

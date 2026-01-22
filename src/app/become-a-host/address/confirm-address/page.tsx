@@ -2,7 +2,7 @@
 import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-export default function Address() {
+export default function ConfirmAddress() {
   const router = useRouter();
 
   const handleNext = () => {
@@ -43,7 +43,7 @@ export default function Address() {
                     placeholder="City"
                   />
                 </div>
-                 <div>
+                <div>
                   <input
                     className="form-control"
                     type="text"
@@ -57,14 +57,13 @@ export default function Address() {
                     placeholder="Post code"
                   />
                 </div>
-                  <div>
+                <div>
                   <input
                     className="form-control"
                     type="text"
                     placeholder="Country/region"
                   />
                 </div>
-
               </div>
             </div>
             <div className="sticky xl:absolute bottom-0 left-0 right-0 pb-8 bg-white pr-0 xl:pr-16">

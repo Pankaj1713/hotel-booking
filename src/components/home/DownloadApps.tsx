@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-const serenity = () => (
+const DownloadApps = () => (
   <div className="flex flex-col lg:flex-row items-center gray-bg-color-1 rounded-[24px] p-6 lg:p-12 gap-8">
     <div className="flex-1">
       <h6 className="primary-text-color text-base font-bold">
@@ -39,4 +39,4 @@ const serenity = () => (
     </div>
   </div>
 );
-export default serenity;
+export default DownloadApps;

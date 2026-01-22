@@ -30,6 +30,6 @@
     "src/api/ssr.js",
     "src/app/dashboard/my-listing/page.tsx",
     "src/components/home/HomeShorts.tsx"
-  ],
+, "src/components/home/Reviews.jsx", "src/app/api/logout/route.jsx"  ],
   "exclude": ["node_modules"]
 }

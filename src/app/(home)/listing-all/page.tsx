@@ -11,7 +11,7 @@ import CounterRow from "@/components/ui/CounterRow";
 import GooglePlacesInput from "@/components/ui/GooglePlacesInput";
 import { pluralize } from "@/utils/utils";
 
-const Listing = () => {
+const ListingAll = () => {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
 
@@ -207,7 +207,7 @@ const Listing = () => {
             <section>
               <div className="relative">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-                  {/* I suggest creating a single ListingCard component, but kept your structure below */}
+                  {/* I suggest creating a single ListingAllCard component, but kept your structure below */}
                   {[...Array(8)].map((_, i) => (
                     <div
                       key={i}
@@ -317,4 +317,4 @@ const Listing = () => {
   );
 };
 
-export default Listing;
+export default ListingAll;

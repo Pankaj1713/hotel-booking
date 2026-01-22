@@ -16,7 +16,7 @@ interface ModalProps {
   onClose: () => void;
 }
 
-export default function LoginSignupModal({ open, onClose }: ModalProps) {
+export default function CreateWishlist({ open, onClose }: ModalProps) {
   const [phone, setPhone] = useState("");
   const [showModal, CreateNewWhishlistShowModal] = useState(false);
 

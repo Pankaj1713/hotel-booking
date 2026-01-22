@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import Link from "next/link"; 
+import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import { ChevronDown, Check, Zap, ZapOff } from "lucide-react";
 import ListingDetailsTab from "@/app/dashboard/my-listing-tabs/listing-details-tab/page";
@@ -9,7 +9,7 @@ import PoliciesRulesTab from "@/app/dashboard/my-listing-tabs/policies-rules-tab
 import ShortsTab from "@/app/dashboard/my-listing-tabs/shorts-tab/page";
 import ReviewsTab from "@/app/dashboard/my-listing-tabs/reviews-tab/page";
 
-const Req = () => {
+const MyListingDetails = () => {
   const [activeListingOpen, setActiveListingOpen] = useState(false);
   const [instantBookingOpen, setInstantBookingOpen] = useState(false);
   const [isActive, setIsActive] = useState(true);
@@ -163,7 +163,10 @@ const Req = () => {
           </div>
 
           <div className="w-full sm:w-auto">
-            <Link className="outline-btn w-full sm:w-auto" href="/dashboard/my-listing">
+            <Link
+              className="outline-btn w-full sm:w-auto"
+              href="/dashboard/my-listing"
+            >
               Preview Listing
             </Link>
           </div>
@@ -240,4 +243,4 @@ const Req = () => {
   );
 };
 
-export default Req;
+export default MyListingDetails;

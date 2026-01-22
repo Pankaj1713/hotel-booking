@@ -15,7 +15,7 @@ interface ModalProps {
   onClose: () => void;
 }
 
-export default function LoginSignupModal({ open, onClose }: ModalProps) {
+export default function SubmitReview({ open, onClose }: ModalProps) {
   const [phone, setPhone] = useState("");
 
   const handleContinue = () => {
@@ -30,10 +30,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div
-          className="modal-overlay"
-          onClick={onClose}
-        >
+        <div className="modal-overlay" onClick={onClose}>
           <motion.div
             className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
             variants={modalVariants}
@@ -62,15 +59,21 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                 </div>
 
                 <div className="mt-10 text-center">
-                  <h5 className="text-[24px] font-semibold mb-5">Thanks for submitting your review</h5>
-                  <p className="light-text-color max-w-[540px] mx-auto leading-6">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi vitae massa ac ante blandit tristique.</p>
+                  <h5 className="text-[24px] font-semibold mb-5">
+                    Thanks for submitting your review
+                  </h5>
+                  <p className="light-text-color max-w-[540px] mx-auto leading-6">
+                    Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+                    Morbi vitae massa ac ante blandit tristique.
+                  </p>
                 </div>
                 <div className="mt-7 text-center">
-                  <a className="primary-btn min-w-[273px]" href="javascript://">Explore Lebnon Rental</a>
+                  <a className="primary-btn min-w-[273px]" href="javascript://">
+                    Explore Lebnon Rental
+                  </a>
                 </div>
               </div>
             </div>
-
           </motion.div>
         </div>
       )}

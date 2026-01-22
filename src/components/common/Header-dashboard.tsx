@@ -2,8 +2,10 @@
 import { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useSelector } from "react-redux";
+import { usePathname, useRouter } from "next/navigation";
+import { useDispatch, useSelector } from "react-redux";
+import { logout } from "@/store/slices/authSlice";
+import { deleteCookie } from "cookies-next";
 
 const DashboardHeader = () => {
   const [open, setOpen] = useState(false);
@@ -21,6 +23,10 @@ const DashboardHeader = () => {
   const pathname = usePathname();
 
   const userName = useSelector((state: any) => state?.auth?.user?.name);
+
+  const dispatch = useDispatch();
+
+  const router = useRouter();
 
   useEffect(() => {
     setOpen(false);
@@ -72,6 +78,13 @@ const DashboardHeader = () => {
     setAccountMenuOpen(false);
   };
 
+  const handleLogout = () => {
+    dispatch(logout());
+    deleteCookie("userToken");
+    router.push("/");
+    setAccountMenuOpen(false);
+  };
+
   return (
     <header className="bg-primary sticky top-0 left-0 right-0 z-50 bg-white py-3 border-b-1 border-color-2">
       <div className="container mx-auto">
@@ -88,7 +101,10 @@ const DashboardHeader = () => {
             <Link className="light-text-color text-base" href="javascript://">
               Inbox
             </Link>
-            <Link className="light-text-color text-base" href="javascript://">
+            <Link
+              className="light-text-color text-base"
+              href="/dashboard/availability"
+            >
               Calendar
             </Link>
 
@@ -232,12 +248,12 @@ const DashboardHeader = () => {
                 <Link href="javascript://" className="block py-3 text-base">
                   Contact Us
                 </Link>
-                <Link
-                  href="javascript://"
-                  className="block pt-3 mt-3 text-base border-t-1 border-color"
+                <button
+                  onClick={handleLogout}
+                  className="block w-full text-left pt-3 mt-2 text-sm border-t border-gray-100 text-red-500 font-medium"
                 >
                   Logout
-                </Link>
+                </button>
               </div>
             </div>
           </div>

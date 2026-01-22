@@ -8,7 +8,6 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { createPortal } from "react-dom";
 import Image from "next/image";
 import CreateWishlistModal from "@/components/modal/createWishlist";
 import FlagModal from "@/components/modal/flag";

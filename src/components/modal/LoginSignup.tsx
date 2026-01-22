@@ -15,7 +15,7 @@ import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import {
   loginWithApple,
-  loginWithFacebook,
+  // loginWithFacebook,
   loginWithGoogle,
 } from "@/lib/Firebase/socialAuth";
 import { useDispatch } from "react-redux";
@@ -241,30 +241,30 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                     },
                   },
 
-                  {
-                    icon: "/fb-icon.svg",
-                    text: "Continue with Facebook",
-                    onClick: async () => {
-                      try {
-                        const firebaseUser = await loginWithFacebook();
-                        const apiRes = await socialLoginAPI(
-                          firebaseUser,
-                          "facebook"
-                        );
+                  // {
+                  //   icon: "/fb-icon.svg",
+                  //   text: "Continue with Facebook",
+                  //   onClick: async () => {
+                  //     try {
+                  //       const firebaseUser = await loginWithFacebook();
+                  //       const apiRes = await socialLoginAPI(
+                  //         firebaseUser,
+                  //         "facebook"
+                  //       );
 
-                        dispatch(
-                          setUser({
-                            token: apiRes?.data?.token?.token,
-                            user: apiRes?.data?.user,
-                          })
-                        );
-                        toast.success("Logged in with Facebook!");
-                        onClose();
-                      } catch (err) {
-                        toast.error("Facebook login failed!");
-                      }
-                    },
-                  },
+                  //       dispatch(
+                  //         setUser({
+                  //           token: apiRes?.data?.token?.token,
+                  //           user: apiRes?.data?.user,
+                  //         })
+                  //       );
+                  //       toast.success("Logged in with Facebook!");
+                  //       onClose();
+                  //     } catch (err) {
+                  //       toast.error("Facebook login failed!");
+                  //     }
+                  //   },
+                  // },
 
                   {
                     icon: "/apple-icon.svg",

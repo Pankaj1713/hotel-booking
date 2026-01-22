@@ -365,3 +365,8 @@ textarea.form-control {
   pointer-events: auto;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
+
+.react-tel-input .selected-flag:hover,
+.react-tel-input .selected-flag:focus {
+  background-color: transparent !important;
+}

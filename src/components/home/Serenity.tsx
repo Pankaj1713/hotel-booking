@@ -1,6 +1,6 @@
 import Image from "next/image";
 
-const Serenity = () => (
+const HomeSerenity = () => (
   <div>
     <div className="max-w-[404px] mx-auto">
       <h2 className="text-[28px] sm:text-[34px] lg:text-[40px] leading-[1.2] mb-6">
@@ -63,4 +63,4 @@ const Serenity = () => (
   </div>
 );
 
-export default Serenity;
+export default HomeSerenity;

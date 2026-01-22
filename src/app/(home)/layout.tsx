@@ -1,48 +1,26 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import Footer from "@/components/common/Footer";
+"use client";
+
+import { usePathname } from "next/navigation";
 import Header from "@/components/common/Header";
-
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
-export const metadata: Metadata = {
-  title: "Lebanon Rental",
-  description: "Rental App",
-};
+import Footer from "@/components/common/Footer";
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
+  const pathname = usePathname();
+  const isShortsPage = pathname === "/shorts"; // Adjust path as needed
+
   return (
     <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link
-          rel="preconnect"
-          href="https://fonts.gstatic.com"
-          crossOrigin="anonymous"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-          rel="stylesheet"
-        />
-      </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      {/* 1. h-full and overflow-hidden on body stops the 'page' scroll.
+          2. We only apply it when isShortsPage is true.
+      */}
+      <body className={`${isShortsPage ? "h-screen overflow-hidden" : ""}`}>
         <Header />
-        {children}
-        <Footer />
+        <main>{children}</main>
+        {!isShortsPage && <Footer />}
       </body>
     </html>
   );

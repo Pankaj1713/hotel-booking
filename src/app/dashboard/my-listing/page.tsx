@@ -1,7 +1,8 @@
-// app/my-listing/page.tsx
 import { APIS } from "@/api/endPoints";
 import MyListing from "./myListing";
 import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { deleteCookie } from "cookies-next";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL!;
 
@@ -26,6 +27,11 @@ async function serverGetAPI(
     cache: "no-store",
   });
 
+  if (res.status === 401) {
+    deleteCookie("userToken");
+    redirect("/");
+  }
+
   if (!res.ok) {
     const error = await res.text();
     throw new Error(`API failed (${res.status}): ${error}`);
@@ -40,5 +46,5 @@ export default async function MyListingPage() {
     limit: 10,
   });
 
-  return <MyListing initialListings={data?.activities || []} />;
+  return <MyListing initialListings={data?.data?.activities || []} />;
 }

@@ -2,7 +2,7 @@
 import Image from "next/image";
 import { useRef } from "react";
 
-const Trending = () => {
+const HomeTrending = () => {
   const sliderRef = useRef<HTMLDivElement | null>(null);
 
   const scrollLeft = () => {
@@ -114,4 +114,4 @@ const Trending = () => {
   );
 };
 
-export default Trending;
+export default HomeTrending;

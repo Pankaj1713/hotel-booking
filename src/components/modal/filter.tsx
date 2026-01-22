@@ -7,7 +7,7 @@ import {
   HISTOGRAM_DATA,
 } from "@/utils/constants";
 
-const Listing = () => {
+const Filter = () => {
   const [type, setType] = useState("any");
   const [min, setMin] = useState(MIN_PRICE);
   const [max, setMax] = useState(MAX_PRICE);
@@ -564,4 +564,4 @@ const Listing = () => {
   );
 };
 
-export default Listing;
+export default Filter;

@@ -14,7 +14,7 @@ interface Listing {
   isWishlisted?: boolean;
 }
 
-const HeroBanner = ({ listings }: { listings: Listing[] }) => (
+const Explore = ({ listings }: { listings: Listing[] }) => (
   <div>
     {/* HEADER */}
     <div className="flex justify-between items-center mb-10">
@@ -117,4 +117,4 @@ const HeroBanner = ({ listings }: { listings: Listing[] }) => (
   </div>
 );
 
-export default HeroBanner;
+export default Explore;

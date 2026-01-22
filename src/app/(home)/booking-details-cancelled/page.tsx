@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const booking = () => {
+const BookingCancel = () => {
   return (
     <div>
       <div className="container mx-auto">
@@ -270,4 +270,4 @@ const booking = () => {
   );
 };
 
-export default booking;
+export default BookingCancel;

@@ -1,14 +1,16 @@
 "use client";
 import Image from "next/image";
 
-const booking = () => {
-
+const Reviews = () => {
   return (
     <div>
       <div className="container mx-auto">
         <div className="mt-8 mb-16">
           <div className="mb-4">
-            <a className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200" href="javscript://">
+            <a
+              className="w-[32px] h-[32px] inline-flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out hover:bg-gray-200"
+              href="javscript://"
+            >
               <Image
                 src="/chevron-arrow-black-left.svg"
                 alt="Icon"
@@ -18,12 +20,16 @@ const booking = () => {
             </a>
           </div>
 
-
           <section>
             <h6 className="flex text-[24px] font-semibold mb-6 gap-3">
               Reviews -{" "}
               <span className="font-normal text-[20px] flex items-center gap-1.5">
-                <Image src="/rating-star.svg" alt="Icon" width={24} height={23} />
+                <Image
+                  src="/rating-star.svg"
+                  alt="Icon"
+                  width={24}
+                  height={23}
+                />
                 <span>4.5 (150)</span>
               </span>
             </h6>
@@ -60,12 +66,17 @@ const booking = () => {
                                 </span>
                               ))}
                             </div>
-                            <p className="text-sm pt-1 whitespace-nowrap">5.0 • July 2025</p>
+                            <p className="text-sm pt-1 whitespace-nowrap">
+                              5.0 • July 2025
+                            </p>
                           </div>
                         </div>
                       </div>
                       <div>
-                        <a className="w-8 h-8 hover:bg-gray-100 flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out" href="javascript://">
+                        <a
+                          className="w-8 h-8 hover:bg-gray-100 flex justify-center items-center rounded-full transition-colors duration-300 ease-in-out"
+                          href="javascript://"
+                        >
                           <span className="block space-y-0.5">
                             <span className="block w-1 h-1 bg-[#353535] rounded-full"></span>
                             <span className="block w-1 h-1 bg-[#353535] rounded-full"></span>
@@ -86,14 +97,10 @@ const booking = () => {
               ))}
             </div>
           </section>
-
         </div>
       </div>
-
-
-
     </div>
   );
 };
 
-export default booking;
+export default Reviews;

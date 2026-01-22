@@ -8,6 +8,7 @@ interface CalendarProps {
   onDateSelect: (date: Date) => void;
   checkIn: Date | null;
   checkOut: Date | null;
+  className?: string;
 }
 
 const normalize = (d: Date) =>
@@ -17,6 +18,7 @@ export default function Calendar({
   onDateSelect,
   checkIn,
   checkOut,
+  className = "",
 }: CalendarProps) {
   const [currentMonth, setCurrentMonth] = useState(new Date());
 
@@ -148,7 +150,7 @@ export default function Calendar({
   };
 
   return (
-    <div className="w-full bg-white rounded-3xl p-6 shadow-2xl">
+    <div className={`w-full bg-white rounded-3xl p-6 shadow-2xl ${className}`}>
       <div className="flex justify-between mb-6 pb-4 border-b">
         <button
           onClick={prevMonth}

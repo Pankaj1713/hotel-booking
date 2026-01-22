@@ -7,6 +7,7 @@ import { useSelector, useDispatch } from "react-redux";
 import { logout } from "@/store/slices/authSlice";
 import { useRouter } from "next/navigation";
 import { RootState } from "@/store/store";
+import { deleteCookie } from "cookies-next";
 
 const Header = () => {
   const [open, setOpen] = useState(false); // Mobile Menu
@@ -41,6 +42,7 @@ const Header = () => {
 
   const handleLogout = () => {
     dispatch(logout());
+    deleteCookie("userToken");
     router.push("/");
     setAccountMenuOpen(false);
   };
@@ -147,25 +149,25 @@ const Header = () => {
                   )}
                   <Link
                     href="/inbox"
-                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                    className="block py-2 text-base font-medium transition-transform"
                   >
                     Inbox
                   </Link>
                   <Link
                     href="/notification"
-                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                    className="block py-2 text-base font-medium transition-transform"
                   >
                     Notification
                   </Link>
                   <Link
                     href="/dashboard/my-bookings"
-                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                    className="block py-2 text-base font-medium transition-transform"
                   >
                     My Bookings
                   </Link>
                   <Link
                     href="/saved"
-                    className="block py-2 text-sm hover:translate-x-1 transition-transform"
+                    className="block py-2 text-base font-medium transition-transform"
                   >
                     Saved
                   </Link>

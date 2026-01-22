@@ -15,7 +15,7 @@ interface ModalProps {
   onClose: () => void;
 }
 
-export default function LoginSignupModal({ open, onClose }: ModalProps) {
+export default function ForgotPassword({ open, onClose }: ModalProps) {
   const [phone, setPhone] = useState("");
 
   const handleContinue = () => {
@@ -30,10 +30,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div
-          className="modal-overlay"
-          onClick={onClose}
-        >
+        <div className="modal-overlay" onClick={onClose}>
           <motion.div
             className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
             variants={modalVariants}
@@ -50,7 +47,9 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
               ×
             </button> */}
             <h2 className="modal-heading mb-3.5">Forgot Password</h2>
-            <p className="modal-subheading mb-7 max-w-[400px] light-text-color mx-auto font-light leading-6.5">Enter your registered email id.</p>
+            <p className="modal-subheading mb-7 max-w-[400px] light-text-color mx-auto font-light leading-6.5">
+              Enter your registered email id.
+            </p>
             <div>
               <div className="form-group relative">
                 <input
@@ -58,8 +57,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                   placeholder="Email id"
                   className="form-control padding-right"
                 />
-                 </div>
-
+              </div>
             </div>
             <div className="text-center mt-8">
               <button
@@ -69,8 +67,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                 Submit
               </button>
             </div>
-            
-
           </motion.div>
         </div>
       )}

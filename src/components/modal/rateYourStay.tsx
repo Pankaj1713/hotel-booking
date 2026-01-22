@@ -15,7 +15,7 @@ interface ModalProps {
   onClose: () => void;
 }
 
-export default function LoginSignupModal({ open, onClose }: ModalProps) {
+export default function RateYourStay({ open, onClose }: ModalProps) {
   const [phone, setPhone] = useState("");
 
   const handleContinue = () => {
@@ -30,10 +30,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   return (
     <AnimatePresence>
       {open && (
-        <div
-          className="modal-overlay"
-          onClick={onClose}
-        >
+        <div className="modal-overlay" onClick={onClose}>
           <motion.div
             className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
             variants={modalVariants}
@@ -53,28 +50,57 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
             <div>
               <div className="flex justify-center mb-4">
-              <div className="flex items-center gap-2">
-                <Image className="w-[38px] h-[36px] " src="/rating-star-gray.svg" alt="img" width={38} height={36} />
-                <Image className="w-[38px] h-[36px] " src="/rating-star-gray.svg" alt="img" width={38} height={36} />
-                <Image className="w-[38px] h-[36px] " src="/rating-star-gray.svg" alt="img" width={38} height={36} />
-                <Image className="w-[38px] h-[36px] " src="/rating-star-gray.svg" alt="img" width={38} height={36} />
-                <Image className="w-[38px] h-[36px] " src="/rating-star-gray.svg" alt="img" width={38} height={36} />
-              </div>
+                <div className="flex items-center gap-2">
+                  <Image
+                    className="w-[38px] h-[36px] "
+                    src="/rating-star-gray.svg"
+                    alt="img"
+                    width={38}
+                    height={36}
+                  />
+                  <Image
+                    className="w-[38px] h-[36px] "
+                    src="/rating-star-gray.svg"
+                    alt="img"
+                    width={38}
+                    height={36}
+                  />
+                  <Image
+                    className="w-[38px] h-[36px] "
+                    src="/rating-star-gray.svg"
+                    alt="img"
+                    width={38}
+                    height={36}
+                  />
+                  <Image
+                    className="w-[38px] h-[36px] "
+                    src="/rating-star-gray.svg"
+                    alt="img"
+                    width={38}
+                    height={36}
+                  />
+                  <Image
+                    className="w-[38px] h-[36px] "
+                    src="/rating-star-gray.svg"
+                    alt="img"
+                    width={38}
+                    height={36}
+                  />
+                </div>
               </div>
 
               <div className="form-group">
-                <textarea className="form-control" placeholder="Write your experience here..."></textarea>
+                <textarea
+                  className="form-control"
+                  placeholder="Write your experience here..."
+                ></textarea>
               </div>
             </div>
             <div className="text-center mt-8">
-              <button
-                className="primary-btn min-w-[243px]"
-              >
+              <button className="primary-btn min-w-[243px]">
                 Submit Review
               </button>
             </div>
-
-
           </motion.div>
         </div>
       )}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
 import DeActAcModal from "@/components/modal/deActAc";
 
-const Listing = () => {
+const PersonalInfo = () => {
   const [showModal, DeActAcShowModal] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const dropdownRef = useRef<HTMLDivElement>(null);
@@ -196,4 +196,4 @@ const Listing = () => {
   );
 };
 
-export default Listing;
+export default PersonalInfo;

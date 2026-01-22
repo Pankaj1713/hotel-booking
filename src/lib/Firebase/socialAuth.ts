@@ -1,6 +1,10 @@
 "use client";
 
-import { auth, googleProvider, facebookProvider } from "./firebase";
+import {
+  auth,
+  googleProvider,
+  //  facebookProvider
+} from "./firebase";
 import { signInWithPopup, OAuthProvider } from "firebase/auth";
 
 export const loginWithGoogle = async () => {
@@ -8,10 +12,10 @@ export const loginWithGoogle = async () => {
   return result.user; // only return firebase user
 };
 
-export const loginWithFacebook = async () => {
-  const result = await signInWithPopup(auth, facebookProvider);
-  return result.user;
-};
+// export const loginWithFacebook = async () => {
+//   const result = await signInWithPopup(auth, facebookProvider);
+//   return result.user;
+// };
 
 export const loginWithApple = async () => {
   const provider = new OAuthProvider("apple.com");
