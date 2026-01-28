@@ -1,7 +1,9 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 
-const ListingDetailTabs = () => {
+const ListingDetailTabs = ({ id }: { id: string }) => {
+  console.log({ id });
   return (
     <section className="space-y-6">
       <div className="border-color-2 border p-[16px] rounded-[9px]  gap-6">
@@ -11,12 +13,12 @@ const ListingDetailTabs = () => {
               <h6 className="font-semibold text-base">Photos (5)</h6>
             </div>
             <div>
-              <a
+              <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href="javascript://"
+                href={`/become-a-host/property-photos?id=${id}`}
               >
                 Edit
-              </a>
+              </Link>
             </div>
           </div>
 

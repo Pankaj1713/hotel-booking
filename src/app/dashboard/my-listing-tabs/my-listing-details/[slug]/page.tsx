@@ -2,12 +2,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState, useRef, useEffect } from "react";
-import { ChevronDown, Check, Zap, ZapOff } from "lucide-react";
+import { ChevronDown, Check } from "lucide-react";
 import ListingDetailsTab from "@/app/dashboard/my-listing-tabs/listing-details-tab/page";
 import PriceAvailabilityTab from "@/app/dashboard/my-listing-tabs/price-availability-tab/page";
 import PoliciesRulesTab from "@/app/dashboard/my-listing-tabs/policies-rules-tab/page";
 import ShortsTab from "@/app/dashboard/my-listing-tabs/shorts-tab/page";
 import ReviewsTab from "@/app/dashboard/my-listing-tabs/reviews-tab/page";
+import { useParams } from "next/navigation";
 
 const MyListingDetails = () => {
   const [activeListingOpen, setActiveListingOpen] = useState(false);
@@ -18,6 +19,10 @@ const MyListingDetails = () => {
 
   const activeRef = useRef<HTMLDivElement>(null);
   const bookingRef = useRef<HTMLDivElement>(null);
+
+  const id = useParams();
+
+  console.log({ id });
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -231,7 +236,9 @@ const MyListingDetails = () => {
 
         {/* Tabs Content */}
         <div className="mt-6">
-          {activeTab === "listingdetails" && <ListingDetailsTab />}
+          {activeTab === "listingdetails" && (
+            <ListingDetailsTab id={id?.slug} />
+          )}
           {activeTab === "pricingavailability" && <PriceAvailabilityTab />}
           {activeTab === "policiesrules" && <PoliciesRulesTab />}
           {activeTab === "shorts" && <ShortsTab />}

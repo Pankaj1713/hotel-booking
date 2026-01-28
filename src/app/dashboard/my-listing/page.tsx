@@ -27,13 +27,9 @@ async function serverGetAPI(
     cache: "no-store",
   });
 
-  if (res.status === 401) {
-    deleteCookie("userToken");
-    redirect("/");
-  }
-
   if (!res.ok) {
     const error = await res.text();
+
     throw new Error(`API failed (${res.status}): ${error}`);
   }
 

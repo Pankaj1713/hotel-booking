@@ -84,7 +84,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => decrement(setGuestCapacity, guestCapacity)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
@@ -94,7 +94,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => increment(setGuestCapacity, guestCapacity)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +
                     </button>
@@ -108,7 +108,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => decrement(setbedrooms, bedrooms)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
@@ -118,7 +118,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => increment(setbedrooms, bedrooms)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +
                     </button>
@@ -132,7 +132,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => decrement(setbeds, beds)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
@@ -142,7 +142,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => increment(setbeds, beds)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +
                     </button>
@@ -156,7 +156,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => decrement(setBathrooms, bathrooms)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
@@ -166,7 +166,7 @@ export default function RoomsAndGuests() {
                     <button
                       type="button"
                       onClick={() => increment(setBathrooms, bathrooms)}
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +
                     </button>
@@ -182,7 +182,7 @@ export default function RoomsAndGuests() {
                       onClick={() =>
                         decrement(setNanniesOrDriversRoom, nanniesOrDriversRoom)
                       }
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       −
                     </button>
@@ -194,7 +194,7 @@ export default function RoomsAndGuests() {
                       onClick={() =>
                         increment(setNanniesOrDriversRoom, nanniesOrDriversRoom)
                       }
-                      className="border border-color rounded-full w-5 h-5 flex items-center justify-center text-lg select-none cursor-pointer"
+                      className="border border-color rounded-full w-8 h-8 flex items-center justify-center text-lg select-none cursor-pointer"
                     >
                       +
                     </button>

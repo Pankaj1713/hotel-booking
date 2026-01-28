@@ -21,26 +21,32 @@ export default function Address() {
 
   // ✅ Initialize Google Places Autocomplete
   useEffect(() => {
-    if (!window.google || !addressRef.current) return;
+    if (!addressRef.current) return;
 
-    const autocomplete = new google.maps.places.Autocomplete(
-      addressRef.current,
-      {
-        types: ["geocode"],
+    const interval = setInterval(() => {
+      if (window.google && window.google.maps && window.google.maps.places) {
+        const autocomplete = new google.maps.places.Autocomplete(
+          addressRef.current!,
+          { types: ["geocode"] }
+        );
+
+        autocomplete.addListener("place_changed", () => {
+          const place = autocomplete.getPlace();
+
+          if (!place.geometry || !place.geometry.location) return;
+
+          const lat = place.geometry.location.lat();
+          const lng = place.geometry.location.lng();
+
+          setAddress(place.formatted_address ?? "");
+          setLatLng({ lat, lng });
+        });
+
+        clearInterval(interval);
       }
-    );
+    }, 300);
 
-    autocomplete.addListener("place_changed", () => {
-      const place: google.maps.places.PlaceResult = autocomplete.getPlace();
-
-      if (!place.geometry || !place.geometry.location) return;
-
-      const lat = place.geometry.location.lat();
-      const lng = place.geometry.location.lng();
-
-      setAddress(place.formatted_address ?? "");
-      setLatLng({ lat, lng });
-    });
+    return () => clearInterval(interval);
   }, []);
 
   // ✅ Use Current Location

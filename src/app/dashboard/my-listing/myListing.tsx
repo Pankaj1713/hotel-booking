@@ -1,5 +1,6 @@
 "use client";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import { MdHomeWork } from "react-icons/md";
 
@@ -178,9 +179,9 @@ const MyListing = ({ initialListings }: { initialListings: ListingItem[] }) => {
 
                         {/* ACTION */}
                         <td className="py-3">
-                          <a
+                          <Link
                             className="w-[22px] h-[22px] inline-flex justify-center items-center rounded-full bg-[#073A56] hover:bg-gray-400"
-                            href="javascript://"
+                            href={`/dashboard/my-listing-tabs/my-listing-details/${item._id}`}
                           >
                             <Image
                               src="/eye-white-icon.svg"
@@ -188,7 +189,7 @@ const MyListing = ({ initialListings }: { initialListings: ListingItem[] }) => {
                               width={14}
                               height={12}
                             />
-                          </a>
+                          </Link>
                         </td>
 
                         <td className="w-[30px]"></td>

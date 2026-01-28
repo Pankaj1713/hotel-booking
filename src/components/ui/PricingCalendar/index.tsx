@@ -85,7 +85,7 @@ export default function PricingCalendar() {
           <div
             key={key}
             onClick={() => isInMonth && !isDisabled && setSelectedDate(d)}
-            className={`border-b border-r border-[#D9D7D7] px-3 py-2 flex flex-col gap-1
+            className={`border-b border-r border-[#D9D7D7] px-3 py-2 flex flex-col gap-1 min-h-[64px]
               ${!isInMonth ? "bg-gray-50/50" : "bg-white"}
               ${
                 isDisabled && isInMonth
@@ -110,7 +110,6 @@ export default function PricingCalendar() {
             >
               {isInMonth ? format(d, "d") : ""}
             </span>
-
             {isInMonth && (
               <span
                 className={`font-bold text-sm ${
@@ -124,29 +123,25 @@ export default function PricingCalendar() {
             )}
           </div>
         );
-
         day = addDays(day, 1);
       }
     }
-
     return days;
   };
 
   return (
-    <div className=" overflow-hidden h-[calc(100vh-120px)] flex flex-col">
-      {/* 🔹 MAIN CONTENT */}
-      <div className="flex flex-1 min-h-0">
+    <div className="overflow-y-auto md:overflow-hidden h-full md:h-[calc(100vh-120px)] flex flex-col">
+      <div className="flex flex-col md:flex-row flex-1 min-h-0">
         {/* LEFT: CALENDAR */}
-        <div className="flex-[3] py-6 pr-6 flex flex-col">
-          {/* 🔹 TOP: PROPERTY SELECT (INSIDE BORDER) */}
-          <div className="">
+        <div className="w-full md:flex-[3] p-4 md:py-6 md:pr-6 flex flex-col">
+          <div className="mb-4">
             <Select
               options={properties}
               value={property}
               onChange={setProperty}
             />
           </div>
-          {/* Header */}
+
           <div className="flex items-center justify-between mb-4">
             <button
               onClick={() => setCurrentMonth(subMonths(currentMonth, 1))}
@@ -154,11 +149,9 @@ export default function PricingCalendar() {
             >
               <ChevronLeft size={20} />
             </button>
-
             <h2 className="text-lg font-semibold text-gray-800">
               {format(currentMonth, "MMMM yyyy")}
             </h2>
-
             <button
               onClick={() => setCurrentMonth(addMonths(currentMonth, 1))}
               className="p-2 rounded-full hover:bg-gray-100"
@@ -167,7 +160,6 @@ export default function PricingCalendar() {
             </button>
           </div>
 
-          {/* Weekdays */}
           <div className="grid grid-cols-7 text-center text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-1">
             {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
               <div key={d} className="py-1">
@@ -176,28 +168,22 @@ export default function PricingCalendar() {
             ))}
           </div>
 
-          {/* Calendar Grid */}
-          <div
-            className="grid grid-cols-7 border-t border-l border-[#D9D7D7]"
-            style={{
-              height: "420px",
-            }}
-          >
+          <div className="grid grid-cols-7 border-t border-l border-[#D9D7D7]">
             {renderDays()}
           </div>
         </div>
 
-        {/* RIGHT: SIDEBAR */}
-        <div className="flex-1 border-l border-[#D9D7D7] p-6 min-w-[340px] flex flex-col">
+        {/* RIGHT: SIDEBAR (Bottom section on Mobile) */}
+        <div className="w-full md:flex-1 border-t md:border-t-0 md:border-l border-[#D9D7D7] p-6 md:min-w-[340px] flex flex-col bg-white">
           <div className="flex flex-col mb-4">
-            <X className="text-gray-400 hover:text-gray-600 cursor-pointer mb-2" />
+            <X className="text-gray-400 hover:text-gray-600 cursor-pointer mb-2 hidden md:block" />
             <h3 className="text-lg font-bold text-gray-800">
               {format(selectedDate, "eee, d MMM yyyy")}
             </h3>
           </div>
 
-          {/* Availability Toggle */}
-          <div className="flex justify-between items-center mb-6">
+          {/* Availability Toggle with Border Below */}
+          <div className="flex justify-between items-center pb-6 mb-6 border-b border-[#D9D7D7]">
             <span className="font-semibold text-gray-700">Available</span>
             <button
               onClick={handleToggleAvailability}
@@ -227,7 +213,7 @@ export default function PricingCalendar() {
             />
           </div>
 
-          <div className="mt-auto pt-6 border-t border-[#D9D7D7]">
+          <div className="mt-8 md:mt-auto pt-6 border-t border-[#D9D7D7]">
             <p className="text-xs font-bold text-gray-400 uppercase mb-1">
               Bookings
             </p>
@@ -241,8 +227,6 @@ export default function PricingCalendar() {
     </div>
   );
 }
-
-/* ================== Sidebar Input ================== */
 
 function SidebarInput({
   label,
