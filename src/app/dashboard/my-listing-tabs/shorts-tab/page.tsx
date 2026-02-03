@@ -12,7 +12,7 @@ import {
 import { toast } from "sonner";
 import { MdDelete } from "react-icons/md";
 import { FiEye } from "react-icons/fi";
-import DeleteModal from "@/components/modal/deleteModal";
+import DeleteModal from "@/components/modal/DeleteModal";
 import { getS3Key } from "@/utils/utils";
 
 const LIMIT = 10;
