@@ -7,7 +7,7 @@ import { toast } from "sonner";
 import { useState } from "react";
 import Button from "../ui/Button";
 import ResetPasswordModal from "./ResetPasswordModal";
-import CreateAccountModal from "./createAccountModal";
+import CreateAccountModal from "./CreateAccountModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import {

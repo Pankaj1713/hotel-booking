@@ -9,7 +9,7 @@ import "react-phone-input-2/lib/style.css";
 import { toast } from "sonner";
 import Button from "../ui/Button";
 import OtpModal from "./OtpModal";
-import CreateAccountModal from "./createAccountModal";
+import CreateAccountModal from "./CreateAccountModal";
 import LoginSignupWithEmailModal from "./LoginSignupWithEmailModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
