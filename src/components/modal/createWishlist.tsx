@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import CreateNewWishlistModal from "@/components/modal/CreateNewWishlist";
+import CreateNewWishlist from "./CreateNewWishlist";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -104,7 +104,7 @@ export default function CreateWishlist({ open, onClose }: ModalProps) {
         )}
       </AnimatePresence>
 
-      <CreateNewWishlistModal
+      <CreateNewWishlist
         open={showModal}
         onClose={() => CreateNewWhishlistShowModal(false)}
       />
