@@ -2,7 +2,7 @@
 import { APIS } from "@/api/endPoints";
 import { getAPI, putAPI } from "@/api/services";
 import HostHeader from "@/components/common/Header-host";
-import DeleteModal from "@/components/modal/DeleteModal";
+import DeleteModal from "@/components/modal/deleteModal";
 import Button from "@/components/ui/Button";
 import { uploadToS3, deleteFromS3 } from "@/lib/s3Bucket";
 import { getS3Key } from "@/utils/utils";

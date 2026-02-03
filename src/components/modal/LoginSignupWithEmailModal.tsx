@@ -7,8 +7,7 @@ import { toast } from "sonner";
 import { useState } from "react";
 import Button from "../ui/Button";
 import ResetPasswordModal from "./ResetPasswordModal";
-import CreateAccountModal from "./CreateAccountModal";
-import EnterPasswordModal from "./EnterPasswordModal";
+import CreateAccountModal from "./createAccountModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import {
@@ -19,6 +18,7 @@ import {
 import { socialLoginAPI } from "@/lib/Firebase/socialLoginAPI";
 import { setUser } from "@/store/slices/authSlice";
 import { useDispatch } from "react-redux";
+import EnterPasswordModal from "./EnterPasswordModal";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
