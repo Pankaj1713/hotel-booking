@@ -9,6 +9,32 @@ import PoliciesRulesTab from "@/app/dashboard/my-listing-tabs/policies-rules-tab
 import ShortsTab from "@/app/dashboard/my-listing-tabs/shorts-tab/page";
 import ReviewsTab from "@/app/dashboard/my-listing-tabs/reviews-tab/page";
 import { useParams } from "next/navigation";
+import { getAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
+import ListingDetailsSkeleton from "../ListingDetailsSkeleton";
+
+interface ListingDetails {
+  _id: string;
+  title: string;
+  description: string;
+  placeCategory: string;
+  placeType: string;
+  adminStatus: string;
+  basePrice: number;
+  serialId: string;
+  updatedAt: string;
+  address?: {
+    street?: string;
+    city?: string;
+    state?: string;
+    country?: string;
+  };
+  photos?: { url: string; type: string }[];
+  user?: {
+    name: string;
+    email: string;
+  };
+}
 
 const MyListingDetails = () => {
   const [activeListingOpen, setActiveListingOpen] = useState(false);
@@ -16,13 +42,13 @@ const MyListingDetails = () => {
   const [isActive, setIsActive] = useState(true);
   const [instantBooking, setInstantBooking] = useState(false);
   const [activeTab, setActiveTab] = useState("listingdetails");
+  const [detailsData, setDetailsData] = useState<ListingDetails | null>(null);
+  const [loading, setLoading] = useState(true);
 
   const activeRef = useRef<HTMLDivElement>(null);
   const bookingRef = useRef<HTMLDivElement>(null);
 
-  const id = useParams();
-
-  console.log({ id });
+  const { slug } = useParams<{ slug: string }>();
 
   // Close dropdowns when clicking outside
   useEffect(() => {
@@ -41,11 +67,28 @@ const MyListingDetails = () => {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      setLoading(true); // Start loading
+      try {
+        const res = await getAPI(
+          `${APIS.GET_MY_PROPERTIES}?propertyId=${slug}`
+        );
+        setDetailsData(res?.data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false); // 2. Stop loading
+      }
+    };
+    getPropertyDetail();
+  }, [slug]);
+
   return (
     <div className="container mx-auto mt-6 mb-16">
       <div className="flex flex-col xl:flex-row gap-8 justify-between items-start xl:items-center mb-6">
         <h5 className="text-[24px] font-semibold flex-1">
-          Apple Guest Stay (#23452)
+          {detailsData?.title || "N/A"} ( #{detailsData?._id?.slice(-6)})
         </h5>
 
         <div className="flex flex-wrap gap-7 items-start sm:items-center">
@@ -236,14 +279,25 @@ const MyListingDetails = () => {
 
         {/* Tabs Content */}
         <div className="mt-6">
-          {activeTab === "listingdetails" && (
-            <ListingDetailsTab id={id?.slug} />
-          )}
-          {activeTab === "pricingavailability" && <PriceAvailabilityTab />}
-          {activeTab === "policiesrules" && <PoliciesRulesTab />}
-          {activeTab === "shorts" && <ShortsTab />}
+          {loading && <ListingDetailsSkeleton />}
 
-          {activeTab === "reviewsratings" && <ReviewsTab />}
+          {!loading && activeTab === "listingdetails" && (
+            <ListingDetailsTab id={slug} detailsData={detailsData} />
+          )}
+
+          {activeTab === "pricingavailability" && (
+            <PriceAvailabilityTab id={slug} price={detailsData?.basePrice} />
+          )}
+
+          {activeTab === "policiesrules" && (
+            <PoliciesRulesTab id={slug} detailsData={detailsData} />
+          )}
+
+          {activeTab === "shorts" && (
+            <ShortsTab id={slug} title={detailsData?.title} />
+          )}
+
+          {activeTab === "reviewsratings" && <ReviewsTab id={slug} />}
         </div>
       </div>
     </div>

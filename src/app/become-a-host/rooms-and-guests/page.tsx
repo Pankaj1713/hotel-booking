@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
 import { putAPI } from "@/api/services";
@@ -16,8 +16,8 @@ export default function RoomsAndGuests() {
 
   const router = useRouter();
 
-  const propertyId =
-    typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+  const searchParams = useSearchParams();
+  const propertyId = searchParams.get("id");
 
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
@@ -34,11 +34,6 @@ export default function RoomsAndGuests() {
   };
 
   const handleNext = async () => {
-    if (!propertyId) {
-      console.error("Property ID not found");
-      return;
-    }
-
     const payload = {
       propertyId,
       guestCapacity,
@@ -53,7 +48,7 @@ export default function RoomsAndGuests() {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
       if (res) {
-        router.push("/become-a-host/address");
+        router.push(`/become-a-host/address?id=${propertyId}`);
       }
     } catch (error) {
       console.error("Submission failed:", error);

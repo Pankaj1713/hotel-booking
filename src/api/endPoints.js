@@ -9,4 +9,8 @@ export const APIS = {
   CREATE_PROPERTY: "/app/createProperty",
   GET_MY_LISTING: "/app/getMyProperties",
   UPDATE_PROPERTY: "/app/editProperty",
+  GET_MY_PROPERTIES: "/app/getMyPropertyDetail",
+  GET_MY_SHORTS: "/app/getMyShortsByPropertyId",
+  UPLOAD_SHORTS: "/app/uploadShort",
+  DELETE_SHORTS: "/app/deleteShort",
 };

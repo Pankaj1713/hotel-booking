@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-const Reviews = () => {
+const Reviews = ({ id }: { id: string }) => {
   return (
     <section className="mt-12">
       <h6 className="flex text-[20px] font-bold mb-6 gap-3">

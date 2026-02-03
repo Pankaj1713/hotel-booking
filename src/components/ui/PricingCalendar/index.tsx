@@ -133,7 +133,7 @@ export default function PricingCalendar() {
     <div className="overflow-y-auto md:overflow-hidden h-full md:h-[calc(100vh-120px)] flex flex-col">
       <div className="flex flex-col md:flex-row flex-1 min-h-0">
         {/* LEFT: CALENDAR */}
-        <div className="w-full md:flex-[3] p-4 md:py-6 md:pr-6 flex flex-col">
+        <div className="w-full md:flex-[3] p-4 md:py-6 md:pr-6 flex flex-col min-h-0">
           <div className="mb-4">
             <Select
               options={properties}
@@ -167,8 +167,7 @@ export default function PricingCalendar() {
               </div>
             ))}
           </div>
-
-          <div className="grid grid-cols-7 border-t border-l border-[#D9D7D7]">
+          <div className="grid grid-cols-7 border-t border-l border-[#D9D7D7] flex-1">
             {renderDays()}
           </div>
         </div>

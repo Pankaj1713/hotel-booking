@@ -1,10 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
-import { putAPI } from "@/api/services";
+import { getAPI, putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 
 export default function Listing() {
@@ -12,6 +12,9 @@ export default function Listing() {
   const [checked, setChecked] = useState(false);
 
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
     value: number
@@ -26,24 +29,40 @@ export default function Listing() {
     setter(value + 1);
   };
 
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      try {
+        const res = await getAPI(`${APIS.GET_MY_PROPERTIES}?propertyId=${id}`);
+        setPrice(res?.data?.basePrice);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    if (id) {
+      getPropertyDetail();
+    }
+  }, [id]);
+
   const handleNext = async () => {
     const propertyId =
       typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
 
-    if (!propertyId) return;
-
     const payload = {
-      propertyId,
+      propertyId: propertyId ? propertyId : id,
       basePrice: price,
       stepCount: 8,
+      isOffer: checked,
     };
 
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (res) {
-        router.push("/become-a-host/few-questions");
-      }
+      // if (id) {
+      //   router.back();
+      // } else {
+      router.push(`/become-a-host/few-questions?id=${id}`);
+      // router.push("/become-a-host/few-questions");
+      // }
     } catch (error) {
       console.error("Failed to submit price", error);
     }
@@ -111,7 +130,10 @@ export default function Listing() {
                   onChange={() => setChecked(!checked)}
                   className="w-4 h-4 rounded border-[#353535] cursor-pointer accent-[#073A56]"
                 />
-                <label htmlFor="discount" className="flex-1 text-[#121212]">
+                <label
+                  htmlFor="discount"
+                  className="flex-1 text-[#121212] cursor-pointer"
+                >
                   Offer a 20% discount for your first 3 room to help you get
                   booked faster.
                 </label>
@@ -140,7 +162,7 @@ export default function Listing() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  Next
+                  {id ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

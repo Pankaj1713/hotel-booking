@@ -59,3 +59,26 @@ export async function deleteFromS3(fileName) {
     return { success: false, error: err.message };
   }
 }
+
+// utils/generateThumbnail.js
+export const generateVideoThumbnail = (file) => {
+  return new Promise((resolve) => {
+    const video = document.createElement("video");
+    video.preload = "metadata";
+    video.src = URL.createObjectURL(file);
+    video.onloadedmetadata = () => {
+      video.currentTime = 1; // Capture frame at 1 second
+    };
+    video.onseeked = () => {
+      const canvas = document.createElement("canvas");
+      canvas.width = video.videoWidth;
+      canvas.height = video.videoHeight;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+      canvas.toBlob((blob) => {
+        const thumbFile = new File([blob], "thumb.jpg", { type: "image/jpeg" });
+        resolve(thumbFile);
+      }, "image/jpeg");
+    };
+  });
+};

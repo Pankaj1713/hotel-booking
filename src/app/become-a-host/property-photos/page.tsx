@@ -1,13 +1,15 @@
 "use client";
 import { APIS } from "@/api/endPoints";
-import { putAPI } from "@/api/services";
+import { getAPI, putAPI } from "@/api/services";
 import HostHeader from "@/components/common/Header-host";
+import DeleteModal from "@/components/modal/DeleteModal";
 import Button from "@/components/ui/Button";
 import { uploadToS3, deleteFromS3 } from "@/lib/s3Bucket";
+import { getS3Key } from "@/utils/utils";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
-// import { uploadToS3, deleteFromS3 } from "@/utils/s3Uploader"; // your helper file
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { toast } from "sonner";
 
 export default function PropertyPhotos() {
   const router = useRouter();
@@ -19,16 +21,43 @@ export default function PropertyPhotos() {
   const [photoUrls, setPhotoUrls] = useState<(string | undefined)[]>([]);
   const [photoKeys, setPhotoKeys] = useState<(string | undefined)[]>([]);
   const [uploading, setUploading] = useState<boolean[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deleteIndex, setDeleteIndex] = useState<number | null>(null);
+  const [deleting, setDeleting] = useState(false);
 
-  // -------------------------------
-  // FILE UPLOAD (ADD S3 LOGIC)
-  // -------------------------------
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      try {
+        const res = await getAPI(`${APIS.GET_MY_PROPERTIES}?propertyId=${id}`);
+        const photos = res?.data?.photos || [];
+
+        if (photos.length > 0) {
+          const urls = photos.map((p: any) => p.url);
+          const keys = photos.map((p: any) => getS3Key(p.url));
+          setPreviewUrls(urls);
+          setPhotoUrls(urls);
+          setPhotoKeys(keys);
+          setUploading(new Array(urls.length).fill(false));
+          setCoverIndex(0);
+        }
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    getPropertyDetail();
+  }, [id]);
+
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const files = e.target.files;
     if (!files) return;
 
     const fileArray = Array.from(files);
-    const oldLength = photos.length;
+    // const oldLength = photos.length;
+    const oldLength = photoUrls.length;
 
     // local previews
     const newPreviews = fileArray.map((file) => URL.createObjectURL(file));
@@ -47,7 +76,7 @@ export default function PropertyPhotos() {
 
       const res = await uploadToS3(file);
 
-      if (res.success) {
+      if (res) {
         // store S3 URL
         setPhotoUrls((prev) => {
           const updated = [...prev];
@@ -70,6 +99,7 @@ export default function PropertyPhotos() {
         return updated;
       });
     }
+    toast.success("Photos uploaded successfully");
 
     if (coverIndex === null) setCoverIndex(0);
   };
@@ -91,6 +121,22 @@ export default function PropertyPhotos() {
       setCoverIndex(previewUrls.length - 1 ? 0 : null);
     } else if (coverIndex !== null && index < coverIndex) {
       setCoverIndex(coverIndex - 1);
+    }
+  };
+  const confirmDelete = async () => {
+    if (deleteIndex === null) return;
+
+    setDeleting(true);
+    try {
+      await handleDelete(deleteIndex);
+      toast.success("Photo deleted successfully");
+    } catch (error) {
+      toast.error("Failed to delete photo");
+      console.error(error);
+    } finally {
+      setDeleting(false);
+      setShowDeleteModal(false);
+      setDeleteIndex(null);
     }
   };
 
@@ -145,15 +191,16 @@ export default function PropertyPhotos() {
     });
   };
 
-  // NEXT
   const handleNext = async () => {
-    const propertyId =
-      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+    if (photoUrls.length < 5) {
+      toast.error("Please upload at least 5 photos to continue");
+      return;
+    }
 
-    if (!propertyId) return;
+    setIsSubmitting(true);
 
     const payload = {
-      propertyId,
+      propertyId: id,
       photos: photoUrls.map((url) => ({
         type: "image",
         url,
@@ -162,13 +209,17 @@ export default function PropertyPhotos() {
     };
 
     try {
-      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
-
-      if (res) {
-        router.push("/become-a-host/create-title");
-      }
+      await putAPI(APIS.UPDATE_PROPERTY, payload);
+      // if (id) {
+      //   router.back();
+      // } else {
+      router.push(`/become-a-host/create-title?id=${id}`);
+      // }
     } catch (error) {
       console.error("Failed to submit photos", error);
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
@@ -186,7 +237,7 @@ export default function PropertyPhotos() {
               {/** ---------- YOUR UI IS UNCHANGED ---------- **/}
 
               <h2 className="text-[32px] font-bold my-8">
-                Add photos to your listing{" "}
+                {id ? "Edit Photos" : "Add photos to your listing"}{" "}
                 <span className="text-[24px] font-medium">
                   (Choose at least 5 photos)
                 </span>
@@ -265,7 +316,10 @@ export default function PropertyPhotos() {
 
                           {/* Delete */}
                           <button
-                            onClick={() => handleDelete(index)}
+                            onClick={() => {
+                              setDeleteIndex(index);
+                              setShowDeleteModal(true);
+                            }}
                             className="w-[32px] h-[32px] bg-white rounded-full flex justify-center items-center hover:bg-red-200"
                           >
                             <Image
@@ -306,6 +360,7 @@ export default function PropertyPhotos() {
                   onClick={handleBack}
                   variant="transparent"
                   className="flex items-center gap-5"
+                  type="button"
                 >
                   <Image
                     src="/chevron-arrow-black-left.svg"
@@ -316,22 +371,39 @@ export default function PropertyPhotos() {
                   Back
                 </Button>
 
-                <Button
-                  onClick={handleNext}
-                  variant="primary"
-                  disabled={photoUrls.length < 5}
-                  className="flex items-center gap-5 disabled:opacity-50"
-                >
-                  Next
-                  <Image
-                    src="/chevron-arrow-white-right.svg"
-                    alt="Next"
-                    width={7}
-                    height={11}
-                  />
-                </Button>
+                {id && (
+                  <Button
+                    onClick={handleNext}
+                    variant="primary"
+                    disabled={isSubmitting}
+                    className="flex items-center gap-5 disabled:opacity-50"
+                  >
+                    {isSubmitting ? "Saving..." : id ? "Save" : "Next"}
+                    {!isSubmitting && (
+                      <Image
+                        src="/chevron-arrow-white-right.svg"
+                        alt="Next"
+                        width={7}
+                        height={11}
+                      />
+                    )}
+                  </Button>
+                )}
               </div>
             </div>
+            <DeleteModal
+              open={showDeleteModal}
+              title="Delete photo?"
+              description="This photo will be permanently removed."
+              confirmText="Delete"
+              cancelText="Cancel"
+              loading={deleting}
+              onCancel={() => {
+                setShowDeleteModal(false);
+                setDeleteIndex(null);
+              }}
+              onConfirm={confirmDelete}
+            />
           </div>
 
           {/* RIGHT SIDE UI unchanged */}

@@ -85,6 +85,7 @@ export default function HostHeader({
 
             {/* Right Button */}
             <button
+              type="button"
               onClick={handlePrimaryAction}
               className="bg-[#0a2540] hover:bg-[#102c52] text-white px-4 sm:px-6 py-2 rounded-md text-xs sm:text-sm font-medium transition"
             >

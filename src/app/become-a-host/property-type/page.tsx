@@ -1,16 +1,33 @@
 "use client";
 
 import { APIS } from "@/api/endPoints";
-import { postAPI } from "@/api/services";
+import { getAPI, postAPI } from "@/api/services";
 import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 
 export default function PropertyType() {
   const router = useRouter();
   const [placeCategory, setPlaceCategory] = useState<string>("House");
+
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      try {
+        const res = await getAPI(`${APIS.GET_MY_PROPERTIES}?propertyId=${id}`);
+        setPlaceCategory(res?.data?.placeCategory);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    if (id) {
+      getPropertyDetail();
+    }
+  }, [id]);
 
   const PROPERTY_TYPES = [
     { label: "House", icon: "/home-black-icon.svg" },
@@ -25,11 +42,13 @@ export default function PropertyType() {
     const payload = { placeCategory, stepCount: 1 };
 
     const res = await postAPI(APIS.CREATE_PROPERTY, payload);
-    if (res) {
+    if (id) {
+      router.back();
+    } else {
       const id = res?.data?._id;
-      localStorage.setItem("propertyId", id);
+      router.push(`/become-a-host/places?id=${id}`);
+      // localStorage.setItem("propertyId", id);
     }
-    router.push(`/become-a-host/places`);
   };
 
   const handleBack = () => router.back();
@@ -107,7 +126,7 @@ export default function PropertyType() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  Next
+                  {id ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

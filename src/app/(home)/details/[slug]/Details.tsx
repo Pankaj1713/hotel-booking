@@ -638,7 +638,6 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
       adults: guests.adults,
       children: guests.children,
     };
-    console.log("Request to book payload:", payload);
   }, [demoDates, guests]);
 
   const scrollLeft = useCallback(() => {

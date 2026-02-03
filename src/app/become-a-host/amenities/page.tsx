@@ -1,11 +1,11 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { ChevronDown } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
-import { putAPI } from "@/api/services";
+import { getAPI, putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 
 interface AccordionProps {
@@ -21,7 +21,13 @@ const Accordion = ({
   selected,
   setSelected,
 }: AccordionProps) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(selected.length > 0);
+
+  useEffect(() => {
+    if (selected.length > 0) {
+      setIsOpen(true);
+    }
+  }, [selected]);
 
   const handleCheckboxChange = (option: string) => {
     setSelected((prev) =>
@@ -83,15 +89,26 @@ export default function Amenities() {
   const [guestFavorites, setGuestFavourites] = useState<string[]>([]);
   const [safetyItems, setSafetyItems] = useState<string[]>([]);
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      try {
+        const res = await getAPI(`${APIS.GET_MY_PROPERTIES}?propertyId=${id}`);
+        setStandoutAmenities(res?.data?.amenities?.standoutAmenities || []);
+        setSafetyItems(res?.data?.amenities?.safetyItems || []);
+        setGuestFavourites(res?.data?.amenities?.guestFavorites || []);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    getPropertyDetail();
+  }, [id]);
 
   const handleNext = async () => {
-    const propertyId =
-      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
-
-    if (!propertyId) return;
-
     const payload = {
-      propertyId,
+      propertyId: id,
       amenities: {
         standoutAmenities,
         guestFavorites,
@@ -101,11 +118,13 @@ export default function Amenities() {
     };
 
     try {
-      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+      await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (res) {
-        router.push("/become-a-host/property-photos");
-      }
+      // if (id) {
+      //   router.back();
+      // } else {
+      router.push(`/become-a-host/property-photos?id=${id}`);
+      // }
     } catch (error) {
       console.error("Failed to submit amenities", error);
     }
@@ -195,7 +214,7 @@ export default function Amenities() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  Next
+                  {id ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

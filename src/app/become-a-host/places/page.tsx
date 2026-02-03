@@ -3,15 +3,15 @@ import Button from "@/components/ui/Button";
 import Image from "next/image";
 import { putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import HostHeader from "@/components/common/Header-host";
 
 export default function Places() {
   const router = useRouter();
 
-  const propertyId =
-    typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+  const searchParams = useSearchParams();
+  const propertyId = searchParams.get("id");
 
   const [placeType, setPlaceType] = useState<string>("entire-place");
 
@@ -22,11 +22,6 @@ export default function Places() {
   ];
 
   const handleNext = async () => {
-    if (!propertyId) {
-      console.error("No propertyId found!");
-      return;
-    }
-
     const payload = {
       propertyId,
       placeType,
@@ -34,7 +29,7 @@ export default function Places() {
     };
 
     const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
-    router.push("/become-a-host/rooms-and-guests");
+    router.push(`/become-a-host/rooms-and-guests?id=${propertyId}`);
   };
 
   const handleBack = () => {

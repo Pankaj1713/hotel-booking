@@ -1,19 +1,25 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
+import { getAPI, putAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
 
 interface AccordionProps {
   title: string;
   options: string[];
+  selected: string[];
+  setSelected: React.Dispatch<React.SetStateAction<string[]>>;
 }
 
-const Accordion = ({ title, options }: AccordionProps) => {
-  const [isOpen, setIsOpen] = useState(true);
-  const [selected, setSelected] = useState<string[]>([]);
-
+const Accordion = ({
+  title,
+  options,
+  selected,
+  setSelected,
+}: AccordionProps) => {
   const handleCheckboxChange = (option: string) => {
     setSelected((prev) =>
       prev.includes(option)
@@ -24,38 +30,26 @@ const Accordion = ({ title, options }: AccordionProps) => {
 
   return (
     <div className="rounded-[20px] mb-4 p-6 border border-color-2">
-      {/* Header */}
       <span className="flex justify-between items-center w-full text-left font-semibold text-[20px]">
         {title}
       </span>
 
-      {/* Expandable Section */}
-      <div
-        className={`grid transition-all duration-500 ease-in-out ${
-          isOpen
-            ? "grid-rows-[1fr] opacity-100 mt-4"
-            : "grid-rows-[0fr] opacity-0"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="space-y-6">
-            {options.map((option) => (
-              <label
-                key={option}
-                className="flex items-center gap-3  cursor-pointer"
-              >
-                <input
-                  type="checkbox"
-                  checked={selected.includes(option)}
-                  onChange={() => handleCheckboxChange(option)}
-                  className="w-[18px] h-[18px] cursor-pointer"
-                  style={{ accentColor: "#073A56" }}
-                />
-                {option}
-              </label>
-            ))}
-          </div>
-        </div>
+      <div className="mt-4 space-y-6">
+        {options.map((option) => (
+          <label
+            key={option}
+            className="flex items-center gap-3 cursor-pointer"
+          >
+            <input
+              type="checkbox"
+              checked={selected.includes(option)}
+              onChange={() => handleCheckboxChange(option)}
+              className="w-[18px] h-[18px] cursor-pointer"
+              style={{ accentColor: "#073A56" }}
+            />
+            {option}
+          </label>
+        ))}
       </div>
     </div>
   );
@@ -63,9 +57,54 @@ const Accordion = ({ title, options }: AccordionProps) => {
 
 export default function FewQuestions() {
   const router = useRouter();
+  const [selectedOptions, setSelectedOptions] = useState<string[]>([]);
 
-  const handleNext = () => {
-    router.push("/become-a-host/review");
+  const searchParams = useSearchParams();
+  const id = searchParams.get("id");
+
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      try {
+        const res = await getAPI(`${APIS.GET_MY_PROPERTIES}?propertyId=${id}`);
+        const data = res?.data;
+        if (!data) return;
+
+        const preSelected: string[] = [];
+
+        if (data.isSecurityCamera) preSelected.push("Security Camera");
+        if (data.isWeapon) preSelected.push("Weapon");
+        if (data.isDangerousAnimal) preSelected.push("Dangerous Animal");
+
+        setSelectedOptions(preSelected);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    getPropertyDetail();
+  }, [id]);
+
+  const handleNext = async () => {
+    const propertyId =
+      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
+
+    const payload = {
+      propertyId: propertyId ? propertyId : id,
+      isSecurityCamera: selectedOptions.includes("Security Camera"),
+      isWeapon: selectedOptions.includes("Weapon"),
+      isDangerousAnimal: selectedOptions.includes("Dangerous Animal"),
+    };
+
+    try {
+      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+
+      // if (id) {
+      //   router.back();
+      // } else {
+      router.push(`/become-a-host/review?id=${id}`);
+      // }
+    } catch (error) {
+      console.error("Failed to submit price", error);
+    }
   };
 
   const handleBack = () => {
@@ -73,7 +112,7 @@ export default function FewQuestions() {
   };
   return (
     <div>
-      <HostHeader />
+      <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
           <div className="w-full xl:w-[55%] relative">
@@ -86,6 +125,8 @@ export default function FewQuestions() {
                 <Accordion
                   title="Does your place have any of these?"
                   options={["Security Camera", "Weapon", "Dangerous Animal"]}
+                  selected={selectedOptions}
+                  setSelected={setSelectedOptions}
                 />
               </div>
               <div>
@@ -134,7 +175,7 @@ export default function FewQuestions() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  Next
+                  {id ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"
