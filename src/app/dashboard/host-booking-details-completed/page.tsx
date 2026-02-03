@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import RateYourStayModal from "@/components/modal/rateYourStay";
+import RateYourStay from "@/components/modal/rateYourStay";
 
 const HostBookingCompleted = () => {
   const [rateYourStayshowModal, RateYourStayShowModal] = useState(false);
@@ -288,7 +288,7 @@ const HostBookingCompleted = () => {
           </div>
         </div>
       </div>
-      <RateYourStayModal
+      <RateYourStay
         open={rateYourStayshowModal}
         onClose={() => RateYourStayShowModal(false)}
       />
