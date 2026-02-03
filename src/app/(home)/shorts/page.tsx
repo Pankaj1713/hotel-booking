@@ -20,8 +20,9 @@ const shorts: Short[] = [
   {
     id: "1",
     imageUrl:
-      "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1080&h=1920&fit=crop",
-    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+      "https://lebanonb.s3.me-south-1.amazonaws.com/1770113080584-thumb.jpg",
+    videoUrl:
+      "https://lebanonb.s3.me-south-1.amazonaws.com/1770113080578-2079217-uhd_3840_2160_30fps.mp4",
     title: "Seaside Serenity Villa",
     author: "Luxury Homes",
     authorImage: "https://i.pravatar.cc/150?img=1",
@@ -31,8 +32,9 @@ const shorts: Short[] = [
   {
     id: "2",
     imageUrl:
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=1080&h=1920&fit=crop",
-    videoUrl: "https://www.w3schools.com/html/movie.mp4",
+      "https://lebanonb.s3.me-south-1.amazonaws.com/1770113080584-thumb.jpg",
+    videoUrl:
+      "https://lebanonb.s3.me-south-1.amazonaws.com/1770113080578-2079217-uhd_3840_2160_30fps.mp4",
     title: "Modern Downtown Apartment",
     author: "Urban Living",
     authorImage: "https://i.pravatar.cc/150?img=2",
@@ -42,8 +44,9 @@ const shorts: Short[] = [
   {
     id: "3",
     imageUrl:
-      "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?w=1080&h=1920&fit=crop",
-    videoUrl: "https://www.w3schools.com/html/mov_bbb.mp4",
+      "https://lebanonb.s3.me-south-1.amazonaws.com/1770113080584-thumb.jpg",
+    videoUrl:
+      "https://lebanonb.s3.me-south-1.amazonaws.com/1770113080578-2079217-uhd_3840_2160_30fps.mp4",
     title: "Cozy Mountain Retreat",
     author: "Nature Escapes",
     authorImage: "https://i.pravatar.cc/150?img=3",
@@ -113,6 +116,7 @@ function ShortItem({
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -127,11 +131,11 @@ function ShortItem({
     if (inView) {
       video.muted = true;
       video.play().catch(() => {});
-      setIsPlaying(true);
     } else {
       video.pause();
       setIsPlaying(false);
       setProgress(0);
+      setIsLoading(false);
     }
   }, [inView]);
 
@@ -185,18 +189,33 @@ function ShortItem({
             poster={short.imageUrl}
             playsInline
             loop
-            preload="metadata"
+            preload="auto"
             className="w-full h-full object-cover"
+            onLoadStart={() => setIsLoading(true)}
+            onWaiting={() => setIsLoading(true)}
+            onPlaying={() => {
+              setIsLoading(false);
+              setIsPlaying(true);
+            }}
+            onCanPlay={() => setIsLoading(false)}
           />
         </div>
 
-        {!isPlaying && inView && (
-          <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        {/* CUSTOM SPINNER */}
+        {isLoading && inView && (
+          <div className="absolute inset-0 flex items-center justify-center z-20">
+            <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white"></div>
+          </div>
+        )}
+
+        {/* PLAY ICON (Only shows when paused AND not loading) */}
+        {!isPlaying && !isLoading && inView && (
+          <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10">
             <Play className="text-white fill-white opacity-80" size={56} />
           </div>
         )}
 
-        {/* Unified Interactive Seek Bar */}
+        {/* SEEK BAR */}
         <div className="absolute bottom-0 left-0 right-0 h-6 flex items-end group/slider z-30 px-1">
           <input
             type="range"
@@ -207,13 +226,14 @@ function ShortItem({
             onMouseDown={() => setIsDragging(true)}
             onMouseUp={() => setIsDragging(false)}
             onChange={handleSeek}
-            className="w-full appearance-none bg-transparent cursor-pointer relative z-10 h-[3px] group-hover/slider:h-[6px] transition-all duration-150 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:appearance-none  [&::-webkit-slider-thumb]:w-3  [&::-webkit-slider-thumb]:h-3  [&::-webkit-slider-thumb]:rounded-full  [&::-webkit-slider-thumb]:bg-red-600  [&::-webkit-slider-thumb]:opacity-0  group-hover/slider:[&::-webkit-slider-thumb]:opacity-100"
+            className="w-full appearance-none bg-transparent cursor-pointer relative z-10 h-[3px] group-hover/slider:h-[6px] transition-all duration-150 [&::-webkit-slider-runnable-track]:bg-transparent [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:w-3 [&::-webkit-slider-thumb]:h-3 [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:bg-red-600 [&::-webkit-slider-thumb]:opacity-0 group-hover/slider:[&::-webkit-slider-thumb]:opacity-100"
             style={{
               background: `linear-gradient(to right, #dc2626 ${progress}%, rgba(255,255,255,0.2) ${progress}%)`,
             }}
           />
         </div>
 
+        {/* AUTHOR INFO */}
         <div className="absolute bottom-10 left-4 z-10 text-white pointer-events-none">
           <div className="flex items-center gap-3">
             <Image
@@ -230,6 +250,7 @@ function ShortItem({
           </div>
         </div>
 
+        {/* ACTION BUTTONS */}
         <div className="absolute right-4 bottom-24 z-20 flex flex-col gap-5">
           <ActionButton src="/thumb-black-icon.svg" label={short.likes} />
           <ActionButton src="/view-black-icon.svg" label={short.comments} />

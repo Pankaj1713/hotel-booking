@@ -14,6 +14,7 @@ export default function Listing() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const type = searchParams.get("type");
 
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
@@ -34,6 +35,7 @@ export default function Listing() {
       try {
         const res = await getAPI(`${APIS.GET_MY_PROPERTIES}?propertyId=${id}`);
         setPrice(res?.data?.basePrice);
+        setChecked(res?.data?.isOffer);
       } catch (error) {
         console.error(error);
       }
@@ -44,11 +46,8 @@ export default function Listing() {
   }, [id]);
 
   const handleNext = async () => {
-    const propertyId =
-      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
-
     const payload = {
-      propertyId: propertyId ? propertyId : id,
+      propertyId: id,
       basePrice: price,
       stepCount: 8,
       isOffer: checked,
@@ -57,12 +56,11 @@ export default function Listing() {
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      // if (id) {
-      //   router.back();
-      // } else {
-      router.push(`/become-a-host/few-questions?id=${id}`);
-      // router.push("/become-a-host/few-questions");
-      // }
+      if (id) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/few-questions?id=${id}`);
+      }
     } catch (error) {
       console.error("Failed to submit price", error);
     }
@@ -90,24 +88,20 @@ export default function Listing() {
               <div className="flex items-center justify-between border border-color-2 p-[24px] rounded-[16px] mt-6">
                 <button
                   type="button"
+                  className="w-8 h-8 border rounded-full text-lg disabled:opacity-40"
                   onClick={() => decrement(setPrice, price)}
-                  className="border-2 border-[#073A56] rounded-full w-[27px] h-[27px] flex items-center justify-center select-none cursor-pointer"
                 >
-                  <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">
-                    -
-                  </span>
+                  −
                 </button>
                 <span className="text-[48px] font-semibold block w-7 text-center">
                   ${price}
                 </span>
                 <button
                   type="button"
+                  className="w-8 h-8 border rounded-full text-lg"
                   onClick={() => increment(setPrice, price)}
-                  className="border-2 border-[#073A56] rounded-full w-[27px] h-[27px] flex items-center justify-center select-none cursor-pointerr"
                 >
-                  <span className="font-semibold text-[30px] text-[#073A56] pt-0.5">
-                    +
-                  </span>
+                  +
                 </button>
               </div>
 
@@ -162,7 +156,7 @@ export default function Listing() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  {id ? " Save" : " Next"}
+                  {type ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

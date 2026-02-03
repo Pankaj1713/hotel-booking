@@ -1,7 +1,7 @@
 "use client";
 
 import { APIS } from "@/api/endPoints";
-import { getAPI, postAPI } from "@/api/services";
+import { getAPI, postAPI, putAPI } from "@/api/services";
 import HostHeader from "@/components/common/Header-host";
 import Button from "@/components/ui/Button";
 import Image from "next/image";
@@ -14,6 +14,7 @@ export default function PropertyType() {
 
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const type = searchParams.get("type");
 
   useEffect(() => {
     const getPropertyDetail = async () => {
@@ -39,15 +40,31 @@ export default function PropertyType() {
   ];
 
   const handleNext = async () => {
-    const payload = { placeCategory, stepCount: 1 };
+    try {
+      let propertyId = id;
 
-    const res = await postAPI(APIS.CREATE_PROPERTY, payload);
-    if (id) {
-      router.back();
-    } else {
-      const id = res?.data?._id;
-      router.push(`/become-a-host/places?id=${id}`);
-      // localStorage.setItem("propertyId", id);
+      const payload = {
+        placeCategory,
+        stepCount: 1,
+      };
+
+      if (propertyId) {
+        await putAPI(APIS.UPDATE_PROPERTY, {
+          ...payload,
+          propertyId,
+        });
+      } else {
+        const res = await postAPI(APIS.CREATE_PROPERTY, payload);
+        propertyId = res?.data?._id;
+      }
+
+      if (type) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/places?id=${propertyId}`);
+      }
+    } catch (error) {
+      console.error("Failed to handle next step", error);
     }
   };
 
@@ -126,7 +143,7 @@ export default function PropertyType() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  {id ? " Save" : " Next"}
+                  {type ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

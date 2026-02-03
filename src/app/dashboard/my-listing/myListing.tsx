@@ -56,7 +56,7 @@ const MyListing = ({
     const params = new URLSearchParams();
 
     if (filter) params.set("filter", filter);
-    params.set("page", "0"); // Standardized to 1
+    params.set("page", "0");
     params.set("limit", String(limit));
 
     startTransition(() => {

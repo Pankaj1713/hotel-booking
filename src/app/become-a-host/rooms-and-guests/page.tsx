@@ -1,10 +1,10 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { useRouter, useSearchParams } from "next/navigation";
 import Button from "@/components/ui/Button";
 import HostHeader from "@/components/common/Header-host";
-import { putAPI } from "@/api/services";
+import { getAPI, putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 
 export default function RoomsAndGuests() {
@@ -18,6 +18,27 @@ export default function RoomsAndGuests() {
 
   const searchParams = useSearchParams();
   const propertyId = searchParams.get("id");
+  const type = searchParams.get("type");
+
+  useEffect(() => {
+    const getPropertyDetail = async () => {
+      try {
+        const res = await getAPI(
+          `${APIS.GET_MY_PROPERTIES}?propertyId=${propertyId}`
+        );
+        setGuestCapacity(res?.data?.guestCapacity);
+        setbedrooms(res?.data?.bedrooms);
+        setbeds(res?.data?.beds);
+        setBathrooms(res?.data?.bathrooms);
+        setNanniesOrDriversRoom(res?.data?.nanniesOrDriversRoom);
+      } catch (error) {
+        console.error(error);
+      }
+    };
+    if (propertyId) {
+      getPropertyDetail();
+    }
+  }, [propertyId]);
 
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
@@ -45,9 +66,11 @@ export default function RoomsAndGuests() {
     };
 
     try {
-      const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
+      await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (res) {
+      if (type) {
+        router.back();
+      } else {
         router.push(`/become-a-host/address?id=${propertyId}`);
       }
     } catch (error) {
@@ -249,7 +272,7 @@ export default function RoomsAndGuests() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  Next
+                  {type ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

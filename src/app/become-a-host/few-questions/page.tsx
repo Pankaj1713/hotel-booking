@@ -61,6 +61,7 @@ export default function FewQuestions() {
 
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const type = searchParams.get("type");
 
   useEffect(() => {
     const getPropertyDetail = async () => {
@@ -84,11 +85,8 @@ export default function FewQuestions() {
   }, [id]);
 
   const handleNext = async () => {
-    const propertyId =
-      typeof window !== "undefined" ? localStorage.getItem("propertyId") : null;
-
     const payload = {
-      propertyId: propertyId ? propertyId : id,
+      propertyId: id,
       isSecurityCamera: selectedOptions.includes("Security Camera"),
       isWeapon: selectedOptions.includes("Weapon"),
       isDangerousAnimal: selectedOptions.includes("Dangerous Animal"),
@@ -97,11 +95,11 @@ export default function FewQuestions() {
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      // if (id) {
-      //   router.back();
-      // } else {
-      router.push(`/become-a-host/review?id=${id}`);
-      // }
+      if (type) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/review?id=${id}`);
+      }
     } catch (error) {
       console.error("Failed to submit price", error);
     }
@@ -175,7 +173,7 @@ export default function FewQuestions() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  {id ? " Save" : " Next"}
+                  {type ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

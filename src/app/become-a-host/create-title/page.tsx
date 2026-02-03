@@ -20,6 +20,7 @@ export default function CreateTitle() {
 
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const type = searchParams.get("type");
 
   useEffect(() => {
     const getPropertyDetail = async () => {
@@ -47,11 +48,11 @@ export default function CreateTitle() {
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      // if (id) {
-      //   router.back();
-      // } else {
-      router.push(`/become-a-host/pricing?id=${id}`);
-      // }
+      if (type) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/pricing?id=${id}`);
+      }
     } catch (error) {
       console.error("Failed to submit title", error);
     }
@@ -160,7 +161,7 @@ export default function CreateTitle() {
                   disabled={!title || !description}
                   type="submit"
                 >
-                  {id ? " Save" : " Next"}
+                  {type ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

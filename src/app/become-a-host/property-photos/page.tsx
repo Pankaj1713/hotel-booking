@@ -28,6 +28,7 @@ export default function PropertyPhotos() {
 
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const type = searchParams.get("type");
 
   useEffect(() => {
     const getPropertyDetail = async () => {
@@ -210,11 +211,11 @@ export default function PropertyPhotos() {
 
     try {
       await putAPI(APIS.UPDATE_PROPERTY, payload);
-      // if (id) {
-      //   router.back();
-      // } else {
-      router.push(`/become-a-host/create-title?id=${id}`);
-      // }
+      if (type) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/create-title?id=${id}`);
+      }
     } catch (error) {
       console.error("Failed to submit photos", error);
       toast.error("Something went wrong. Please try again.");
@@ -378,7 +379,7 @@ export default function PropertyPhotos() {
                     disabled={isSubmitting}
                     className="flex items-center gap-5 disabled:opacity-50"
                   >
-                    {isSubmitting ? "Saving..." : id ? "Save" : "Next"}
+                    {isSubmitting ? "Saving..." : type ? "Save" : "Next"}
                     {!isSubmitting && (
                       <Image
                         src="/chevron-arrow-white-right.svg"

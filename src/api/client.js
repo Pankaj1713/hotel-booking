@@ -47,7 +47,7 @@ AxiosInstance.interceptors.response.use(
         return;
       }
 
-      toast.error(data?.data || "Server error occurred");
+      toast.error(error.response.data.message || "Server error occurred");
     } else {
       toast.error("Network error. Please try again.");
     }

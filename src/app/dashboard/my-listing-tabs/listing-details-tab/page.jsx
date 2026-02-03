@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 
 const ListingDetailTabs = ({ id, detailsData }) => {
-  console.log({ id });
   return (
     <section className="space-y-6">
       <div className="border-color-2 border p-[16px] rounded-[9px]  gap-6">
@@ -15,7 +14,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/property-photos?id=${id}`}
+                href={`/become-a-host/property-photos?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -47,7 +46,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/create-title?id=${id}`}
+                href={`/become-a-host/create-title?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -65,7 +64,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/create-title?id=${id}`}
+                href={`/become-a-host/create-title?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -85,7 +84,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/amenities?id=${id}`}
+                href={`/become-a-host/amenities?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -114,7 +113,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/few-questions?id=${id}`}
+                href={`/become-a-host/few-questions?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -153,7 +152,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/address?id=${id}`}
+                href={`/become-a-host/address?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -182,7 +181,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/property-type?id=${id}`}
+                href={`/become-a-host/property-type?id=${id}&type=edit`}
               >
                 Edit
               </Link>
@@ -200,7 +199,7 @@ const ListingDetailTabs = ({ id, detailsData }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/rooms-and-guests?id=${id}`}
+                href={`/become-a-host/rooms-and-guests?id=${id}&type=edit`}
               >
                 Edit
               </Link>

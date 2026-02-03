@@ -45,6 +45,16 @@ export default function Address() {
   const [latLng, setLatLng] = useState<any | null>(null);
   const [step, setStep] = useState<Step>("ADDRESS");
 
+  // State to store address values from API
+  const [formValues, setFormValues] = useState<AddressFormValues>({
+    street: "",
+    flatOrSuite: "",
+    city: "",
+    state: "",
+    postalCode: "",
+    country: "",
+  });
+
   const ADDRESS_FIELDS: {
     name: keyof AddressFormValues;
     placeholder: string;
@@ -62,17 +72,24 @@ export default function Address() {
     { name: "country", placeholder: "Country/region" },
   ];
 
-  const initialValues = {
-    street: "",
-    flatOrSuite: "",
-    city: "",
-    state: "",
-    postalCode: "",
-    country: "",
-  };
-
   const searchParams = useSearchParams();
   const propertyId = searchParams.get("id");
+  const type = searchParams.get("type");
+
+  /* ---------------- HELPERS ---------------- */
+
+  const getAddressFromCoords = (lat: number, lng: number) => {
+    if (typeof window !== "undefined" && window.google?.maps) {
+      const geocoder = new google.maps.Geocoder();
+      geocoder.geocode({ location: { lat, lng } }, (results, status) => {
+        if (status === "OK" && results?.[0]) {
+          setAddress(results[0].formatted_address);
+        }
+      });
+    }
+  };
+
+  /* ---------------- EFFECTS ---------------- */
 
   useEffect(() => {
     if (!propertyId) return;
@@ -83,19 +100,23 @@ export default function Address() {
           `${APIS.GET_MY_PROPERTIES}?propertyId=${propertyId}`
         );
 
+        // Set Map Coordinates
         const location = res?.data?.location;
-        if (!location?.coordinates) return;
+        if (location?.coordinates) {
+          const [lng, lat] = location.coordinates;
+          setLatLng({ lat, lng });
+          getAddressFromCoords(lat, lng);
+        }
 
-        const [lng, lat] = location.coordinates;
-
-        setLatLng({ lat, lng });
-
-        if (window.google?.maps) {
-          const geocoder = new google.maps.Geocoder();
-          geocoder.geocode({ location: { lat, lng } }, (results, status) => {
-            if (status === "OK" && results?.[0]) {
-              setAddress(results[0].formatted_address);
-            }
+        // Pre-fill Formik values from API
+        if (res?.data?.address) {
+          setFormValues({
+            street: res.data.address.street || "",
+            flatOrSuite: res.data.address.flatOrSuite || "",
+            city: res.data.address.city || "",
+            state: res.data.address.state || "",
+            postalCode: res.data.address.postalCode || "",
+            country: res.data.address.country || "",
           });
         }
       } catch (error) {
@@ -114,13 +135,7 @@ export default function Address() {
       const lng = position.coords.longitude;
 
       setLatLng({ lat, lng });
-
-      const geocoder = new google.maps.Geocoder();
-      geocoder.geocode({ location: { lat, lng } }, (results, status) => {
-        if (status === "OK" && results?.[0]) {
-          setAddress(results[0].formatted_address);
-        }
-      });
+      getAddressFromCoords(lat, lng);
     });
   };
 
@@ -132,7 +147,7 @@ export default function Address() {
     if (!addressRef.current) return;
 
     const interval = setInterval(() => {
-      if (window.google?.maps?.places) {
+      if (typeof window !== "undefined" && window.google?.maps?.places) {
         const autocomplete = new google.maps.places.Autocomplete(
           addressRef.current!,
           { types: ["geocode"] }
@@ -151,15 +166,15 @@ export default function Address() {
 
         clearInterval(interval);
       }
-    }, 300);
+    }, 500);
 
     return () => clearInterval(interval);
   }, []);
 
   /* ---------------- STEP HANDLERS ---------------- */
 
-  const handleNext = (e: any) => {
-    e.preventDefault();
+  // Fixed: Removed (e: any) to resolve type error and handle via standard flow
+  const handleNext = () => {
     if (!address || !latLng) return;
     setStep("CONFIRM");
   };
@@ -181,7 +196,11 @@ export default function Address() {
       };
 
       await putAPI(APIS.UPDATE_PROPERTY, payload);
-      router.push(`/become-a-host/amenities?id=${propertyId}`);
+      if (type) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/amenities?id=${propertyId}`);
+      }
     } catch (error) {
       console.debug(error);
     }
@@ -242,48 +261,44 @@ export default function Address() {
                   </h2>
 
                   <Formik
-                    enableReinitialize
-                    initialValues={initialValues}
+                    enableReinitialize={true}
+                    initialValues={formValues}
                     validationSchema={validationSchema}
                     onSubmit={handleSubmit}
-                    validateOnMount={false} // Don't validate when component appears
-                    validateOnChange={false} // Don't show errors while typing initially
+                    validateOnMount={false}
+                    validateOnChange={false}
                     validateOnBlur={true}
                   >
                     {({ errors, touched }) => (
                       <Form id="confirmAddressForm" className="space-y-2">
-                        {ADDRESS_FIELDS.map(
-                          ({ name, placeholder, optional }) => (
-                            <div key={name}>
-                              <Field
-                                name={name}
-                                className={`form-control transition ${
-                                  errors[name] && touched[name]
-                                    ? "!border-red-500 !focus:border-red-500 !focus:ring-red-500"
-                                    : ""
-                                }`}
-                                placeholder={placeholder}
-                              />
+                        {ADDRESS_FIELDS.map(({ name, placeholder }) => (
+                          <div key={name}>
+                            <Field
+                              name={name}
+                              className={`form-control transition ${
+                                errors[name] && touched[name]
+                                  ? "!border-red-500"
+                                  : ""
+                              }`}
+                              placeholder={placeholder}
+                            />
 
-                              {/* Animated Error (only if NOT optional) */}
-                              <div className="h-4 mt-1 overflow-hidden">
-                                <AnimatePresence mode="wait" initial={false}>
-                                  {errors[name] && touched[name] && (
-                                    <motion.div
-                                      initial={{ opacity: 0, y: -5 }}
-                                      animate={{ opacity: 1, y: 0 }}
-                                      exit={{ opacity: 0, y: -5 }}
-                                      transition={{ duration: 0.2 }}
-                                      className="text-red-500 text-sm"
-                                    >
-                                      {errors[name]}
-                                    </motion.div>
-                                  )}
-                                </AnimatePresence>
-                              </div>
+                            <div className="h-4 mt-1">
+                              <AnimatePresence mode="wait">
+                                {errors[name] && touched[name] && (
+                                  <motion.div
+                                    initial={{ opacity: 0, y: -5 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -5 }}
+                                    className="text-red-500 text-sm"
+                                  >
+                                    {errors[name]}
+                                  </motion.div>
+                                )}
+                              </AnimatePresence>
                             </div>
-                          )
-                        )}
+                          </div>
+                        ))}
                       </Form>
                     )}
                   </Formik>
@@ -334,7 +349,7 @@ export default function Address() {
             {latLng ? (
               <iframe
                 className="w-full h-[calc(100vh-90px)]"
-                src={`https://www.google.com/maps?q=${latLng.lat},${latLng.lng}&z=15&output=embed`}
+                src={`https://maps.google.com/maps?q=${latLng.lat},${latLng.lng}&z=15&output=embed`}
                 loading="lazy"
               />
             ) : (

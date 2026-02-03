@@ -11,6 +11,7 @@ import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/store/slices/authSlice";
+import { setCookie } from "cookies-next";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -54,11 +55,8 @@ export default function EnterPasswordModal({
         const token = res?.value?.token;
         const user = res?.data;
         dispatch(setUser({ token, user }));
-        // const user = {
-        //   name: res?.data?.name,
-        //   email: res?.data?.email,
-        // };
         dispatch(setUser({ token, user }));
+        setCookie("userToken", token);
         onClose();
       } else {
         toast.error(res?.message || "Invalid credentials");

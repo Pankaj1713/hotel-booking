@@ -1,5 +1,4 @@
 "use client";
-import Image from "next/image";
 import Link from "next/link";
 const PriceAvailabliityTab = ({ id, price }: { id: string; price: any }) => {
   return (
@@ -13,7 +12,7 @@ const PriceAvailabliityTab = ({ id, price }: { id: string; price: any }) => {
             <div>
               <Link
                 className="font-semibold underline transition-colors duration-300 ease-in-out hover:no-underline"
-                href={`/become-a-host/pricing?id=${id}`}
+                href={`/become-a-host/pricing?id=${id}&type=edit`}
               >
                 Edit
               </Link>

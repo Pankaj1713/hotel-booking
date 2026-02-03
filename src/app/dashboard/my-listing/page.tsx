@@ -48,15 +48,14 @@ export default async function MyListingPage({
   });
 
   const totalItems = data?.data?.total || 0;
-  // This correctly turns 22 items into 3 pages
   const totalPages = Math.ceil(totalItems / limit);
 
   return (
     <MyListing
       initialListings={data?.data?.activities || []}
       activeStatus={currentStatus}
-      currentPage={page} // Sends 0 to component
-      totalPages={totalPages} // Sends 3 to component
+      currentPage={page}
+      totalPages={totalPages}
       limit={limit}
     />
   );

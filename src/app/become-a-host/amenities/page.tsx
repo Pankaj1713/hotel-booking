@@ -91,6 +91,7 @@ export default function Amenities() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const id = searchParams.get("id");
+  const type = searchParams.get("type");
 
   useEffect(() => {
     const getPropertyDetail = async () => {
@@ -120,11 +121,11 @@ export default function Amenities() {
     try {
       await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      // if (id) {
-      //   router.back();
-      // } else {
-      router.push(`/become-a-host/property-photos?id=${id}`);
-      // }
+      if (id) {
+        router.back();
+      } else {
+        router.push(`/become-a-host/property-photos?id=${id}`);
+      }
     } catch (error) {
       console.error("Failed to submit amenities", error);
     }
@@ -214,7 +215,7 @@ export default function Amenities() {
                   onClick={handleNext}
                   variant="primary"
                 >
-                  {id ? " Save" : " Next"}
+                  {type ? " Save" : " Next"}
                   <Image
                     src="/chevron-arrow-white-right.svg"
                     alt="Next"

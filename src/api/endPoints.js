@@ -13,4 +13,7 @@ export const APIS = {
   GET_MY_SHORTS: "/app/getMyShortsByPropertyId",
   UPLOAD_SHORTS: "/app/uploadShort",
   DELETE_SHORTS: "/app/deleteShort",
+  GET_PROERTY_PRICING: "/app/getPropertyCalender",
+  GRT_PROPERTY_DROPDOWN: "/app/getMyPropertiesDropDown",
+  SET_OVERRIDE_PRICE: "/app/setOverridePrice",
 };
