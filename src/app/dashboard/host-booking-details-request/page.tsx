@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CancelRequest from "@/components/modal/CancelRequest";
+import CancelRequest from "@/components/modal/cancelRequest";
 import RateYourStay from "@/components/modal/rateYourStay";
 import SubmitReview from "@/components/modal/submitReview";
 
