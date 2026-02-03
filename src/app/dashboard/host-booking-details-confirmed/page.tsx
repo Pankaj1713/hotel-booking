@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CancelRequestModal from "@/components/modal/CancelRequest";
+import CancelRequest from "@/components/modal/CancelRequest";
 
 const HostBookingConfirmed = () => {
   const [showModal, CancelRequestShowModal] = useState(false);
@@ -277,7 +277,7 @@ const HostBookingConfirmed = () => {
           </div>
         </div>
       </div>
-      <CancelRequestModal
+      <CancelRequest
         open={showModal}
         onClose={() => CancelRequestShowModal(false)}
       />

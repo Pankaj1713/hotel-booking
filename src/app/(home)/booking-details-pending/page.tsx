@@ -2,7 +2,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import CancelRequestModal from "@/components/modal/CancelRequest";
+import CancelRequest from "@/components/modal/CancelRequest";
 import RateYourStayModal from "@/components/modal/rateYourStay";
 import SubmitReviewModal from "@/components/modal/submitReview";
 
@@ -264,7 +264,7 @@ const BookingPending = () => {
           </div>
         </div>
       </div>
-      <CancelRequestModal
+      <CancelRequest
         open={showModal}
         onClose={() => CancelRequestShowModal(false)}
       />
