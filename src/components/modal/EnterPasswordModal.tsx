@@ -57,6 +57,7 @@ export default function EnterPasswordModal({
         dispatch(setUser({ token, user }));
         dispatch(setUser({ token, user }));
         setCookie("userToken", token);
+        toast.success("Logged in successfully!");
         onClose();
       } else {
         toast.error(res?.message || "Invalid credentials");

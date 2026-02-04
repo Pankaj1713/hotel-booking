@@ -1,7 +1,4 @@
 "use client";
-import Image from "next/image";
-import { useState } from "react";
-import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
 
 const modalVariants = {
@@ -16,17 +13,6 @@ interface ModalProps {
 }
 
 export default function CreateNewWishlist({ open, onClose }: ModalProps) {
-  const [phone, setPhone] = useState("");
-
-  const handleContinue = () => {
-    if (!phone.trim()) {
-      toast.error("Please enter your phone number");
-      return;
-    }
-    toast.success("Continue clicked!");
-    onClose();
-  };
-
   return (
     <AnimatePresence>
       {open && (

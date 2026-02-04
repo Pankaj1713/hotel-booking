@@ -3,7 +3,7 @@ import Image from "next/image";
 import { useState } from "react";
 import { toast } from "sonner";
 import { motion, AnimatePresence } from "framer-motion";
-import CreateNewWishlist from "./CreateNewWishlist";
+import CreateNewWishlist from "./createNewWishlist";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
