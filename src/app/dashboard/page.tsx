@@ -16,7 +16,7 @@ const Listing = () => {
         const res = await getAPI(APIS.DASHBOARD);
         setData(res?.data);
       } catch (error) {
-        console.log(error);
+        console.error(error);
       }
     };
     getDashboardData();
