@@ -1,8 +1,11 @@
 "use client";
 import Link from "next/link";
 import Image from "next/image";
+import { useSelector } from "react-redux";
 
 const HostMyAccount = () => {
+  const userData = useSelector((state: any) => state?.auth?.user);
+
   return (
     <div>
       <div className="container mx-auto">
@@ -10,7 +13,9 @@ const HostMyAccount = () => {
           <section>
             <div className="mb-8">
               <h6 className="text-[24px] font-semibold mb-3.5">My Account</h6>
-              <p className="light-text-color">John Doe, johndoe123@gmail.com</p>
+              <p className="light-text-color">
+                {userData?.name}, {userData?.email}
+              </p>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <Link
@@ -51,7 +56,7 @@ const HostMyAccount = () => {
                   <div className="flex flex-1 items-center gap-2.5">
                     <div>
                       <Image
-                        src="/login-security.svg"
+                        src="/login-security.png"
                         alt="Icon"
                         width={47}
                         height={47}

@@ -1,12 +1,31 @@
 "use client";
+import { APIS } from "@/api/endPoints";
+import { getAPI } from "@/api/services";
 import Image from "next/image";
 import Link from "next/link";
+import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 
 const Listing = () => {
+  const userData = useSelector((state: any) => state?.auth?.user);
+  const [data, setData] = useState<any>({});
+
+  useEffect(() => {
+    const getDashboardData = async () => {
+      try {
+        const res = await getAPI(APIS.DASHBOARD);
+        setData(res?.data);
+      } catch (error) {
+        console.log(error);
+      }
+    };
+    getDashboardData();
+  }, []);
+
   return (
     <div className="my-6">
       <div className="container mx-auto">
-        <h2 className="text-[32px] font-bold mb-6">Welcome John Doe!</h2>
+        <h2 className="text-[32px] font-bold mb-6">Welcome {userData?.name}</h2>
 
         <div className="grid grid-cols-1  lg:grid-cols-2 xl:grid-cols-3 gap-5">
           <div className="card flex flex-col sm:flex-row items-center gap-4 border border-color-2 p-0 sm:p-[16px] sm:pr-12 rounded-[12px] relative">
@@ -98,7 +117,9 @@ const Listing = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 mt-10 gap-3.5">
           <div className="card bg-white [box-shadow:0px_6px_24px_0px_rgba(0,0,0,0.16)] flex items-center min-h-[128px] p-6 rounded-[20px]">
             <div className="flex-1">
-              <h4 className="text-[24px] font-bold text-[#073A56]">20</h4>
+              <h4 className="text-[24px] font-bold text-[#073A56]">
+                {data?.total || 0}
+              </h4>
               <p className="text-sm font-medium mt-2">Total Bookings</p>
             </div>
             <div>
@@ -114,7 +135,9 @@ const Listing = () => {
           </div>
           <div className="card bg-white [box-shadow:0px_6px_24px_0px_rgba(0,0,0,0.16)] flex items-center min-h-[128px] p-6 rounded-[20px]">
             <div className="flex-1">
-              <h4 className="text-[24px] font-bold text-[#073A56]">20K</h4>
+              <h4 className="text-[24px] font-bold text-[#073A56]">
+                {data?.earning}
+              </h4>
               <p className="text-sm font-medium mt-2">Total Earning</p>
             </div>
             <div>
@@ -130,7 +153,9 @@ const Listing = () => {
           </div>
           <div className="card bg-white [box-shadow:0px_6px_24px_0px_rgba(0,0,0,0.16)] flex items-center min-h-[128px] p-6 rounded-[20px]">
             <div className="flex-1">
-              <h4 className="text-[24px] font-bold text-[#073A56]">4.5</h4>
+              <h4 className="text-[24px] font-bold text-[#073A56]">
+                {data?.rating}
+              </h4>
               <p className="text-sm font-medium mt-2">Reviews</p>
             </div>
             <div>

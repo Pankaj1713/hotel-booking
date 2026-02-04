@@ -16,4 +16,5 @@ export const APIS = {
   GET_PROERTY_PRICING: "/app/getPropertyCalender",
   GRT_PROPERTY_DROPDOWN: "/app/getMyPropertiesDropDown",
   SET_OVERRIDE_PRICE: "/app/setOverridePrice",
+  DASHBOARD: "/app/dashboard",
 };

@@ -225,7 +225,7 @@ const DashboardHeader = () => {
                 }`}
               >
                 <Link
-                  href="/my-account"
+                  href="/dashboard/host-my-account"
                   className="block pb-3 text-base"
                   onClick={closeAllMenus}
                 >
