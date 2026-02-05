@@ -1,10 +1,11 @@
 "use client";
-import { APIS } from "@/api/endPoints";
-import { getAPI } from "@/api/services";
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
+
+import { APIS } from "@/api/endPoints";
+import { getAPI } from "@/api/services";
 
 const Listing = () => {
   const userData = useSelector((state: any) => state?.auth?.user);

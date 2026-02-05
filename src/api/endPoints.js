@@ -17,4 +17,7 @@ export const APIS = {
   GRT_PROPERTY_DROPDOWN: "/app/getMyPropertiesDropDown",
   SET_OVERRIDE_PRICE: "/app/setOverridePrice",
   DASHBOARD: "/app/dashboard",
+  USER_SHORTS: "/app/getShorts",
+  UPDATE_PROPERTY_STATUS: "/app/makeActiveAndInactiveProperty",
+  HOME_DATA: "/app/userHomeScreen",
 };

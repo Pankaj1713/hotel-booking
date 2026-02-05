@@ -22,18 +22,22 @@ const ListingDetailTabs = ({ id, detailsData }) => {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-4">
-            {detailsData?.photos?.map((item, index) => (
-              <div key={index} className="relative w-full">
-                <Image
-                  src={item?.url}
-                  alt={`Listing photo ${index + 1}`}
-                  width={288}
-                  height={136}
-                  className="w-full h-[136px] object-cover rounded-[12px]"
-                  loading="lazy"
-                />
-              </div>
-            ))}
+            {detailsData?.photos?.length > 0 ? (
+              detailsData?.photos?.map((item, index) => (
+                <div key={index} className="relative w-full">
+                  <Image
+                    src={item?.url}
+                    alt={`Listing photo ${index + 1}`}
+                    width={288}
+                    height={136}
+                    className="w-full h-[136px] object-cover rounded-[12px]"
+                    loading="lazy"
+                  />
+                </div>
+              ))
+            ) : (
+              <p className="light-text-color">No photos added</p>
+            )}
           </div>
         </div>
       </div>

@@ -18,6 +18,7 @@ import {
   getMonth,
   getYear,
 } from "date-fns";
+
 import { Select } from "../Select";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { getAPI, putAPI } from "@/api/services";
@@ -340,7 +341,7 @@ export default function PricingCalendar() {
               }
               disabled={isPast || isCalendarLoading || isUpdating}
               className={`w-12 h-6 rounded-full relative transition-all ${
-                currentDetails.available ? "bg-green-600" : "bg-gray-300"
+                currentDetails.available ? "bg-[#1C374D]" : "bg-gray-300"
               } ${
                 isPast || isCalendarLoading || isUpdating
                   ? "opacity-50 cursor-not-allowed"

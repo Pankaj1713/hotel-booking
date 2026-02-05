@@ -98,7 +98,10 @@ const DashboardHeader = () => {
             >
               Dashboard
             </Link>
-            <Link className="light-text-color text-base" href="javascript://">
+            <Link
+              href="/dashboard//chat"
+              className="light-text-color text-base"
+            >
               Inbox
             </Link>
             <Link
@@ -328,10 +331,10 @@ const DashboardHeader = () => {
                 >
                   Dashboard
                 </Link>
-                <Link href="javascript://" className="block py-2">
+                <Link href="/dashboard//chat" className="block py-2">
                   Inbox
                 </Link>
-                <Link href="javascript://" className="block py-2">
+                <Link href="/dashboard/availability" className="block py-2">
                   Calendar
                 </Link>
               </div>

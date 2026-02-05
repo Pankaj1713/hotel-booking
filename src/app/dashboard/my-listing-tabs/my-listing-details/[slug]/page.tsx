@@ -9,9 +9,10 @@ import PoliciesRulesTab from "@/app/dashboard/my-listing-tabs/policies-rules-tab
 import ShortsTab from "@/app/dashboard/my-listing-tabs/shorts-tab/page";
 import ReviewsTab from "@/app/dashboard/my-listing-tabs/reviews-tab/page";
 import { useParams } from "next/navigation";
-import { getAPI } from "@/api/services";
+import { getAPI, putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import ListingDetailsSkeleton from "../ListingDetailsSkeleton";
+import { toast } from "sonner";
 
 interface ListingDetails {
   _id: string;
@@ -34,12 +35,12 @@ interface ListingDetails {
     name: string;
     email: string;
   };
+  isActive: boolean;
 }
 
 const MyListingDetails = () => {
   const [activeListingOpen, setActiveListingOpen] = useState(false);
   const [instantBookingOpen, setInstantBookingOpen] = useState(false);
-  const [isActive, setIsActive] = useState(true);
   const [instantBooking, setInstantBooking] = useState(false);
   const [activeTab, setActiveTab] = useState("listingdetails");
   const [detailsData, setDetailsData] = useState<ListingDetails | null>(null);
@@ -84,6 +85,34 @@ const MyListingDetails = () => {
     getPropertyDetail();
   }, [slug]);
 
+  const handleUpdateStatus = async (newStatus: "active" | "inactive") => {
+    const loadingToast = toast.loading("Updating status...");
+
+    try {
+      const payload = {
+        propertyId: slug,
+        status: newStatus,
+      };
+
+      const response = await putAPI(APIS.UPDATE_PROPERTY_STATUS, payload);
+
+      if (response) {
+        setDetailsData((prev) =>
+          prev
+            ? {
+                ...prev,
+                isActive: newStatus === "active",
+              }
+            : prev
+        );
+
+        toast.success(`Property marked as ${newStatus}`, { id: loadingToast });
+      }
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
   return (
     <div className="container mx-auto mt-6 mb-16">
       <div className="flex flex-col xl:flex-row gap-8 justify-between items-start xl:items-center mb-6">
@@ -100,20 +129,18 @@ const MyListingDetails = () => {
             >
               <span
                 className={`h-2.5 w-2.5 rounded-full  ${
-                  isActive ? "bg-[#038136] " : "bg-[#D60012]"
+                  detailsData?.isActive ? "bg-[#038136] " : "bg-[#D60012]"
                 }`}
               ></span>
-              {isActive ? "Active Listing" : "Inactive Listing"}
+              {detailsData?.isActive ? "Active Listing" : "Inactive Listing"}
               <ChevronDown className="w-4 h-4 " />
             </button>
 
             {activeListingOpen && (
-              <div
-                className={`absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20 transform transition-all duration-200 ease-out opacity-100 scale-100 animate-fadeIn`}
-              >
+              <div className="absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20">
                 <div
                   onClick={() => {
-                    setIsActive(true);
+                    handleUpdateStatus("active");
                     setActiveListingOpen(false);
                   }}
                   className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
@@ -122,20 +149,21 @@ const MyListingDetails = () => {
                     <span className="h-2.5 w-2.5 rounded-full bg-[#038136]"></span>
                     <span>Mark as Active</span>
                   </div>
-                  {isActive && <Check className="w-4.5 h-4.5" />}
+                  {detailsData?.isActive && <Check className="w-4.5 h-4.5" />}
                 </div>
+
                 <div
                   onClick={() => {
-                    setIsActive(false);
+                    handleUpdateStatus("inactive");
                     setActiveListingOpen(false);
                   }}
-                  className="flex items-center justify-between py-4 hover:text-[#073A56]  cursor-pointer border-t-1 border-color-2"
+                  className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer border-t-1 border-color-2"
                 >
                   <div className="flex items-center gap-2">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#D60012]"></span>
                     <span>Mark as Inactive</span>
                   </div>
-                  {!isActive && <Check className="w-4.5 h-4.5" />}
+                  {!detailsData?.isActive && <Check className="w-4.5 h-4.5" />}
                 </div>
               </div>
             )}

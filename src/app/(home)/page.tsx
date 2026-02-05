@@ -1,86 +1,38 @@
-import HeroSection from "@/components/home/HeroBanner";
-import ExploreSection from "@/components/home/Explore";
-import TrendingSection from "@/components/home/Trending";
-import ShortsSection from "@/components/home/HomeShorts";
-import VacationSection from "@/components/home/Vacation";
-import SerenitySection from "@/components/home/Serenity";
-import TrustSection from "@/components/home/Trust";
-import DownloadAppsSection from "@/components/home/DownloadApps";
-import ReviewsSection from "@/components/home/Reviews";
-import FaqSection from "@/components/home/Faq";
-export default function Home() {
-  let demoListings = [
-    {
-      id: 1,
-      title: "Seaside Serenity Villa",
-      price: 100,
-      rating: 4.5,
-      reviews: 150,
-      location: "Beirut, Lebanon, Middle East",
-      image: "/product.png",
-      isWishlisted: false,
-    },
-    {
-      id: 2,
-      title: "Mountain View Apartment",
-      price: 120,
-      rating: 4.7,
-      reviews: 98,
-      location: "Beirut, Lebanon, Middle East",
-      image: "/product.png",
-      isWishlisted: true,
-    },
-  ];
+import { APIS } from "@/api/endPoints";
+import { cookies } from "next/headers";
+import Home from "./home";
 
-  return (
-    <div>
-      <HeroSection />
-      <section className="mt-4">
-        <div className="container mx-auto">
-          <ExploreSection listings={demoListings} />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <TrendingSection />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <ShortsSection />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <VacationSection />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <SerenitySection />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <TrustSection />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <DownloadAppsSection />
-        </div>
-      </section>
-      <section className="mt-20">
-        <div className="container mx-auto">
-          <ReviewsSection />
-        </div>
-      </section>
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL!;
 
-      <section className="mt-20 gray-bg-color-2 py-20">
-        <div className="container mx-auto">
-          <FaqSection />
-        </div>
-      </section>
-    </div>
-  );
+async function serverGetAPI(
+  endpoint: string,
+  params?: Record<string, string | number>
+) {
+  const cookieStore = await cookies();
+  const token = cookieStore.get("userToken")?.value;
+
+  const query = params
+    ? `?${new URLSearchParams(
+        Object.entries(params).map(([k, v]) => [k, String(v)])
+      )}`
+    : "";
+
+  const res = await fetch(`${BASE_URL}${endpoint}${query}`, {
+    headers: {
+      ...(token && { Authorization: `Bearer ${token}` }),
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!res.ok) return null;
+  return res.json();
+}
+
+export default async function HomePage() {
+  const response = await serverGetAPI(APIS.HOME_DATA);
+
+  const homeData = response?.data;
+
+  return <Home data={homeData} />;
 }

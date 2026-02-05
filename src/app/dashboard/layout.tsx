@@ -10,7 +10,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   const pathname = usePathname();
-  const isShortsPage = pathname === "/dashboard/availability"; // Adjust path as needed
+  const isShortsPage =
+    pathname === "/dashboard/availability" || pathname === "/dashboard/chat";
   return (
     <>
       <HeaderDashboard />
