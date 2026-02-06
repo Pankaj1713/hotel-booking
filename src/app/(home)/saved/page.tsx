@@ -42,7 +42,6 @@ export default async function SavedPage({ searchParams }: Props) {
   const page = typeof params.page === "string" ? parseInt(params.page) : 0;
 
   const data = await getSavedData(page);
-  console.log({ data });
 
   return <SavedShorts initialShorts={data.shorts} initialPage={page} />;
 }

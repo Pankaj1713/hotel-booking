@@ -14,6 +14,15 @@ type Short = {
   description: string;
   viewsCount: number;
   likeCount: number;
+  isLike: boolean;
+  isSave: boolean;
+  propertyId: {
+    _id: string;
+    title: string;
+    address: {
+      city: string;
+    };
+  };
 };
 
 interface SavedShortsProps {
@@ -134,9 +143,9 @@ const SavedShorts: React.FC<SavedShortsProps> = ({
               <div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
                   {shorts.length > 0 ? (
-                    shorts.map((short) => (
+                    shorts.map((short, index) => (
                       <Link
-                        key={short._id}
+                        key={index}
                         href={`/shorts?shortId=${short._id}`}
                         className="relative overflow-hidden rounded-[16px] h-[300px] md:h-[300px] block group md:flex-1"
                       >
@@ -161,7 +170,7 @@ const SavedShorts: React.FC<SavedShortsProps> = ({
                             </div>
                             <div className="flex-1 min-w-0">
                               <h6 className="text-base font-semibold text-white truncate">
-                                {short.description || "Untitled Short"}
+                                {short?.propertyId?.title || "Untitled Short"}
                               </h6>
                               <div className="flex items-center gap-3 mt-0.5">
                                 <p className="text-sm text-white/90 flex items-center gap-1.5">

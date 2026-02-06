@@ -27,21 +27,20 @@ interface Short {
   likes: number | string;
   viewsCount: number | string;
   isLiked?: boolean;
+  isSaved?: boolean;
 }
 const HEADER_HEIGHT = "80px";
 
 export default function ShortsFeed({ data }: { data: any[] }) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const shortRefs = useRef<(HTMLDivElement | null)[]>([]);
-
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  const shortRefs = useRef<(HTMLDivElement | null)[]>([]);
   const initialLoadDone = useRef(false);
 
+  // 1. Memoize shorts first
   const shorts: Short[] = useMemo(() => {
     if (!data) return [];
-
     return data.map((item) => ({
       id: item._id,
       videoUrl: item.link,
@@ -56,6 +55,19 @@ export default function ShortsFeed({ data }: { data: any[] }) {
     }));
   }, [data]);
 
+  // 2. Calculate initial index BEFORE render to prevent state jump
+  const initialIndex = useMemo(() => {
+    const paramId = searchParams.get("shortId");
+    if (!paramId || shorts.length === 0) return 0;
+    const idx = shorts.findIndex((s) => s.id === paramId);
+    return idx !== -1 ? idx : 0;
+  }, [shorts, searchParams]);
+
+  const [activeIndex, setActiveIndex] = useState(initialIndex);
+
+  // 3. 'isReady' blocks the first video from auto-playing if we are waiting to scroll to another one
+  const [isReady, setIsReady] = useState(initialIndex === 0);
+
   const scrollToShort = (index: number) => {
     if (index >= 0 && index < shorts.length) {
       shortRefs.current[index]?.scrollIntoView({
@@ -65,22 +77,26 @@ export default function ShortsFeed({ data }: { data: any[] }) {
     }
   };
 
+  // 4. Handle Initial Scroll Logic
   useEffect(() => {
     if (shorts.length === 0 || initialLoadDone.current) return;
 
-    const shortIdFromUrl = searchParams.get("shortId");
+    if (initialIndex > 0) {
+      // Scroll immediately to the target
+      shortRefs.current[initialIndex]?.scrollIntoView({ block: "start" });
 
-    if (shortIdFromUrl) {
-      const index = shorts.findIndex((s) => s.id === shortIdFromUrl);
-      if (index !== -1) {
-        setTimeout(() => {
-          setActiveIndex(index);
-          shortRefs.current[index]?.scrollIntoView({ block: "start" });
-        }, 100);
-      }
+      // Delay setting isReady to allow scroll to complete
+      // This prevents 'ShortItem 0' from triggering playback while scrolling past it
+      setTimeout(() => {
+        setIsReady(true);
+      }, 300);
+    } else {
+      // If index is 0, we are ready immediately
+      setIsReady(true);
     }
+
     initialLoadDone.current = true;
-  }, [shorts, searchParams]);
+  }, [shorts, initialIndex]);
 
   const updateUrl = useCallback(
     (index: number) => {
@@ -88,7 +104,6 @@ export default function ShortsFeed({ data }: { data: any[] }) {
       if (!currentShort) return;
 
       const currentParams = new URLSearchParams(searchParams.toString());
-
       if (currentParams.get("shortId") !== currentShort.id) {
         currentParams.set("shortId", currentShort.id);
         router.replace(`${pathname}?${currentParams.toString()}`, {
@@ -100,10 +115,11 @@ export default function ShortsFeed({ data }: { data: any[] }) {
   );
 
   useEffect(() => {
-    if (shorts.length > 0) {
+    // Only update URL if ready and user is interacting
+    if (shorts.length > 0 && isReady) {
       updateUrl(activeIndex);
     }
-  }, [activeIndex, shorts.length, updateUrl]);
+  }, [activeIndex, shorts.length, updateUrl, isReady]);
 
   if (shorts.length === 0) {
     return (
@@ -131,6 +147,7 @@ export default function ShortsFeed({ data }: { data: any[] }) {
             setActiveIndex={setActiveIndex}
             shortRefs={shortRefs}
             headerHeight={HEADER_HEIGHT}
+            isReady={isReady} // Pass the ready flag
           />
         ))}
       </div>
@@ -157,6 +174,7 @@ function ShortItem({
   setActiveIndex,
   shortRefs,
   headerHeight,
+  isReady,
 }: any) {
   const { ref, inView } = useInView({ threshold: 0.5 });
   const videoRef = useRef<HTMLVideoElement | null>(null);
@@ -169,57 +187,56 @@ function ShortItem({
   const [isLiked, setIsLiked] = useState(!!short.isLiked);
   const [likeCount, setLikeCount] = useState(Number(short.likes) || 0);
   const [isSaved, setIsSaved] = useState(!!short.isSaved);
-  const token = useSelector((state: any) => state.auth.token);
 
+  // Safe selector usage (handle undefined state if needed)
+  const token = useSelector((state: any) => state.auth?.token);
+
+  // --- Handlers (Like/Save) ---
   const handleLike = async () => {
     const previousLikedState = isLiked;
-    const previousLikeCount = likeCount;
-
     setIsLiked(!previousLikedState);
     setLikeCount((prev) => (previousLikedState ? prev - 1 : prev + 1));
-
     try {
       const apiEndpoint = previousLikedState
         ? APIS.UNLIKE_SHORT
         : APIS.LIKE_SHORT;
-
       await putAPI(apiEndpoint, { id: short.id });
     } catch (error) {
-      console.error("Like/Unlike action failed:", error);
+      console.error("Like error:", error);
       setIsLiked(previousLikedState);
-      setLikeCount(previousLikeCount);
+      setLikeCount((prev) => (previousLikedState ? prev + 1 : prev - 1));
     }
   };
 
   const handleSave = async () => {
     const previousSavedState = isSaved;
-
-    // 1. Optimistic update
     setIsSaved(!previousSavedState);
-
     try {
       const apiEndpoint = previousSavedState
         ? APIS.UNSAVE_SHORT
         : APIS.SAVE_SHORT;
-
       await putAPI(apiEndpoint, { id: short.id });
     } catch (error) {
-      console.error("Save/Unsave action failed:", error);
-
-      // 2. Rollback on failure
+      console.error("Save error:", error);
       setIsSaved(previousSavedState);
     }
   };
 
+  // --- Active Index Logic ---
   useEffect(() => {
-    if (inView) setActiveIndex(index);
-  }, [inView, index, setActiveIndex]);
+    // FIX: Do not update active index while we are initially scrolling
+    if (inView && isReady) {
+      setActiveIndex(index);
+    }
+  }, [inView, index, setActiveIndex, isReady]);
 
+  // --- Playback Logic ---
   useEffect(() => {
     const video = videoRef.current;
     if (!video) return;
 
-    if (inView) {
+    // FIX: Only play if inView AND the page is ready (initial scroll done)
+    if (inView && isReady) {
       video.muted = true;
       const playPromise = video.play();
       if (playPromise !== undefined) {
@@ -233,7 +250,7 @@ function ShortItem({
       setProgress(0);
       setIsLoading(false);
     }
-  }, [inView]);
+  }, [inView, isReady]); // Depend on isReady
 
   useEffect(() => {
     const video = videoRef.current;
@@ -302,14 +319,14 @@ function ShortItem({
         </div>
 
         {/* LOADING SPINNER */}
-        {isLoading && inView && (
+        {isLoading && inView && isReady && (
           <div className="absolute inset-0 flex items-center justify-center z-20 pointer-events-none bg-black/20">
             <div className="animate-spin rounded-full h-10 w-10 border-b-2 border-white"></div>
           </div>
         )}
 
         {/* PLAY ICON */}
-        {!isPlaying && !isLoading && inView && (
+        {!isPlaying && !isLoading && inView && isReady && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 bg-black/10">
             <div className="w-16 h-16 rounded-full flex items-center justify-center">
               <Play className="text-white fill-white translate-x-1" size={32} />
@@ -407,7 +424,7 @@ function ShortItem({
   );
 }
 
-// Updated ActionButton Component
+// ... ActionButton and NavButton components (unchanged)
 interface ActionButtonProps {
   icon: React.ReactNode;
   label: string;
