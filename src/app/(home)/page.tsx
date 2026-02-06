@@ -1,5 +1,4 @@
 import { APIS } from "@/api/endPoints";
-import { cookies } from "next/headers";
 import Home from "./home";
 
 const BASE_URL = process.env.NEXT_PUBLIC_API_URL!;
@@ -8,9 +7,6 @@ async function serverGetAPI(
   endpoint: string,
   params?: Record<string, string | number>
 ) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("userToken")?.value;
-
   const query = params
     ? `?${new URLSearchParams(
         Object.entries(params).map(([k, v]) => [k, String(v)])
@@ -19,7 +15,6 @@ async function serverGetAPI(
 
   const res = await fetch(`${BASE_URL}${endpoint}${query}`, {
     headers: {
-      ...(token && { Authorization: `Bearer ${token}` }),
       "Content-Type": "application/json",
     },
     cache: "no-store",

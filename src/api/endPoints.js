@@ -20,4 +20,6 @@ export const APIS = {
   USER_SHORTS: "/app/getShorts",
   UPDATE_PROPERTY_STATUS: "/app/makeActiveAndInactiveProperty",
   HOME_DATA: "/app/userHomeScreen",
+  LIKE_SHORT: "/app/likeShort",
+  GET_PROPERTY_BY_ID: "/app/propertyDetail",
 };

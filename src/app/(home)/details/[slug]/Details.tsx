@@ -3,20 +3,65 @@
 import React, {
   useCallback,
   useEffect,
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
 } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import CreateWishlistModal from "@/components/modal/createWishlist";
 import FlagModal from "@/components/modal/flag";
 import Calendar from "@/components/ui/Calendar";
 import CounterRow from "@/components/ui/CounterRow";
 import Button from "@/components/ui/Button";
 import { pluralize } from "@/utils/utils";
-import Link from "next/link";
 import { Popover } from "@/components/ui/Popover";
+
+// --- Types ---
+export interface PropertyData {
+  _id: string;
+  title: string;
+  description: string;
+  basePrice: number;
+  perNightPrice: number;
+  placeType: string;
+  placeCategory: string;
+  guestCapacity: number;
+  bedrooms: number;
+  beds: number;
+  bathrooms: number;
+  user: string;
+  address: {
+    street: string;
+    city: string;
+    state: string;
+    postalCode: string;
+    country: string;
+  };
+  location: {
+    type: string;
+    coordinates: [number, number];
+  };
+  photos: {
+    _id: string;
+    url: string;
+    type: string;
+  }[];
+  amenities: {
+    standoutAmenities: string[];
+    guestFavorites: string[];
+    safetyItems: string[];
+  };
+  checkInTime: { fromTime: string; toTime: string };
+  checkOutTime: { fromTime: string; toTime: string };
+  rating: number;
+  reviewCount: number;
+}
+
+interface DetailsProps {
+  hotelId: string;
+  initialData?: PropertyData;
+}
 
 const SECTIONS = [
   "photos",
@@ -103,6 +148,8 @@ function useOutsideClick(
   }, deps);
 }
 
+/* -------------------- Sub Components -------------------- */
+
 const Icon: React.FC<{
   src: string;
   alt?: string;
@@ -113,156 +160,162 @@ const Icon: React.FC<{
   <Image src={src} alt={alt} width={w} height={h} className={className} />
 );
 
-const PhotoGrid: React.FC = React.memo(() => {
-  return (
-    <section id="photos" className="photos">
-      <div className="flex gap-1 sm:gap-4">
-        <div className="flex-1">
-          <div className="card">
-            <Image
-              className="rounded-tl-[16px] rounded-bl-[16px] w-full h-[200px] sm:h-[542px] object-cover object-center"
-              src="/product.png"
-              alt="Main photo"
-              width={631}
-              height={513}
-            />
+const PhotoGrid: React.FC<{ photos: PropertyData["photos"] }> = React.memo(
+  ({ photos }) => {
+    const mainPhoto = photos?.[0]?.url || "/placeholder-house.jpg";
+    const sidePhotos = photos?.slice(1, 5) || [];
+
+    return (
+      <section id="photos" className="photos">
+        <div className="flex gap-1 sm:gap-4 h-[200px] sm:h-[542px]">
+          <div className="flex-1 h-full">
+            <div className="card h-full relative">
+              <Image
+                className="rounded-tl-[16px] rounded-bl-[16px] object-cover"
+                src={mainPhoto}
+                alt="Main photo"
+                fill
+                priority
+              />
+            </div>
+          </div>
+          <div className="flex-1 h-full hidden md:block">
+            <div className="grid grid-cols-2 grid-rows-2 gap-1 sm:gap-4 h-full">
+              {[...Array(4)].map((_, i) => {
+                const imgUrl = sidePhotos[i]?.url || "/placeholder-room.jpg";
+                return (
+                  <div key={i} className="card relative h-full w-full">
+                    <Image
+                      className={[
+                        "object-cover",
+                        i === 1 && "rounded-tr-[16px]",
+                        i === 3 && "rounded-br-[16px]",
+                      ]
+                        .filter(Boolean)
+                        .join(" ")}
+                      src={imgUrl}
+                      alt={`Photo ${i + 1}`}
+                      fill
+                    />
+                  </div>
+                );
+              })}
+            </div>
           </div>
         </div>
-        <div className="flex-1">
-          <div className="grid grid-cols-2 gap-1 sm:gap-4">
-            {[0, 1, 2, 3].map((i) => (
-              <div key={i} className="card">
-                <Image
-                  className={[
-                    "w-full h-[98px] sm:h-[263px] object-cover object-center",
-                    i === 1 && "rounded-tr-[16px]",
-                    i === 3 && "rounded-br-[16px]",
-                  ]
-                    .filter(Boolean)
-                    .join(" ")}
-                  src="/product.png"
-                  alt={`Photo ${i + 1}`}
-                  width={304}
-                  height={228}
-                />
-              </div>
-            ))}
+      </section>
+    );
+  }
+);
+PhotoGrid.displayName = "PhotoGrid";
+
+const HostRow: React.FC = React.memo(() => (
+  <div className="flex flex-1 gap-2">
+    <div className="relative w-[70px] h-[70px]">
+      <Image
+        className="rounded-full object-cover"
+        src="/profile.png"
+        alt="Host avatar"
+        fill
+      />
+    </div>
+    <div>
+      <p className="text-base light-text-color">Hosted by</p>
+      <h6 className="text-lg font-semibold">Property Host</h6>
+      <p className="text-sm font-semibold light-text-color">Joined recently</p>
+    </div>
+  </div>
+));
+HostRow.displayName = "HostRow";
+
+const AmenitiesBlock: React.FC<{
+  amenities: PropertyData["amenities"];
+  checkIn: PropertyData["checkInTime"];
+  checkOut: PropertyData["checkOutTime"];
+}> = React.memo(({ amenities, checkIn, checkOut }) => {
+  const displayAmenities = [
+    ...(amenities?.guestFavorites || []),
+    ...(amenities?.standoutAmenities || []),
+  ];
+
+  // Helper to map amenity name to icon file
+  const getAmenityIcon = (name: string) => {
+    const lowerName = name.toLowerCase();
+    if (lowerName.includes("wifi")) return "/wifi-black-icon.svg";
+    if (lowerName.includes("kitchen")) return "/kitchen-black-icon.svg";
+    if (lowerName.includes("pool")) return "/pool-black-icon.svg";
+    if (lowerName.includes("tv") || lowerName.includes("television"))
+      return "/tv-black-icon.svg";
+    if (lowerName.includes("machine") || lowerName.includes("washer"))
+      return "/machine-black-icon.svg";
+    if (lowerName.includes("bbq") || lowerName.includes("barbecue"))
+      return "/bbq-black-icon.svg";
+    if (lowerName.includes("smoke")) return "/smoke-black-icon.svg";
+    if (lowerName.includes("pet")) return "/foot-black-icon.svg";
+
+    // Default fallback icon if no match (using star as generic bullet point if you don't have a check icon)
+    return "/star-icon.svg";
+  };
+
+  return (
+    <section id="amenities">
+      <h6 className="text-[20px] font-bold mb-6">Amenities</h6>
+      <div className="grid grid-cols-2 gap-y-4 gap-x-9 pl-4">
+        {displayAmenities.length > 0 ? (
+          displayAmenities.map((item, idx) => (
+            <div key={idx} className="flex items-center gap-3 capitalize">
+              <Icon src={getAmenityIcon(item)} w={17} h={17} /> <p>{item}</p>
+            </div>
+          ))
+        ) : (
+          <p className="text-gray-500">No specific amenities listed.</p>
+        )}
+      </div>
+
+      <div className="mt-8">
+        <button className="text-base font-semibold underline flex gap-3 items-center hover:no-underline">
+          Show All Amenities
+          <Icon src="/arrow-down-black-icon.svg" w={12} h={9} />
+        </button>
+      </div>
+
+      <div className="border-t-1 border-color-2 mt-4 mb-7"></div>
+
+      <div className="space-y-5">
+        <div className="flex items-center gap-4">
+          <Icon src="/checkin-black-icon.svg" w={21} h={20} />
+          <div>
+            <p className="font-bold">Check-in</p>
+            <p className="text-sm light-text-color mt-1.5">
+              {checkIn?.fromTime || "15:00"} - {checkIn?.toTime || "18:00"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <Icon src="/checkout-black-icon.svg" w={21} h={20} />
+          <div>
+            <p className="font-bold">Check-out</p>
+            <p className="text-sm light-text-color mt-1.5">
+              {checkOut?.fromTime || "08:00"} - {checkOut?.toTime || "11:00"}
+            </p>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <Icon src="/cancel-black-icon.svg" w={17} h={20} />
+          <div>
+            <p className="font-bold">Cancellation</p>
+            <p className="text-sm light-text-color mt-1.5">
+              Full refund before 24 hours.
+            </p>
           </div>
         </div>
       </div>
     </section>
   );
 });
-
-const HostRow: React.FC = React.memo(() => (
-  <div className="flex flex-1 gap-2">
-    <div>
-      <Image
-        className="rounded-full"
-        src="/profile.png"
-        alt="Host avatar"
-        width={70}
-        height={70}
-      />
-    </div>
-    <div>
-      <p className="text-base light-text-color">Hosted by</p>
-      <h6 className="text-lg font-semibold">Selena Doberm</h6>
-      <p className="text-sm font-semibold light-text-color">5 years hosting</p>
-    </div>
-  </div>
-));
-
-const AmenitiesBlock: React.FC = React.memo(() => (
-  <section id="amenities">
-    <h6 className="text-[20px] font-bold mb-6">Amenities</h6>
-    <div className="grid grid-cols-2 grid-rows-3 gap-9 pl-4">
-      <div className="flex items-center gap-3">
-        <Icon src="/kitchen-black-icon.svg" w={17} h={17} />
-        <p>Kitchen</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <Icon src="/wifi-black-icon.svg" w={20} h={14} />
-        <p>Free Wireless Internet</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <Icon src="/machine-black-icon.svg" w={20} h={22} />
-        <p>Washing Machine</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <Icon src="/pool-black-icon.svg" w={20} h={18} />
-        <p>Pool</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <Icon src="/tv-black-icon.svg" w={20} h={19} />
-        <p>Television</p>
-      </div>
-      <div className="flex items-center gap-3">
-        <Icon src="/bbq-black-icon.svg" w={17} h={24} />
-        <p>Barbecue</p>
-      </div>
-    </div>
-
-    <div className="mt-8">
-      <button className="text-base font-semibold underline flex gap-3 items-center hover:no-underline">
-        Show All Amenities
-        <Icon src="/arrow-down-black-icon.svg" w={12} h={9} />
-      </button>
-    </div>
-
-    <div className="border-t-1 border-color-2 mt-4 mb-7"></div>
-
-    <div className="space-y-5">
-      <div className="flex items-center gap-4">
-        <Icon src="/checkin-black-icon.svg" w={21} h={20} />
-        <div>
-          <p className="font-bold">Check-in</p>
-          <p className="text-sm light-text-color mt-1.5">From 15:00 to 18:00</p>
-          <p className="text-sm light-text-color">
-            You’ll need to let the property know in advance what time you’ll
-            arrive.
-          </p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4">
-        <Icon src="/checkout-black-icon.svg" w={21} h={20} />
-        <div>
-          <p className="font-bold">Check-out</p>
-          <p className="text-sm light-text-color mt-1.5">From 8:00 to 11:00</p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4">
-        <Icon src="/cancel-black-icon.svg" w={17} h={20} />
-        <div>
-          <p className="font-bold">Cancellation</p>
-          <p className="text-sm light-text-color mt-1.5">
-            Full refund before 24 hours.
-          </p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4">
-        <Icon src="/smoke-black-icon.svg" w={22} h={21} />
-        <div>
-          <p className="font-bold">Smoking</p>
-          <p className="text-sm light-text-color mt-1.5">Smoking not allowed</p>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4">
-        <Icon src="/foot-black-icon.svg" w={22} h={21} />
-        <div>
-          <p className="font-bold">Pets</p>
-          <p className="text-sm light-text-color mt-1.5">
-            Pets are not allowed
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-));
+AmenitiesBlock.displayName = "AmenitiesBlock";
 
 const ReviewCard: React.FC<{
   name: string;
@@ -302,56 +355,37 @@ const ReviewCard: React.FC<{
 );
 
 const ShortCard: React.FC = React.memo(() => (
-  <div className="card relative overflow-hidden flex-1">
+  <div className="card relative overflow-hidden flex-1 min-w-[250px] h-[400px]">
     <Image
-      className="w-full h-[520px] object-cover object-center rounded-[16px]"
-      src="/product.png"
+      className="object-cover rounded-[16px]"
+      src="/placeholder-shorts.jpg"
       alt="short"
-      width={305}
-      height={520}
+      fill
     />
     <div className="bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.4)_100%)] absolute top-0 left-0 right-0 bottom-0 z-10">
       <div className="flex items-center gap-2 absolute left-4 bottom-4">
-        <Image
-          className="w-[40px] h-[40px] object-cover object-center rounded-full"
-          src="/product.png"
-          alt="author"
-          width={40}
-          height={40}
-        />
         <div>
-          <h6 className="text-base font-semibold text-white">
-            Seaside Serenity Villa
-          </h6>
-          <p className="text-sm text-white gap-0.5 flex items-center">
-            <Icon src="/eye-icon.svg" w={17} h={14} /> <span>600 views</span>
-          </p>
+          <h6 className="text-base font-semibold text-white">Property Short</h6>
         </div>
       </div>
     </div>
   </div>
 ));
+ShortCard.displayName = "ShortCard";
 
 const SimilarCard: React.FC = React.memo(() => (
-  <div className="min-w-[300px] md:min-w-[350px] xl:min-w-[320px] card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden">
-    <div className="relative">
+  <div className="min-w-[300px] md:min-w-[350px] xl:min-w-[320px] card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden bg-white">
+    <div className="relative h-[220px]">
       <button
         aria-label="save"
-        className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px]"
+        className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px] z-10"
       />
-      <Image
-        src="/product.png"
-        alt="similar"
-        width={305}
-        height={220}
-        className="w-full h-[220px]"
-      />
+      <Image src="/product.png" alt="similar" fill className="object-cover" />
     </div>
-
     <div className="p-4">
       <div className="space-y-2">
         <h4 className="text-base font-semibold cursor-pointer hover:underline">
-          Seaside Serenity Villa
+          Similar Property Title
         </h4>
         <p className="flex items-center gap-1.5">
           <Icon src="/star-icon.svg" w={16} h={16} />{" "}
@@ -359,13 +393,12 @@ const SimilarCard: React.FC = React.memo(() => (
         </p>
         <p className="flex items-center gap-1.5">
           <Icon src="/location2-icon.svg" w={12} h={15} />{" "}
-          <span>Beirut, Lebanon, Middle East</span>
+          <span>Beirut, Lebanon</span>
         </p>
       </div>
-
       <div className="flex justify-between mt-6">
         <p className="primary-text-color">
-          <strong>$100</strong>/night
+          <strong>$120</strong>/night
         </p>
         <button className="flex gap-1.5 items-center underline">
           <span>View Details</span>
@@ -375,8 +408,7 @@ const SimilarCard: React.FC = React.memo(() => (
     </div>
   </div>
 ));
-
-/* -------------------- Sidebar (with portal calendar popover) -------------------- */
+SimilarCard.displayName = "SimilarCard";
 
 const Sidebar: React.FC<{
   demoDates: DemoDates;
@@ -385,6 +417,7 @@ const Sidebar: React.FC<{
   onDateSelect: (date: Date) => void;
   onRequestToBook: () => void;
   openFlagModal: () => void;
+  price: number;
 }> = ({
   demoDates,
   guests,
@@ -392,19 +425,17 @@ const Sidebar: React.FC<{
   onDateSelect,
   onRequestToBook,
   openFlagModal,
+  price,
 }) => {
   const checkInRef = useRef<HTMLDivElement | null>(null);
   const checkOutRef = useRef<HTMLDivElement | null>(null);
   const guestsRef = useRef<HTMLDivElement | null>(null);
   const popoverContainerRef = useRef<HTMLDivElement | null>(null);
-
-  // which popup is open: null | 'checkin' | 'checkout'
   const [openCalendar, setOpenCalendar] = useState<
     "checkin" | "checkout" | null
   >(null);
   const [showGuests, setShowGuests] = useState(false);
 
-  // close calendar/guests when clicking outside (popover is in portal, so provide its ref too)
   useOutsideClick(
     [checkInRef, checkOutRef, guestsRef, popoverContainerRef],
     () => {
@@ -414,49 +445,60 @@ const Sidebar: React.FC<{
     [openCalendar, showGuests]
   );
 
-  // auto close calendar when both dates selected (Airbnb-like)
+  const handleDateSelect = (date: Date) => {
+    onDateSelect(date);
+  };
+
   useEffect(() => {
     if (demoDates.checkIn && demoDates.checkOut) {
       setOpenCalendar(null);
     }
   }, [demoDates.checkIn, demoDates.checkOut]);
 
+  const nights = useMemo(() => {
+    if (!demoDates.checkIn || !demoDates.checkOut) return 0;
+    const diffTime = Math.abs(
+      demoDates.checkOut.getTime() - demoDates.checkIn.getTime()
+    );
+    return Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+  }, [demoDates]);
+
+  const totalPrice = nights > 0 ? price * nights : price;
+
   return (
     <div className="w-full lg:w-[413px]">
-      <div className="sticky top-50">
-        <div className="w-full xl:w-[413px] p-[32px] shadow-[0px_2px_20px_0px_#0000001F] rounded-[24px]">
+      <div className="sticky top-28">
+        <div className="w-full xl:w-[413px] p-[32px] shadow-[0px_2px_20px_0px_#0000001F] rounded-[24px] bg-white">
           <p className="text-lg mb-4">
             <strong className="text-[24px] font-semibold text-[#073A56]">
-              $3,333
+              ${totalPrice}
             </strong>{" "}
-            for 2 nights
+            {nights > 0 ? `for ${nights} nights` : "per night"}
           </p>
-
           <div className="rounded-[12px] border border-color-2 p-6">
             <div className="flex justify-between border-b-1 border-color-2 pb-4 mb-4">
               <div
                 ref={checkInRef}
-                className="relative"
+                className="relative flex-1 cursor-pointer"
                 onClick={() => {
                   setShowGuests(false);
                   setOpenCalendar((s) => (s === "checkin" ? null : "checkin"));
                 }}
               >
-                <div className="cursor-pointer select-none">
-                  <p className="flex gap-4 text-base">
+                <div>
+                  <p className="flex gap-4 text-base font-bold">
                     Check-in <Icon src="/calender-black-icon-2.svg" />
                   </p>
                   <p className="text-base mt-2.5">
                     {demoDates.checkIn
                       ? demoDates.checkIn.toLocaleDateString("en-GB")
-                      : "--/--/----"}
+                      : "Add Date"}
                   </p>
                 </div>
               </div>
-
               <div
                 ref={checkOutRef}
-                className="relative"
+                className="relative flex-1 cursor-pointer border-l pl-4"
                 onClick={() => {
                   setShowGuests(false);
                   setOpenCalendar((s) =>
@@ -464,19 +506,18 @@ const Sidebar: React.FC<{
                   );
                 }}
               >
-                <div className="cursor-pointer select-none">
-                  <p className="flex gap-4 text-base">
+                <div>
+                  <p className="flex gap-4 text-base font-bold">
                     Check-out <Icon src="/calender-black-icon-2.svg" />
                   </p>
                   <p className="text-base mt-2.5">
                     {demoDates.checkOut
                       ? demoDates.checkOut.toLocaleDateString("en-GB")
-                      : "--/--/----"}
+                      : "Add Date"}
                   </p>
                 </div>
               </div>
             </div>
-
             <div ref={guestsRef} className="relative">
               <div
                 onClick={() => {
@@ -485,19 +526,18 @@ const Sidebar: React.FC<{
                 }}
                 className="cursor-pointer"
               >
-                <p className="text-lg">Guests</p>
-                <p className="text-base mt-2">
-                  {`${pluralize(guests.rooms, "Room")}, ${pluralize(
-                    guests.adults,
-                    "Adult"
-                  )}, ${pluralize(guests.children, "Child")}`}
-                </p>
+                <p className="text-lg font-bold">Guests</p>
+                <p className="text-base mt-2">{`${pluralize(
+                  guests.rooms,
+                  "Room"
+                )}, ${pluralize(guests.adults, "Adult")}, ${pluralize(
+                  guests.children,
+                  "Child"
+                )}`}</p>
               </div>
-
               {showGuests && (
-                <div className="absolute left-1/2 -translate-x-1/2 mt-6 bg-white rounded-[16px] shadow-xl p-4 w-[300px] z-40">
+                <div className="absolute left-1/2 -translate-x-1/2 mt-6 bg-white rounded-[16px] shadow-xl p-4 w-[300px] z-40 border border-gray-100">
                   <h3 className="text-lg font-bold mb-2">Guests & Rooms</h3>
-
                   <CounterRow
                     label="Rooms"
                     value={guests.rooms}
@@ -516,7 +556,6 @@ const Sidebar: React.FC<{
                     value={guests.children}
                     onChange={(v) => setGuests({ ...guests, children: v })}
                   />
-
                   <button
                     className="primary-btn w-full mt-3"
                     onClick={() => setShowGuests(false)}
@@ -527,14 +566,12 @@ const Sidebar: React.FC<{
               )}
             </div>
           </div>
-
           <div className="mt-8">
             <Button onClick={onRequestToBook} className="w-full">
               Request to Book
             </Button>
           </div>
         </div>
-
         <div className="flex justify-center mt-8">
           <button
             onClick={openFlagModal}
@@ -544,8 +581,6 @@ const Sidebar: React.FC<{
             Report this listing
           </button>
         </div>
-
-        {/* Calendar popovers rendered into body via Popover */}
         <div ref={popoverContainerRef} />
         <Popover
           anchorRef={checkInRef}
@@ -558,13 +593,9 @@ const Sidebar: React.FC<{
           <Calendar
             checkIn={demoDates.checkIn}
             checkOut={demoDates.checkOut}
-            onDateSelect={(d) => {
-              onDateSelect(d);
-              // keep open to allow selecting checkout, auto-close handled by effect
-            }}
+            onDateSelect={(d) => handleDateSelect(d)}
           />
         </Popover>
-
         <Popover
           anchorRef={checkOutRef}
           open={openCalendar === "checkout"}
@@ -576,9 +607,7 @@ const Sidebar: React.FC<{
           <Calendar
             checkIn={demoDates.checkIn}
             checkOut={demoDates.checkOut}
-            onDateSelect={(d) => {
-              onDateSelect(d);
-            }}
+            onDateSelect={(d) => handleDateSelect(d)}
           />
         </Popover>
       </div>
@@ -588,13 +617,15 @@ const Sidebar: React.FC<{
 
 /* -------------------- Main Component -------------------- */
 
-const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
+const Details: React.FC<DetailsProps> = ({ hotelId, initialData }) => {
   const [activeSection, scrollToSection] = useActiveSection(
     SECTIONS as unknown as string[]
   );
 
   const [showWishlistModal, setShowWishlistModal] = useState(false);
   const [showFlagModal, setShowFlagModal] = useState(false);
+
+  const property = initialData;
 
   // dates
   const today = useMemo(() => new Date(), []);
@@ -638,7 +669,8 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
       adults: guests.adults,
       children: guests.children,
     };
-  }, [demoDates, guests]);
+    console.log("Booking Payload:", payload, "Property ID:", property?._id);
+  }, [demoDates, guests, property]);
 
   const scrollLeft = useCallback(() => {
     document
@@ -661,27 +693,79 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
     []
   );
 
+  // Map coordinates safely
+  const mapUrl = useMemo(() => {
+    if (property?.location?.coordinates) {
+      // GeoJSON is [lng, lat], Google Maps Embed usually takes `q=lat,lng`
+      const [lng, lat] = property.location.coordinates;
+      return `https://maps.google.com/maps?q=${lat},${lng}&z=15&output=embed`;
+    }
+    // Fallback if missing
+    return `https://maps.google.com/maps?q=${encodeURIComponent(
+      property?.address?.city || "Lebanon"
+    )}&z=12&output=embed`;
+  }, [property]);
+
+  // Handle Missing Data Gracefully
+  if (!property) {
+    return (
+      <div className="min-h-[70vh] flex flex-col items-center justify-center px-4 text-center">
+        <div className="w-[120px] h-[120px] bg-gray-50 rounded-full flex items-center justify-center mb-6">
+          <div className="opacity-20 grayscale">
+            {/* Fallback icon if main one fails */}
+            <Image
+              src="/product.png"
+              alt="Not found"
+              width={60}
+              height={60}
+              className="object-contain"
+            />
+          </div>
+        </div>
+        <h2 className="text-[32px] font-bold text-[#073A56] mb-3">
+          Property Not Found
+        </h2>
+        <p className="text-gray-500 max-w-[400px] leading-relaxed mb-8">
+          We couldn't find the property details you're looking for. It may have
+          been removed.
+        </p>
+        <Link
+          href="/"
+          className="h-[48px] px-8 flex items-center justify-center rounded-[8px] bg-[#073A56] text-white font-medium hover:bg-[#052c42] transition-colors"
+        >
+          Go Home
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div>
       <div className="container mx-auto">
         <div className="flex justify-between gap-8 flex-col md:flex-row mt-10 mb-6">
           <div>
             <h2 className="text-[40px] lg:text-[50px] font-semibold leading-14 mb-1.5">
-              Private Room in Beirut
+              {property.title || "Untitled Property"}
             </h2>
-            <p className="text-[18px]">
-              Entire Unit in Beirut• 3 guests • 1 bedroom • 2 beds • 1 bathroom
+            <p className="text-[18px] capitalize">
+              {property.placeType} in {property.address?.city} •{" "}
+              {property.guestCapacity} guests • {property.bedrooms} bedrooms •{" "}
+              {property.beds} beds • {property.bathrooms} baths
             </p>
           </div>
 
           <div className="flex gap-6 items-center">
-            <button
-              className="text-base underline flex items-center gap-1.5 hover:no-underline"
-              aria-label="rating"
-            >
-              <Icon src="/rating-star.svg" w={20} h={20} />{" "}
-              <span>4.5 (150)</span>
-            </button>
+            {property.rating ? (
+              <button
+                className="text-base underline flex items-center gap-1.5 hover:no-underline"
+                aria-label="rating"
+              >
+                <Icon src="/rating-star.svg" w={20} h={20} />{" "}
+                <span>
+                  {property.rating} ({property.reviewCount || 0})
+                </span>
+              </button>
+            ) : null}
 
             <button
               onClick={() => setShowWishlistModal(true)}
@@ -702,24 +786,24 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
           </div>
         </div>
 
-        {/* <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-22 bg-white z-100"> */}
-        <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-22 bg-white z-30">
+        {/* Navigation Tabs */}
+        <div className="flex flex-wrap gap-x-6 gap-y-0 md:gap-8 xl:gap-12 border-b-1 border-color-2 pt-4 mb-5 sticky top-[80px] bg-white z-30">
           {SECTIONS.map((section) => (
             <button
               key={section}
-              className={`text-base block pb-4 ${
+              className={`text-base block pb-4 transition-colors capitalize ${
                 activeSection === section
-                  ? "text-[#073a56] font-semibold border-b-0 sm:border-b-2"
-                  : "light-text-color"
+                  ? "text-[#073a56] font-semibold border-b-2 border-[#073a56]"
+                  : "text-gray-500 hover:text-gray-800"
               }`}
               onClick={() => scrollToSection(section)}
             >
-              {section.charAt(0).toUpperCase() + section.slice(1)}
+              {section}
             </button>
           ))}
         </div>
 
-        <PhotoGrid />
+        <PhotoGrid photos={property.photos} />
 
         <div className="flex flex-col lg:flex-row gap-6 mt-6">
           <div className="my-6 flex-1">
@@ -748,16 +832,7 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
 
             <section id="overview">
               <h6 className="text-[20px] font-bold mb-6">Description</h6>
-              <p className="text-base leading-6">
-                Donec posuere elementum leo, id sollicitudin felis scelerisque
-                vel. Duis sollicitudin ornare arcu vestibulum pretium. Sed ac
-                velit eu dolor accumsan porttitor. Quisque eget bibendum ex.
-                Nullam lobortis a quam in sagittis. Phasellus dui turpis,
-                consequat non accumsan et, ultrices ut nulla. Phasellus
-                consectetur mi nisi, ut pharetra odio tristique in. Etiam eget
-                eros ac odio scelerisque mollis at et erat. Nunc id sapien sit
-                amet ex interdum elementum ac sed libero.
-              </p>
+              <p className="text-base leading-6">{property.description}</p>
               <div className="mt-4">
                 <button className="text-base font-semibold underline flex gap-3 items-center hover:no-underline">
                   Read More{" "}
@@ -768,7 +843,11 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
 
             <div className="border-t-1 border-color-2 mt-4 mb-7" />
 
-            <AmenitiesBlock />
+            <AmenitiesBlock
+              amenities={property.amenities}
+              checkIn={property.checkInTime}
+              checkOut={property.checkOutTime}
+            />
 
             <div className="border-t-1 border-color-2 mt-4 mb-7" />
 
@@ -791,6 +870,7 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
             onDateSelect={handleDetailsDateSelect}
             onRequestToBook={handleRequestToBook}
             openFlagModal={() => setShowFlagModal(true)}
+            price={property.perNightPrice || property.basePrice || 0}
           />
         </div>
 
@@ -798,10 +878,13 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
 
         <section id="location">
           <h6 className="text-[20px] font-bold mb-6">Location</h6>
+          <p className="mb-4 text-gray-600">
+            {property.address?.city}, {property.address?.country}
+          </p>
           <div className="rounded-[16px] overflow-hidden">
             <iframe
               className="border-0 w-full h-[420px]"
-              src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d2965.0824050173574!2d-93.63905729999999!3d41.998507000000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sWebFilings%2C+University+Boulevard%2C+Ames%2C+IA!5e0!3m2!1sen!2sus!4v1390839289319"
+              src={mapUrl}
               width="100%"
               height="100%"
               title="Location Map"
@@ -817,7 +900,9 @@ const Details: React.FC<{ hotelId: string }> = ({ hotelId }) => {
             Reviews -{" "}
             <span className="font-normal flex items-center gap-1.5">
               <Icon src="/rating-star.svg" w={24} h={23} />{" "}
-              <span>4.5 (150)</span>
+              <span>
+                {property.rating || "New"} ({property.reviewCount || 0})
+              </span>
             </span>
           </h6>
 

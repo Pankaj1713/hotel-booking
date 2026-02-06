@@ -2,7 +2,16 @@
 import Image from "next/image";
 import { useRef } from "react";
 
-const HomeTrending = () => {
+interface TrendingListing {
+  image: string;
+  title: string;
+}
+
+const HomeTrending = ({
+  trendingListings,
+}: {
+  trendingListings: TrendingListing[];
+}) => {
   const sliderRef = useRef<HTMLDivElement | null>(null);
 
   const scrollLeft = () => {
@@ -18,6 +27,8 @@ const HomeTrending = () => {
       behavior: "smooth",
     });
   };
+
+  console.log({ trendingListings });
 
   return (
     <div className="relative">
@@ -91,23 +102,21 @@ const HomeTrending = () => {
           ref={sliderRef}
           className="flex gap-5 overflow-x-auto scroll-smooth scrollbar-hide"
         >
-          {["Beirut", "Tripoli", "Sidon", "Tyre", "Baalbek", "Byblos"].map(
-            (city) => (
-              <div
-                key={city}
-                className="card min-w-[220px] md:min-w-[260px] xl:min-w-[304px]"
-              >
-                <Image
-                  className="rounded-[16px] w-full h-[197px] object-cover"
-                  src="/product.png"
-                  alt={city}
-                  width={304}
-                  height={197}
-                />
-                <h4 className="text-[20px] font-semibold mt-3">{city}</h4>
-              </div>
-            )
-          )}
+          {trendingListings?.map((item: any, index: number) => (
+            <div
+              key={index}
+              className="card min-w-[220px] md:min-w-[260px] xl:min-w-[304px]"
+            >
+              <Image
+                className="rounded-[16px] w-full h-[197px] object-cover"
+                src={item?.image || "/product.png"}
+                alt={item?.title}
+                width={304}
+                height={197}
+              />
+              <h4 className="text-[20px] font-semibold mt-3">{item?.title}</h4>
+            </div>
+          ))}
         </div>
       </div>
     </div>

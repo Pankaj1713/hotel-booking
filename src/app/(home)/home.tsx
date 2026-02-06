@@ -12,7 +12,7 @@ import ReviewsSection from "@/components/home/Reviews";
 import FaqSection from "@/components/home/Faq";
 
 export default function Home({ data }: any) {
-  const trendingListings = useMemo(() => {
+  const exploreStays = useMemo(() => {
     const list = data?.properties || [];
 
     return list.map((item: any, index: number) => {
@@ -36,17 +36,33 @@ export default function Home({ data }: any) {
     });
   }, [data]);
 
+  const trendingListings = useMemo(() => {
+    const list = data?.trendingDesignations || [];
+
+    return list.map((item: any, index: number) => {
+      const rawImage = item?.image;
+      const validImage =
+        rawImage && !rawImage.includes("example.com") ? rawImage : "";
+
+      return {
+        id: item._id || index,
+        title: item?.name,
+        image: validImage,
+      };
+    });
+  }, [data]);
+
   return (
     <div>
       <HeroSection />
       <section className="mt-4">
         <div className="container mx-auto">
-          <ExploreSection listings={trendingListings} />
+          <ExploreSection listings={exploreStays} />
         </div>
       </section>
       <section className="mt-20">
         <div className="container mx-auto">
-          <TrendingSection />
+          <TrendingSection trendingListings={trendingListings} />
         </div>
       </section>
       <section className="mt-20">

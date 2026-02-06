@@ -3,8 +3,18 @@
 import { useState, useRef, useEffect, useMemo, useCallback } from "react";
 import Image from "next/image";
 import { useInView } from "react-intersection-observer";
-import { ChevronUp, ChevronDown, Play } from "lucide-react";
+import {
+  ChevronUp,
+  ChevronDown,
+  Play,
+  Heart,
+  MessageCircle,
+  Bookmark,
+  Share2,
+} from "lucide-react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { putAPI } from "@/api/services";
+import { APIS } from "@/api/endPoints";
 
 interface Short {
   id: string;
@@ -15,6 +25,7 @@ interface Short {
   authorImage: string;
   likes: number | string;
   comments: number | string;
+  isLiked?: boolean; // Optional: if your backend sends user status
 }
 
 export default function ShortsFeed({ data }: { data: any[] }) {
@@ -26,6 +37,8 @@ export default function ShortsFeed({ data }: { data: any[] }) {
   const router = useRouter();
   const pathname = usePathname();
   const initialLoadDone = useRef(false);
+
+  console.log({ data });
 
   const shorts: Short[] = useMemo(() => {
     if (!data) return [];
@@ -39,6 +52,7 @@ export default function ShortsFeed({ data }: { data: any[] }) {
       authorImage: "https://i.pravatar.cc/150?img=3",
       likes: item.likeCount || 0,
       comments: item.viewsCount || 0,
+      isLiked: item.isLike || false,
     }));
   }, [data]);
 
@@ -59,7 +73,6 @@ export default function ShortsFeed({ data }: { data: any[] }) {
     if (shortIdFromUrl) {
       const index = shorts.findIndex((s) => s.id === shortIdFromUrl);
       if (index !== -1) {
-        // Allow a tiny delay for DOM rendering before scrolling
         setTimeout(() => {
           setActiveIndex(index);
           shortRefs.current[index]?.scrollIntoView({ block: "start" });
@@ -78,7 +91,6 @@ export default function ShortsFeed({ data }: { data: any[] }) {
 
       if (currentParams.get("shortId") !== currentShort.id) {
         currentParams.set("shortId", currentShort.id);
-
         router.replace(`${pathname}?${currentParams.toString()}`, {
           scroll: false,
         });
@@ -154,6 +166,30 @@ function ShortItem({
   const [progress, setProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
+  // Like Logic State
+  const [isLiked, setIsLiked] = useState(!!short.isLiked);
+  const [likeCount, setLikeCount] = useState(Number(short.likes) || 0);
+
+  // Optimistic Like Handler
+  const handleLike = async () => {
+    const previousLikedState = isLiked;
+    const previousLikeCount = likeCount;
+
+    // 1. Optimistic UI Update
+    setIsLiked(!previousLikedState);
+    setLikeCount((prev) => (previousLikedState ? prev - 1 : prev + 1));
+
+    try {
+      const response = await putAPI(APIS.LIKE_SHORT, { id: short.id });
+      console.log({ response });
+    } catch (error) {
+      console.error("Like action failed:", error);
+      // 3. Revert on failure
+      setIsLiked(previousLikedState);
+      setLikeCount(previousLikeCount);
+    }
+  };
+
   useEffect(() => {
     if (inView) setActiveIndex(index);
   }, [inView, index, setActiveIndex]);
@@ -167,12 +203,8 @@ function ShortItem({
       const playPromise = video.play();
       if (playPromise !== undefined) {
         playPromise
-          .then(() => {
-            setIsPlaying(true);
-          })
-          .catch(() => {
-            setIsPlaying(false);
-          });
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
       }
     } else {
       video.pause();
@@ -304,32 +336,71 @@ function ShortItem({
           </div>
         </div>
 
+        {/* ACTION BUTTONS */}
         <div className="absolute right-4 bottom-24 z-20 flex flex-col gap-5">
-          <ActionButton src="/thumb-black-icon.svg" label={`${short.likes}`} />
           <ActionButton
-            src="/view-black-icon.svg"
-            label={`${short.comments}`}
+            icon={
+              <Heart
+                size={26}
+                className={isLiked ? "fill-red-600 text-red-600" : "text-white"}
+              />
+            }
+            label={`${likeCount}`}
+            onClick={handleLike}
+            isActive={isLiked}
           />
-          <ActionButton src="/bookmark-black-icon.svg" label="Save" />
-          <ActionButton src="/share-black-icon2.svg" label="Share" />
+          <ActionButton
+            icon={<MessageCircle size={26} className="text-white" />}
+            label={`${short.comments}`}
+            onClick={() => console.log("Open comments")}
+          />
+          <ActionButton
+            icon={<Bookmark size={26} className="text-white" />}
+            label="Save"
+            onClick={() => console.log("Save")}
+          />
+          <ActionButton
+            icon={<Share2 size={26} className="text-white" />}
+            label="Share"
+            onClick={() => console.log("Share")}
+          />
         </div>
       </div>
     </div>
   );
 }
 
-const ActionButton = ({ src, label }: { src: string; label: string }) => (
-  <button className="flex flex-col items-center gap-1.5 group active:scale-90 transition-transform">
-    <div className="w-[48px] h-[48px] rounded-full bg-black/20 backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-black/40 shadow-lg">
-      <Image
-        src={src}
-        alt="Icon"
-        width={22}
-        height={22}
-        className="brightness-0 invert"
-      />
+// Updated ActionButton Component
+interface ActionButtonProps {
+  icon: React.ReactNode;
+  label: string;
+  onClick?: () => void;
+  isActive?: boolean;
+}
+
+const ActionButton = ({
+  icon,
+  label,
+  onClick,
+  isActive,
+}: ActionButtonProps) => (
+  <button
+    onClick={(e) => {
+      e.stopPropagation();
+      onClick?.();
+    }}
+    className="flex flex-col items-center gap-1.5 group active:scale-90 transition-transform"
+  >
+    <div
+      className={`w-[48px] h-[48px] rounded-full backdrop-blur-md flex items-center justify-center border border-white/20 group-hover:bg-black/40 shadow-lg transition-colors ${
+        isActive ? "bg-black/40" : "bg-black/20"
+      }`}
+    >
+      {icon}
     </div>
-    <span className="text-[11px] text-white font-semibold">{label}</span>
+    <span className="text-[11px] text-white font-semibold shadow-black drop-shadow-sm">
+      {label}
+    </span>
   </button>
 );
 
