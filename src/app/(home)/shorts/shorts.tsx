@@ -38,8 +38,6 @@ export default function ShortsFeed({ data }: { data: any[] }) {
   const pathname = usePathname();
   const initialLoadDone = useRef(false);
 
-  console.log({ data });
-
   const shorts: Short[] = useMemo(() => {
     if (!data) return [];
 
@@ -181,7 +179,6 @@ function ShortItem({
 
     try {
       const response = await putAPI(APIS.LIKE_SHORT, { id: short.id });
-      console.log({ response });
     } catch (error) {
       console.error("Like action failed:", error);
       // 3. Revert on failure

@@ -28,8 +28,6 @@ const HomeTrending = ({
     });
   };
 
-  console.log({ trendingListings });
-
   return (
     <div className="relative">
       <h2 className="text-[40px] leading-[1.2] font-semibold mb-6">
