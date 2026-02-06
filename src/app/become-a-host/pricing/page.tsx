@@ -56,7 +56,7 @@ export default function Listing() {
     try {
       const res = await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (id) {
+      if (type) {
         router.back();
       } else {
         router.push(`/become-a-host/few-questions?id=${id}`);
