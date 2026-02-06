@@ -121,7 +121,7 @@ export default function Amenities() {
     try {
       await putAPI(APIS.UPDATE_PROPERTY, payload);
 
-      if (id) {
+      if (type) {
         router.back();
       } else {
         router.push(`/become-a-host/property-photos?id=${id}`);
