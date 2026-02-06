@@ -1,4 +1,3 @@
-// app/layout.tsx
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -18,8 +17,19 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lebanon Rental",
+  metadataBase: new URL("https://www.lebanon-rental.com"),
+
+  title: {
+    default: "Lebanon Rental",
+    template: "%s | Lebanon Rental", // Allows pages to add their own prefix
+  },
   description: "Rental App",
+  openGraph: {
+    title: "Lebanon Rental",
+    description: "Find your perfect stay.",
+    siteName: "Lebanon Rental",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
