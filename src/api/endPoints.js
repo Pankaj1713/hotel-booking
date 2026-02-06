@@ -21,5 +21,9 @@ export const APIS = {
   UPDATE_PROPERTY_STATUS: "/app/makeActiveAndInactiveProperty",
   HOME_DATA: "/app/userHomeScreen",
   LIKE_SHORT: "/app/likeShort",
+  UNLIKE_SHORT: "/app/removeFromLikeShort",
+  SAVE_SHORT: "/app/saveShort",
+  UNSAVE_SHORT: "/app/removeFromSave",
+  SAVED_SHORTS: "/app/getSaveShorts",
   GET_PROPERTY_BY_ID: "/app/propertyDetail",
 };

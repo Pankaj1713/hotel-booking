@@ -7,14 +7,15 @@ import {
   ChevronUp,
   ChevronDown,
   Play,
-  Heart,
-  MessageCircle,
   Bookmark,
   Share2,
+  ThumbsUp,
+  Eye,
 } from "lucide-react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
+import { useSelector } from "react-redux";
 
 interface Short {
   id: string;
@@ -24,14 +25,14 @@ interface Short {
   location: string;
   authorImage: string;
   likes: number | string;
-  comments: number | string;
-  isLiked?: boolean; // Optional: if your backend sends user status
+  viewsCount: number | string;
+  isLiked?: boolean;
 }
+const HEADER_HEIGHT = "80px";
 
 export default function ShortsFeed({ data }: { data: any[] }) {
   const [activeIndex, setActiveIndex] = useState(0);
   const shortRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const HEADER_HEIGHT = "80px";
 
   const searchParams = useSearchParams();
   const router = useRouter();
@@ -49,8 +50,9 @@ export default function ShortsFeed({ data }: { data: any[] }) {
       location: item.propertyId?.address?.city || "Unknown Location",
       authorImage: "https://i.pravatar.cc/150?img=3",
       likes: item.likeCount || 0,
-      comments: item.viewsCount || 0,
+      viewsCount: item.viewsCount || 0,
       isLiked: item.isLike || false,
+      isSaved: item.isSave || false,
     }));
   }, [data]);
 
@@ -164,26 +166,48 @@ function ShortItem({
   const [progress, setProgress] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
 
-  // Like Logic State
   const [isLiked, setIsLiked] = useState(!!short.isLiked);
   const [likeCount, setLikeCount] = useState(Number(short.likes) || 0);
+  const [isSaved, setIsSaved] = useState(!!short.isSaved);
+  const token = useSelector((state: any) => state.auth.token);
 
-  // Optimistic Like Handler
   const handleLike = async () => {
     const previousLikedState = isLiked;
     const previousLikeCount = likeCount;
 
-    // 1. Optimistic UI Update
     setIsLiked(!previousLikedState);
     setLikeCount((prev) => (previousLikedState ? prev - 1 : prev + 1));
 
     try {
-      const response = await putAPI(APIS.LIKE_SHORT, { id: short.id });
+      const apiEndpoint = previousLikedState
+        ? APIS.UNLIKE_SHORT
+        : APIS.LIKE_SHORT;
+
+      await putAPI(apiEndpoint, { id: short.id });
     } catch (error) {
-      console.error("Like action failed:", error);
-      // 3. Revert on failure
+      console.error("Like/Unlike action failed:", error);
       setIsLiked(previousLikedState);
       setLikeCount(previousLikeCount);
+    }
+  };
+
+  const handleSave = async () => {
+    const previousSavedState = isSaved;
+
+    // 1. Optimistic update
+    setIsSaved(!previousSavedState);
+
+    try {
+      const apiEndpoint = previousSavedState
+        ? APIS.UNSAVE_SHORT
+        : APIS.SAVE_SHORT;
+
+      await putAPI(apiEndpoint, { id: short.id });
+    } catch (error) {
+      console.error("Save/Unsave action failed:", error);
+
+      // 2. Rollback on failure
+      setIsSaved(previousSavedState);
     }
   };
 
@@ -287,7 +311,7 @@ function ShortItem({
         {/* PLAY ICON */}
         {!isPlaying && !isLoading && inView && (
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none z-10 bg-black/10">
-            <div className="w-16 h-16 rounded-full bg-black/40 flex items-center justify-center backdrop-blur-sm">
+            <div className="w-16 h-16 rounded-full flex items-center justify-center">
               <Play className="text-white fill-white translate-x-1" size={32} />
             </div>
           </div>
@@ -335,27 +359,43 @@ function ShortItem({
 
         {/* ACTION BUTTONS */}
         <div className="absolute right-4 bottom-24 z-20 flex flex-col gap-5">
+          {token && (
+            <ActionButton
+              icon={
+                <ThumbsUp
+                  size={26}
+                  className={
+                    isLiked ? "fill-blue-500 text-blue-500" : "text-white"
+                  }
+                />
+              }
+              label={`${likeCount}`}
+              onClick={handleLike}
+              isActive={isLiked}
+            />
+          )}
+
           <ActionButton
-            icon={
-              <Heart
-                size={26}
-                className={isLiked ? "fill-red-600 text-red-600" : "text-white"}
-              />
-            }
-            label={`${likeCount}`}
-            onClick={handleLike}
-            isActive={isLiked}
+            icon={<Eye size={26} className="text-white" />}
+            label={`${short.viewsCount}`}
+            onClick={() => console.log("Open viewsCount")}
           />
-          <ActionButton
-            icon={<MessageCircle size={26} className="text-white" />}
-            label={`${short.comments}`}
-            onClick={() => console.log("Open comments")}
-          />
-          <ActionButton
-            icon={<Bookmark size={26} className="text-white" />}
-            label="Save"
-            onClick={() => console.log("Save")}
-          />
+          {token && (
+            <ActionButton
+              icon={
+                <Bookmark
+                  size={26}
+                  className={
+                    isSaved ? "fill-yellow-400 text-yellow-400" : "text-white"
+                  }
+                />
+              }
+              label={isSaved ? "Saved" : "Save"}
+              onClick={handleSave}
+              isActive={isSaved}
+            />
+          )}
+
           <ActionButton
             icon={<Share2 size={26} className="text-white" />}
             label="Share"

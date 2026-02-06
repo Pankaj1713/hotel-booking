@@ -1,10 +1,14 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
-import { useTransition } from "react";
+import { useState } from "react";
 import { MdHomeWork } from "react-icons/md";
-import { useRouter } from "next/navigation";
 import Pagination from "@/components/ui/Pagination/Pagination";
+import { APIS } from "@/api/endPoints";
+import { getCookie } from "cookies-next"; // Install this: npm i cookies-next
+
+const BASE_URL = process.env.NEXT_PUBLIC_API_URL!;
 
 interface ListingItem {
   _id: string;
@@ -18,72 +22,94 @@ interface ListingItem {
 
 interface MyListingProps {
   initialListings: ListingItem[];
-  activeStatus: string;
-  currentPage: number;
-  totalPages: number;
+  initialTotal: number;
   limit: number;
 }
 
+const TAB_MAPPING: Record<string, string> = {
+  all: "all",
+  active: "active",
+  inactive: "inActive",
+  drafts: "draft",
+};
+
 const MyListing = ({
   initialListings,
-  activeStatus,
-  currentPage,
-  totalPages,
+  initialTotal,
   limit,
 }: MyListingProps) => {
-  const router = useRouter();
-  const [isPending, startTransition] = useTransition();
+  // --- Local State (No URL Routing) ---
+  const [listings, setListings] = useState<ListingItem[]>(initialListings);
+  const [activeTab, setActiveTab] = useState("all");
+  const [currentPage, setCurrentPage] = useState(0);
+  const [totalItems, setTotalItems] = useState(initialTotal);
+  const [isLoading, setIsLoading] = useState(false);
 
-  const filterMap: Record<string, string | null> = {
-    all: "",
-    active: "accepted",
-    inactive: "inactive",
-    drafts: "draft",
-  };
+  const totalPages = Math.ceil(totalItems / limit);
 
-  const tabFromStatus = (filter: string) => {
-    const s = filter?.toLowerCase();
-    if (s === "accepted") return "active";
-    if (s === "inactive") return "inactive";
-    if (s === "draft" || s === "pending") return "drafts";
-    return "all";
-  };
+  // --- Client-Side API Call ---
+  const fetchData = async (tabKey: string, page: number) => {
+    setIsLoading(true);
+    try {
+      const token = getCookie("userToken"); // Get token from browser cookie
 
-  const activeTab = tabFromStatus(activeStatus);
+      const apiFilter = TAB_MAPPING[tabKey];
+      const params = new URLSearchParams();
 
-  const handleTabChange = (tab: string) => {
-    const filter = filterMap[tab];
-    const params = new URLSearchParams();
+      params.append("page", String(page));
+      params.append("limit", String(limit));
 
-    if (filter) params.set("filter", filter);
-    params.set("page", "0");
-    params.set("limit", String(limit));
+      // Only append filter if it's not 'all'
+      if (apiFilter && apiFilter !== "all") {
+        params.append("filter", apiFilter);
+      }
 
-    startTransition(() => {
-      router.push(`/dashboard/my-listing?${params.toString()}`);
-    });
-  };
+      const res = await fetch(
+        `${BASE_URL}${APIS.GET_MY_LISTING}?${params.toString()}`,
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
-  const handlePageChange = (page: number) => {
-    const params = new URLSearchParams();
+      const data = await res.json();
 
-    // Maintain current filter
-    const filterValue = filterMap[activeTab];
-    if (filterValue) {
-      params.set("filter", filterValue);
+      if (data?.data) {
+        setListings(data.data.activities || []);
+        setTotalItems(data.data.total || 0);
+
+        // Update local state to reflect change
+        setActiveTab(tabKey);
+        setCurrentPage(page);
+      }
+    } catch (error) {
+      console.error("Client Fetch Error:", error);
+    } finally {
+      setIsLoading(false);
     }
+  };
 
-    params.set("page", String(page));
-    params.set("limit", String(limit));
+  // --- Handlers ---
+  const handleTabChange = (tabKey: string) => {
+    // Switch tab -> Reset to Page 0 -> Fetch
+    fetchData(tabKey, 0);
+  };
 
-    startTransition(() => {
-      router.push(`/dashboard/my-listing?${params.toString()}`);
-    });
+  const handlePageChange = (newPage: number) => {
+    // Change page -> Keep current tab -> Fetch
+    fetchData(activeTab, newPage);
   };
 
   return (
     <div
-      className={isPending ? "opacity-70 transition-opacity" : "opacity-100"}
+      className={
+        isLoading
+          ? "opacity-60 transition-opacity pointer-events-none"
+          : "opacity-100"
+      }
     >
       <div className="container mx-auto mt-6 mb-16 px-4">
         <h5 className="text-[24px] font-semibold mb-6">My Listing</h5>
@@ -91,23 +117,17 @@ const MyListing = ({
         {/* Tabs Header */}
         <div className="overflow-x-auto no-scrollbar border border-color rounded-full">
           <div className="flex justify-center min-w-[650px]">
-            {["all", "active", "inactive", "drafts"].map((tab) => (
+            {Object.keys(TAB_MAPPING).map((tab) => (
               <button
                 key={tab}
                 onClick={() => handleTabChange(tab)}
-                className={`px-6 py-3 font-medium flex-1 rounded-full transition-all ${
+                className={`px-6 py-3 font-medium flex-1 rounded-full transition-all capitalize ${
                   activeTab === tab
                     ? "text-white bg-[#073A56]"
                     : "text-gray-500 hover:text-gray-700"
                 }`}
               >
-                {tab === "all"
-                  ? "All"
-                  : tab === "active"
-                  ? "Active"
-                  : tab === "inactive"
-                  ? "In Active"
-                  : "Drafts"}
+                {tab === "inactive" ? "In Active" : tab}
               </button>
             ))}
           </div>
@@ -148,7 +168,7 @@ const MyListing = ({
                   </tr>
                 </thead>
                 <tbody>
-                  {initialListings.length === 0 ? (
+                  {listings.length === 0 ? (
                     <tr>
                       <td colSpan={10} className="py-20 text-center">
                         <div className="flex flex-col items-center">
@@ -163,11 +183,8 @@ const MyListing = ({
                       </td>
                     </tr>
                   ) : (
-                    initialListings.map((item, index) => {
-                      const displayStatus =
-                        item.adminStatus === "Pending"
-                          ? "Draft"
-                          : item.adminStatus;
+                    listings.map((item, index) => {
+                      const displayStatus = item.adminStatus;
                       return (
                         <tr
                           key={item._id}
@@ -175,7 +192,12 @@ const MyListing = ({
                         >
                           <td className="w-[30px]"></td>
                           <td className="text-sm py-3">
-                            {String(index + 1).padStart(2, "0")}.
+                            {/* Calculate index based on current page state */}
+                            {String(currentPage * limit + index + 1).padStart(
+                              2,
+                              "0"
+                            )}
+                            .
                           </td>
                           <td className="text-sm py-3">
                             <div className="flex items-center gap-1.5">
@@ -209,7 +231,8 @@ const MyListing = ({
                               className={`text-xs inline-flex py-1 px-4 rounded-full font-medium ${
                                 displayStatus === "Accepted"
                                   ? "text-[#038136] bg-[#CDE6D7]"
-                                  : displayStatus === "Draft"
+                                  : displayStatus === "Draft" ||
+                                    displayStatus === "Pending"
                                   ? "text-[#FFB743] bg-[#FFF1D9]"
                                   : "text-[#D60012] bg-[#F7CCD0]"
                               }`}

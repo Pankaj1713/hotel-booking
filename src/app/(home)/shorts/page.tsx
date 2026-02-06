@@ -30,13 +30,11 @@ async function serverGetAPI(
 }
 
 export default async function HomePage() {
-  // ✅ Pass page & limit here
   const response = await serverGetAPI(APIS.USER_SHORTS, {
     page: 0,
     limit: 10,
   });
 
-  // Extract the inner data array: response.data.data
   const shortsData = response?.data?.data || [];
 
   return <Shorts data={shortsData} />;

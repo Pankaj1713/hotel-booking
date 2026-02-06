@@ -2,7 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const SavedIndividual = () => {
+const SavedProperties = () => {
   return (
     <div>
       <div className="container mx-auto">
@@ -528,4 +528,4 @@ const SavedIndividual = () => {
   );
 };
 
-export default SavedIndividual;
+export default SavedProperties;
