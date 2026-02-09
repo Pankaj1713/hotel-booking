@@ -11,11 +11,27 @@ import {
   Share2,
   ThumbsUp,
   Eye,
+  User, // Import User icon for fallback
 } from "lucide-react";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
 import { putAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 import { useSelector } from "react-redux";
+
+// --- Types ---
+interface ShortUser {
+  _id: string;
+  name: string;
+  image?: string; // Optional because it might be null/undefined
+  email?: string;
+}
+
+interface ShortProperty {
+  title: string;
+  address?: {
+    city: string;
+  };
+}
 
 interface Short {
   id: string;
@@ -23,12 +39,15 @@ interface Short {
   videoUrl: string;
   title: string;
   location: string;
-  authorImage: string;
+  authorImage?: string;
   likes: number | string;
   viewsCount: number | string;
   isLiked?: boolean;
   isSaved?: boolean;
+  user?: ShortUser;
+  propertyId?: ShortProperty;
 }
+
 const HEADER_HEIGHT = "80px";
 
 export default function ShortsFeed({ data }: { data: any[] }) {
@@ -38,6 +57,7 @@ export default function ShortsFeed({ data }: { data: any[] }) {
   const shortRefs = useRef<(HTMLDivElement | null)[]>([]);
   const initialLoadDone = useRef(false);
 
+  // 1. Map Data to Interface
   const shorts: Short[] = useMemo(() => {
     if (!data) return [];
     return data.map((item) => ({
@@ -46,14 +66,17 @@ export default function ShortsFeed({ data }: { data: any[] }) {
       imageUrl: item.thumbnail || "/placeholder-shorts.jpg",
       title: item.propertyId?.title || "Untitled Property",
       location: item.propertyId?.address?.city || "Unknown Location",
-      authorImage: "https://i.pravatar.cc/150?img=3",
+      authorImage: item?.user?.image,
       likes: item.likeCount || 0,
       viewsCount: item.viewsCount || 0,
       isLiked: item.isLike || false,
       isSaved: item.isSave || false,
+      user: item?.user,
+      propertyId: item?.propertyId,
     }));
   }, [data]);
 
+  // 2. Determine Initial Index
   const initialIndex = useMemo(() => {
     const paramId = searchParams.get("shortId");
     if (!paramId || shorts.length === 0) return 0;
@@ -62,7 +85,6 @@ export default function ShortsFeed({ data }: { data: any[] }) {
   }, [shorts, searchParams]);
 
   const [activeIndex, setActiveIndex] = useState(initialIndex);
-
   const [isReady, setIsReady] = useState(initialIndex === 0);
 
   const scrollToShort = (index: number) => {
@@ -79,14 +101,12 @@ export default function ShortsFeed({ data }: { data: any[] }) {
 
     if (initialIndex > 0) {
       shortRefs.current[initialIndex]?.scrollIntoView({ block: "start" });
-
       setTimeout(() => {
         setIsReady(true);
       }, 300);
     } else {
       setIsReady(true);
     }
-
     initialLoadDone.current = true;
   }, [shorts, initialIndex]);
 
@@ -159,6 +179,16 @@ export default function ShortsFeed({ data }: { data: any[] }) {
   );
 }
 
+// --- Short Item Props Interface ---
+interface ShortItemProps {
+  short: Short;
+  index: number;
+  setActiveIndex: (index: number) => void;
+  shortRefs: React.MutableRefObject<(HTMLDivElement | null)[]>;
+  headerHeight: string;
+  isReady: boolean;
+}
+
 function ShortItem({
   short,
   index,
@@ -166,7 +196,7 @@ function ShortItem({
   shortRefs,
   headerHeight,
   isReady,
-}: any) {
+}: ShortItemProps) {
   const { ref, inView } = useInView({ threshold: 0.5 });
   const videoRef = useRef<HTMLVideoElement | null>(null);
 
@@ -180,6 +210,14 @@ function ShortItem({
   const [isSaved, setIsSaved] = useState(!!short.isSaved);
 
   const token = useSelector((state: any) => state.auth?.token);
+
+  // --- Avatar Logic ---
+  const userImage = short.authorImage || short.user?.image;
+  // Fallback: Use User Name or Property Title for the initial
+  const userNameForInitial = short.user?.name || short.propertyId?.title;
+  const initial = userNameForInitial
+    ? userNameForInitial.charAt(0).toUpperCase()
+    : null;
 
   const handleLike = async () => {
     const previousLikedState = isLiked;
@@ -340,14 +378,26 @@ function ShortItem({
         {/* INFO OVERLAY */}
         <div className="absolute bottom-10 left-4 z-10 text-white pointer-events-none w-[70%]">
           <div className="flex items-center gap-3">
-            <div className="relative w-11 h-11">
-              <Image
-                src={short.authorImage}
-                alt={short.location}
-                fill
-                className="rounded-full border border-white object-cover pointer-events-auto"
-              />
+            {/* --- Updated Avatar Logic --- */}
+            <div className="relative w-11 h-11 shrink-0">
+              {userImage ? (
+                <Image
+                  src={userImage}
+                  alt={short.location}
+                  fill
+                  className="rounded-full border border-white object-cover pointer-events-auto"
+                />
+              ) : (
+                <div className="w-full h-full rounded-full bg-[#073A56] border border-white/20 flex items-center justify-center text-white pointer-events-auto">
+                  {initial ? (
+                    <span className="text-sm font-bold">{initial}</span>
+                  ) : (
+                    <User size={20} />
+                  )}
+                </div>
+              )}
             </div>
+
             <div className="flex flex-col gap-0.5 shadow-black drop-shadow-md">
               <div className="font-bold text-sm line-clamp-1">
                 {short.title}
@@ -442,7 +492,13 @@ const ActionButton = ({
   </button>
 );
 
-const NavButton = ({ onClick, disabled, icon }: any) => (
+interface NavButtonProps {
+  onClick: () => void;
+  disabled: boolean;
+  icon: React.ReactNode;
+}
+
+const NavButton = ({ onClick, disabled, icon }: NavButtonProps) => (
   <button
     onClick={onClick}
     disabled={disabled}

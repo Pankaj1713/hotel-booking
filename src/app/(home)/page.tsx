@@ -26,8 +26,14 @@ async function serverGetAPI(
 
 export default async function HomePage() {
   const response = await serverGetAPI(APIS.HOME_DATA);
+  const res = await serverGetAPI(APIS.USER_SHORTS, {
+    page: 0,
+    limit: 10,
+  });
+
+  const shortsData = res?.data?.data;
 
   const homeData = response?.data;
 
-  return <Home data={homeData} />;
+  return <Home data={homeData} shortsData={shortsData} />;
 }

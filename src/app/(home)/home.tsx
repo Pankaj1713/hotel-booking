@@ -1,5 +1,5 @@
 "use client";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import HeroSection from "@/components/home/HeroBanner";
 import ExploreSection from "@/components/home/Explore";
 import TrendingSection from "@/components/home/Trending";
@@ -10,8 +10,19 @@ import TrustSection from "@/components/home/Trust";
 import DownloadAppsSection from "@/components/home/DownloadApps";
 import ReviewsSection from "@/components/home/Reviews";
 import FaqSection from "@/components/home/Faq";
+import { useDispatch } from "react-redux";
+import { AppDispatch } from "@/store/store";
+import { setShorts } from "@/store/slices/shortsSlice";
 
-export default function Home({ data }: any) {
+export default function Home({ data, shortsData }: any) {
+  const dispatch = useDispatch<AppDispatch>();
+
+  useEffect(() => {
+    if (shortsData && shortsData.length > 0) {
+      dispatch(setShorts(shortsData));
+    }
+  }, [shortsData, dispatch]);
+
   const exploreStays = useMemo(() => {
     const list = data?.properties || [];
 

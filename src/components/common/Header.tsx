@@ -20,8 +20,6 @@ const Header = () => {
   const router = useRouter();
   const userData = useSelector((state: any) => state.auth);
 
-  console.log({ userData });
-
   const toggleModal = () => setOpenModal((prev) => !prev);
 
   // Close dropdown on outside click

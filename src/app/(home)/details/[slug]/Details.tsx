@@ -14,10 +14,9 @@ import FlagModal from "@/components/modal/flag";
 import Calendar from "@/components/ui/Calendar";
 import CounterRow from "@/components/ui/CounterRow";
 import Button from "@/components/ui/Button";
-import { pluralize } from "@/utils/utils";
+import { pluralize, useActiveSection, useOutsideClick } from "@/utils/utils";
 import { Popover } from "@/components/ui/Popover";
 
-// --- Types ---
 export interface PropertyData {
   _id: string;
   title: string;
@@ -83,72 +82,6 @@ type Guests = {
   adults: number;
   children: number;
 };
-
-/* -------------------- Hooks -------------------- */
-
-function useActiveSection(
-  sectionIds: readonly string[],
-  offset = 120
-): [string, (id: string) => void] {
-  const [active, setActive] = useState<string>(sectionIds[0] || "");
-  const lastScrollY = useRef<number>(0);
-  const rafId = useRef<number | null>(null);
-
-  useEffect(() => {
-    const onScroll = () => {
-      if (rafId.current != null) return;
-
-      rafId.current = window.requestAnimationFrame(() => {
-        rafId.current = null;
-        if (window.scrollY === lastScrollY.current) return;
-        lastScrollY.current = window.scrollY;
-
-        let current = "";
-        for (const section of sectionIds) {
-          const el = document.getElementById(section);
-          if (!el) continue;
-          const top = el.getBoundingClientRect().top;
-          if (top <= offset) current = section;
-        }
-        if (current && current !== active) setActive(current);
-      });
-    };
-
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (rafId.current != null) window.cancelAnimationFrame(rafId.current);
-    };
-  }, [active, sectionIds, offset]);
-
-  const scrollToSection = useCallback((id: string) => {
-    const element = document.getElementById(id);
-    if (!element) return;
-    const offsetPx = -100;
-    const y = element.getBoundingClientRect().top + window.scrollY + offsetPx;
-    window.scrollTo({ top: y, behavior: "smooth" });
-  }, []);
-
-  return [active, scrollToSection];
-}
-
-function useOutsideClick(
-  refs: React.RefObject<HTMLElement | null>[],
-  handler: (e: MouseEvent) => void,
-  deps: React.DependencyList = []
-) {
-  useEffect(() => {
-    const onMouseDown = (e: MouseEvent) => {
-      const target = e.target as Node;
-      const inside = refs.some((r) => r.current && r.current.contains(target));
-      if (!inside) handler(e);
-    };
-    document.addEventListener("mousedown", onMouseDown);
-    return () => document.removeEventListener("mousedown", onMouseDown);
-  }, deps);
-}
-
-/* -------------------- Sub Components -------------------- */
 
 const Icon: React.FC<{
   src: string;
