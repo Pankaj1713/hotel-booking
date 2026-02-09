@@ -65,12 +65,12 @@ export async function generateMetadata(
     };
   }
 
+  // --- MAPPING DATA ---
   const title = short?.propertyId?.title || "Property Short";
-
   const description =
     short?.propertyId?.description || "Discover this amazing property.";
-
   const mainImage = short.thumbnail || "/default-og-image.jpg";
+  const videoUrl = short.link; // The MP4 link from your API
 
   return {
     title: `${title} | Lebanon Rental`,
@@ -83,16 +83,29 @@ export async function generateMetadata(
       images: [
         {
           url: mainImage,
-          width: 1200,
-          height: 630,
+          width: 720, // Shorts are usually vertical, these dims help
+          height: 1280,
           alt: title,
         },
         ...previousImages,
       ],
-      type: "website",
+      // ✅ CHANGE 1: Set type to video
+      type: "video.other",
+      // ✅ CHANGE 2: Add video array for inline playback
+      videos: [
+        {
+          url: videoUrl,
+          secureUrl: videoUrl,
+          type: "video/mp4",
+          width: 720, // Vertical resolution for Shorts
+          height: 1280,
+        },
+      ],
     },
 
-    // Twitter / X
+    // Twitter Card
+    // Note: Twitter "player" cards are complex and require approval.
+    // "summary_large_image" is safer and ensures a big clickable thumbnail.
     twitter: {
       card: "summary_large_image",
       title: title,
