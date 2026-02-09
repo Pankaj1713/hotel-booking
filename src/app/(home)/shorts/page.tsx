@@ -10,13 +10,11 @@ type Props = {
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
 
+// Reuse your serverGetAPI helper
 async function serverGetAPI(
   endpoint: string,
   params?: Record<string, string | number>
 ) {
-  const cookieStore = await cookies();
-  const token = cookieStore.get("userToken")?.value;
-
   const query = params
     ? `?${new URLSearchParams(
         Object.entries(params).map(([k, v]) => [k, String(v)])
@@ -26,7 +24,6 @@ async function serverGetAPI(
   try {
     const res = await fetch(`${BASE_URL}${endpoint}${query}`, {
       headers: {
-        ...(token && { Authorization: `Bearer ${token}` }),
         "Content-Type": "application/json",
       },
       next: { revalidate: 60 },
@@ -47,47 +44,49 @@ export async function generateMetadata(
   const query = await searchParams;
   const shortId = query.shortId as string;
 
-  const defaultTitle = "Explore Property Shorts | Lebanon Rental";
-  const defaultDesc =
-    "Browse the best properties in Lebanon through our immersive video shorts.";
-  const defaultImage = "/default-og-image.jpg";
-  const previousImages = (await parent).openGraph?.images || [];
-
+  // 1. Fetch data if shortId exists
+  let short = null;
   if (shortId) {
-    const response = await serverGetAPI(`${APIS.USER_SHORTS}/${shortId}`);
-    const short = response?.data;
-
-    if (short) {
-      const title = short.propertyId?.title || short.title || "Property Short";
-      const description = short.description || defaultDesc;
-      const image = short.thumbnail || short.imageUrl || defaultImage;
-
-      return {
-        title: `${title} | Lebanon Rental`,
-        description: description,
-        openGraph: {
-          title: title,
-          description: description,
-          images: [image, ...previousImages],
-          type: "video.other",
-        },
-        twitter: {
-          card: "summary_large_image",
-          title: title,
-          description: description,
-          images: [image],
-        },
-      };
-    }
+    const response = await serverGetAPI(APIS.GET_SHORT_DETAILS, {
+      id: shortId,
+    });
+    short = response?.data;
   }
 
+  const previousImages = (await parent).openGraph?.images || [];
+
+  if (!short) {
+    return {
+      title: "Explore Property Shorts | Lebanon Rental",
+      description:
+        "Browse the best properties in Lebanon through our immersive video shorts.",
+      openGraph: {
+        images: ["/default-og-image.jpg", ...previousImages],
+      },
+    };
+  }
+
+  // 3. Extract Data (following your pattern)
+  const title = short.propertyId?.title || short.title || "Property Short";
+  const description = short.description || "Discover this amazing property.";
+  const mainImage =
+    short.thumbnail || short.imageUrl || "/default-og-image.jpg";
+
+  // 4. Return Metadata (Includes Large Card support)
   return {
-    title: defaultTitle,
-    description: defaultDesc,
+    title: `${title} | Lebanon Rental`,
+    description: description,
     openGraph: {
-      title: defaultTitle,
-      description: defaultDesc,
-      images: [defaultImage, ...previousImages],
+      title: title,
+      description: description,
+      images: [mainImage, ...previousImages],
+      type: "website", // Use 'website' to ensure large image card instead of video player
+    },
+    twitter: {
+      card: "summary_large_image", // Forces large image on Twitter/X
+      title: title,
+      description: description,
+      images: [mainImage],
     },
   };
 }

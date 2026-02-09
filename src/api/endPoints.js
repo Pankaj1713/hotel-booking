@@ -18,6 +18,7 @@ export const APIS = {
   SET_OVERRIDE_PRICE: "/app/setOverridePrice",
   DASHBOARD: "/app/dashboard",
   USER_SHORTS: "/app/getShorts",
+  GET_SHORT_DETAILS: "/app/getShortDetail",
   UPDATE_PROPERTY_STATUS: "/app/makeActiveAndInactiveProperty",
   HOME_DATA: "/app/userHomeScreen",
   LIKE_SHORT: "/app/likeShort",
