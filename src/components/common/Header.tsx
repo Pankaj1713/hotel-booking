@@ -6,7 +6,6 @@ import LoginSignupModal from "../modal/LoginSignup";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "@/store/slices/authSlice";
 import { useRouter } from "next/navigation";
-import { RootState } from "@/store/store";
 import { deleteCookie } from "cookies-next";
 
 const Header = () => {
@@ -19,7 +18,9 @@ const Header = () => {
 
   const dispatch = useDispatch();
   const router = useRouter();
-  const token = useSelector((state: RootState) => state.auth.token);
+  const userData = useSelector((state: any) => state.auth);
+
+  console.log({ userData });
 
   const toggleModal = () => setOpenModal((prev) => !prev);
 
@@ -132,7 +133,7 @@ const Header = () => {
                         : "opacity-0 scale-95 pointer-events-none"
                     }`}
                 >
-                  {token ? (
+                  {userData?.token ? (
                     <Link
                       href="/profile"
                       className="block w-full pb-3 mb-2 text-base border-b border-gray-100 font-medium"
@@ -147,6 +148,16 @@ const Header = () => {
                       Login/Sign Up
                     </button>
                   )}
+
+                  {userData?.user?.isHost && (
+                    <Link
+                      href="/dashboard"
+                      className="block py-2 text-base font-medium transition-transform"
+                    >
+                      Dashboard
+                    </Link>
+                  )}
+
                   <Link
                     href="/inbox"
                     className="block py-2 text-base font-medium transition-transform"
@@ -165,14 +176,16 @@ const Header = () => {
                   >
                     My Bookings
                   </Link>
-                  <Link
-                    href="/saved"
-                    className="block py-2 text-base font-medium transition-transform"
-                  >
-                    Saved
-                  </Link>
+                  {userData?.token && (
+                    <Link
+                      href="/saved"
+                      className="block py-2 text-base font-medium transition-transform"
+                    >
+                      Saved
+                    </Link>
+                  )}
 
-                  {token && (
+                  {userData?.token && (
                     <button
                       onClick={handleLogout}
                       className="block w-full text-left pt-3 mt-2 text-sm border-t border-gray-100 text-red-500 font-medium"
@@ -272,7 +285,7 @@ const Header = () => {
                   accountMenuOpen ? "max-h-80 mt-3" : "max-h-0 overflow-hidden"
                 }`}
               >
-                {token ? (
+                {userData?.token ? (
                   <Link href="/profile" className="py-1">
                     My Account
                   </Link>
@@ -287,7 +300,7 @@ const Header = () => {
                 <Link href="/dashboard/my-bookings" className="py-1">
                   My Bookings
                 </Link>
-                {token && (
+                {userData?.token && (
                   <button
                     onClick={handleLogout}
                     className="text-left text-red-500 font-bold py-2 border-t border-gray-100 mt-2"
