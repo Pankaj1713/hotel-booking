@@ -14,7 +14,7 @@ import { useDispatch } from "react-redux";
 import { AppDispatch } from "@/store/store";
 import { setShorts } from "@/store/slices/shortsSlice";
 
-export default function Home({ data, shortsData }: any) {
+export default function Home({ data, shortsData, trendingDest }: any) {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
@@ -30,7 +30,6 @@ export default function Home({ data, shortsData }: any) {
       const rawImage = item?.photos?.[0]?.url;
       const validImage =
         rawImage && !rawImage.includes("example.com") ? rawImage : "";
-
       return {
         id: item._id || index,
         title: item?.title,
@@ -48,15 +47,13 @@ export default function Home({ data, shortsData }: any) {
   }, [data]);
 
   const trendingListings = useMemo(() => {
-    const list = data?.trendingDesignations || [];
-
-    return list.map((item: any, index: number) => {
+    return trendingDest.map((item: any, index: number) => {
       const rawImage = item?.image;
       const validImage =
-        rawImage && !rawImage.includes("example.com") ? rawImage : "";
-
+        rawImage && !rawImage.includes("example.com")
+          ? rawImage
+          : "/product.png";
       return {
-        id: item._id || index,
         title: item?.name,
         image: validImage,
       };

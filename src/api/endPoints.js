@@ -27,4 +27,6 @@ export const APIS = {
   UNSAVE_SHORT: "/app/removeFromSave",
   SAVED_SHORTS: "/app/getSaveShorts",
   GET_PROPERTY_BY_ID: "/app/propertyDetail",
+  GET_TRENDING_DESTINATIONS: "/app/getTrendingDesignations",
+  HOME_SEARCH: "/app/homeScreen",
 };

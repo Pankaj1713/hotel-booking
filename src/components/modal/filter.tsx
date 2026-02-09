@@ -1,3 +1,5 @@
+"use client";
+
 import { useState } from "react";
 import Image from "next/image";
 import {
@@ -7,17 +9,34 @@ import {
   HISTOGRAM_DATA,
 } from "@/utils/constants";
 
-const Filter = () => {
+interface FilterModalProps {
+  onApply?: (filters: any) => void;
+  onClose?: () => void;
+}
+
+const Filter = ({ onApply, onClose }: FilterModalProps) => {
+  // --- 1. STATE MANAGEMENT ---
   const [type, setType] = useState("any");
   const [min, setMin] = useState(MIN_PRICE);
   const [max, setMax] = useState(MAX_PRICE);
 
   // Rooms & Beds state
-  const [bedrooms, setBedrooms] = useState(1);
-  const [beds, setBeds] = useState(1);
-  const [bathrooms, setBathrooms] = useState(1);
+  const [bedrooms, setBedrooms] = useState(0); // 0 = Any
+  const [beds, setBeds] = useState(0);
+  const [bathrooms, setBathrooms] = useState(0);
 
-  // Handlers for price range sliders and inputs
+  // Amenities State
+  const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
+
+  // Features State
+  const [isInstantBook, setIsInstantBook] = useState(false);
+  const [isSelfCheckIn, setIsSelfCheckIn] = useState(false);
+  const [isFreeCancellation, setIsFreeCancellation] = useState(false);
+  const [isAllowPets, setIsAllowPets] = useState(false);
+
+  // --- 2. HANDLERS ---
+
+  // Price
   const handleSliderChange = (
     setter: React.Dispatch<React.SetStateAction<number>>,
     value: number | string,
@@ -41,12 +60,12 @@ const Filter = () => {
     handleSliderChange(setter, val, otherBound, isMin);
   };
 
-  // Counter handlers for Rooms & Beds
+  // Rooms & Beds
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
     value: number
   ) => {
-    if (value > 1) setter(value - 1);
+    if (value > 0) setter(value - 1);
   };
 
   const increment = (
@@ -56,11 +75,67 @@ const Filter = () => {
     setter(value + 1);
   };
 
+  // Toggle Amenities (Kitchen, Wifi, etc.)
+  const toggleAmenity = (amenityKey: string) => {
+    setSelectedAmenities((prev) =>
+      prev.includes(amenityKey)
+        ? prev.filter((a) => a !== amenityKey)
+        : [...prev, amenityKey]
+    );
+  };
+
+  // --- 3. ACTIONS ---
+
+  const handleApply = () => {
+    if (onApply) {
+      // 1. Map Place Type to specific labels
+      let formattedType = "Any Type"; // Default
+      if (type === "home") formattedType = "Entire Home";
+      else if (type === "room") formattedType = "Room";
+      else if (type === "any") formattedType = "Any Type";
+
+      const filters = {
+        // Map to: [Any Type, Entire Home, Room]
+        placeType: formattedType,
+        minPrice: min,
+        maxPrice: max,
+        bedrooms: bedrooms > 0 ? bedrooms : 0,
+        beds: beds > 0 ? beds : 0,
+        bathrooms: bathrooms > 0 ? bathrooms : 0,
+
+        // 2. Send Amenities as Array of Strings directly
+        amenities: selectedAmenities,
+
+        // Booleans
+        isAllowPets,
+        isInstantBook,
+        isSelfCheckIn,
+        isFreeCancellation,
+      };
+      onApply(filters);
+    }
+    if (onClose) onClose();
+  };
+
+  const handleClear = () => {
+    setType("any");
+    setMin(MIN_PRICE);
+    setMax(MAX_PRICE);
+    setBedrooms(0);
+    setBeds(0);
+    setBathrooms(0);
+    setSelectedAmenities([]);
+    setIsAllowPets(false);
+    setIsInstantBook(false);
+    setIsSelfCheckIn(false);
+    setIsFreeCancellation(false);
+  };
+
   const minPos = ((min - MIN_PRICE) / (MAX_PRICE - MIN_PRICE)) * 100;
   const maxPos = ((max - MIN_PRICE) / (MAX_PRICE - MIN_PRICE)) * 100;
 
   return (
-    <div>
+    <div className="flex flex-col h-full relative">
       <div className="h-[90vh] overflow-auto pb-44 pr-[30px] mr-[-30px]">
         {/* Type of place */}
         <div>
@@ -279,11 +354,22 @@ const Filter = () => {
             Amenities
           </label>
           <div className="flex flex-wrap gap-3.5">
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+            {/* Kitchen */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={selectedAmenities.includes("kitchen")}
+                onChange={() => toggleAmenity("kitchen")}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      selectedAmenities.includes("kitchen")
+                        ? "opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/kitchen-black-icon.svg"
                       alt="Icon"
@@ -291,7 +377,13 @@ const Filter = () => {
                       height={17}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      selectedAmenities.includes("kitchen")
+                        ? "opacity-100"
+                        : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/kitchen-blue-icon.svg"
                       alt="Icon"
@@ -303,11 +395,23 @@ const Filter = () => {
                 Kitchen
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* Washing Machine */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={selectedAmenities.includes("washing_machine")}
+                onChange={() => toggleAmenity("washing_machine")}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      selectedAmenities.includes("washing_machine")
+                        ? "opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/machine-black-icon.svg"
                       alt="Icon"
@@ -315,7 +419,13 @@ const Filter = () => {
                       height={17}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      selectedAmenities.includes("washing_machine")
+                        ? "opacity-100"
+                        : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/machine-blue-icon.svg"
                       alt="Icon"
@@ -327,11 +437,23 @@ const Filter = () => {
                 Washing Machine
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* TV */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={selectedAmenities.includes("tv")}
+                onChange={() => toggleAmenity("tv")}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      selectedAmenities.includes("tv")
+                        ? "opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/tv-black-icon.svg"
                       alt="Icon"
@@ -339,7 +461,13 @@ const Filter = () => {
                       height={17}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      selectedAmenities.includes("tv")
+                        ? "opacity-100"
+                        : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/tv-blue-icon.svg"
                       alt="Icon"
@@ -351,11 +479,23 @@ const Filter = () => {
                 Television
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* Wifi */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={selectedAmenities.includes("wifi")}
+                onChange={() => toggleAmenity("wifi")}
+              />
               <span className="checkmark flex items-center gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      selectedAmenities.includes("wifi")
+                        ? "opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/wifi-black-icon.svg"
                       alt="Icon"
@@ -363,7 +503,13 @@ const Filter = () => {
                       height={14}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      selectedAmenities.includes("wifi")
+                        ? "opacity-100"
+                        : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/wifi-blue-icon.svg"
                       alt="Icon"
@@ -375,11 +521,23 @@ const Filter = () => {
                 Free Wireless Internet
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* Pool */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={selectedAmenities.includes("pool")}
+                onChange={() => toggleAmenity("pool")}
+              />
               <span className="checkmark flex items-center gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      selectedAmenities.includes("pool")
+                        ? "opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/pool-black-icon.svg"
                       alt="Icon"
@@ -387,7 +545,13 @@ const Filter = () => {
                       height={17}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      selectedAmenities.includes("pool")
+                        ? "opacity-100"
+                        : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/pool-blue-icon.svg"
                       alt="Icon"
@@ -400,11 +564,22 @@ const Filter = () => {
               </span>
             </label>
 
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+            {/* BBQ */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={selectedAmenities.includes("bbq")}
+                onChange={() => toggleAmenity("bbq")}
+              />
               <span className="checkmark flex items-center gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      selectedAmenities.includes("bbq")
+                        ? "opacity-0"
+                        : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/bbq-black-icon.svg"
                       alt="Icon"
@@ -412,7 +587,13 @@ const Filter = () => {
                       height={24}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      selectedAmenities.includes("bbq")
+                        ? "opacity-100"
+                        : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/bbq-blue-icon.svg"
                       alt="Icon"
@@ -443,16 +624,27 @@ const Filter = () => {
           </a>
         </div>
         <div className="border-t-1 border-color my-5"></div>
+
+        {/* More Features / Amenities 2 */}
         <div>
           <label className="text-base font-semibold mb-3 block">
             Amenities
           </label>
           <div className="flex flex-wrap gap-3.5">
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+            {/* Instant Book */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isInstantBook}
+                onChange={() => setIsInstantBook(!isInstantBook)}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      isInstantBook ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/instant-black-icon.svg"
                       alt="Icon"
@@ -460,7 +652,11 @@ const Filter = () => {
                       height={17}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      isInstantBook ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/instant-blue-icon.svg"
                       alt="Icon"
@@ -472,11 +668,21 @@ const Filter = () => {
                 Instant Book
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* Self Check-In */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isSelfCheckIn}
+                onChange={() => setIsSelfCheckIn(!isSelfCheckIn)}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      isSelfCheckIn ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/key-black-icon.svg"
                       alt="Icon"
@@ -484,7 +690,11 @@ const Filter = () => {
                       height={19}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      isSelfCheckIn ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/key-blue-icon.svg"
                       alt="Icon"
@@ -496,11 +706,21 @@ const Filter = () => {
                 Self Check-In
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* Free Cancellation */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isFreeCancellation}
+                onChange={() => setIsFreeCancellation(!isFreeCancellation)}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      isFreeCancellation ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/calender-black-icon.svg"
                       alt="Icon"
@@ -508,7 +728,11 @@ const Filter = () => {
                       height={20}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      isFreeCancellation ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/calender-blue-icon.svg"
                       alt="Icon"
@@ -520,11 +744,21 @@ const Filter = () => {
                 Free Cancellation
               </span>
             </label>
-            <label className="custom-check-bx">
-              <input type="checkbox"></input>
+
+            {/* Allow Pets */}
+            <label className="custom-check-bx cursor-pointer">
+              <input
+                type="checkbox"
+                checked={isAllowPets}
+                onChange={() => setIsAllowPets(!isAllowPets)}
+              />
               <span className="checkmark flex gap-2">
-                <i className="w-[20px] h-[20px] flex items-center justify-center">
-                  <span className="default-icon">
+                <i className="w-[20px] h-[20px] flex items-center justify-center relative">
+                  <span
+                    className={`default-icon absolute ${
+                      isAllowPets ? "opacity-0" : "opacity-100"
+                    }`}
+                  >
                     <Image
                       src="/foot-black-icon.svg"
                       alt="Icon"
@@ -532,7 +766,11 @@ const Filter = () => {
                       height={20}
                     />
                   </span>
-                  <span className="active-icon">
+                  <span
+                    className={`active-icon absolute ${
+                      isAllowPets ? "opacity-100" : "opacity-0"
+                    }`}
+                  >
                     <Image
                       src="/foot-blue-icon.svg"
                       alt="Icon"
@@ -549,15 +787,17 @@ const Filter = () => {
       </div>
       <div className="flex items-center justify-between mx-[-24px] px-6 sticky shadow-[0px_-8px_24px_0px_rgba(0,0,0,0.08)] bg-white bottom-0 h-[96px] z-10">
         <div>
-          <a
-            className="text-sm font-semibold underline flex gap-2 items-center hover:no-underline"
-            href="javascript://"
+          <button
+            className="text-sm font-semibold underline flex gap-2 items-center hover:no-underline text-gray-800"
+            onClick={handleClear}
           >
             Clear all Filter
-          </a>
+          </button>
         </div>
         <div>
-          <button className="primary-btn">Apply Filter</button>
+          <button onClick={handleApply} className="primary-btn">
+            Apply Filter
+          </button>
         </div>
       </div>
     </div>

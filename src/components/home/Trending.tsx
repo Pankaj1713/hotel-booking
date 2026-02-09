@@ -107,7 +107,7 @@ const HomeTrending = ({
             >
               <Image
                 className="rounded-[16px] w-full h-[197px] object-cover"
-                src={item?.image || "/product.png"}
+                src={item?.image}
                 alt={item?.title}
                 width={304}
                 height={197}

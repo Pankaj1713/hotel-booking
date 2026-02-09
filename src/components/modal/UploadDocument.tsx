@@ -10,6 +10,7 @@ import axios from "axios";
 import { setUser } from "@/store/slices/authSlice";
 import { useDispatch } from "react-redux";
 import { getCookie } from "cookies-next";
+import { BASE_URL } from "@/api/client";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -35,7 +36,6 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
   const [preview, setPreview] = useState("");
 
   const token = getCookie("userToken") as string | undefined;
-  const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
   const dispatch = useDispatch();
 
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {

@@ -1,40 +1,12 @@
 import { APIS } from "@/api/endPoints";
 import Shorts from "./shorts";
 import { Metadata, ResolvingMetadata } from "next";
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL!;
+import { serverGetAPI } from "@/api/serverApi";
 
 type Props = {
   params: Promise<{ slug: string }>;
   searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 };
-
-// Reuse your serverGetAPI helper
-async function serverGetAPI(
-  endpoint: string,
-  params?: Record<string, string | number>
-) {
-  const query = params
-    ? `?${new URLSearchParams(
-        Object.entries(params).map(([k, v]) => [k, String(v)])
-      )}`
-    : "";
-
-  try {
-    const res = await fetch(`${BASE_URL}${endpoint}${query}`, {
-      headers: {
-        "Content-Type": "application/json",
-      },
-      next: { revalidate: 60 },
-    });
-
-    if (!res.ok) return null;
-    return await res.json();
-  } catch (error) {
-    console.error("API Fetch Error:", error);
-    return null;
-  }
-}
 
 export async function generateMetadata(
   { searchParams }: Props,
@@ -53,7 +25,6 @@ export async function generateMetadata(
 
   const previousImages = (await parent).openGraph?.images || [];
 
-  // Default Metadata
   if (!short) {
     return {
       title: "Explore Property Shorts | Lebanon Rental",
@@ -65,12 +36,11 @@ export async function generateMetadata(
     };
   }
 
-  // --- MAPPING DATA ---
   const title = short?.propertyId?.title || "Property Short";
   const description =
     short?.propertyId?.description || "Discover this amazing property.";
   const mainImage = short.thumbnail || "/default-og-image.jpg";
-  const videoUrl = short.link; // The MP4 link from your API
+  const videoUrl = short.link;
 
   return {
     title: `${title} | Lebanon Rental`,
@@ -83,29 +53,24 @@ export async function generateMetadata(
       images: [
         {
           url: mainImage,
-          width: 720, // Shorts are usually vertical, these dims help
+          width: 720,
           height: 1280,
           alt: title,
         },
         ...previousImages,
       ],
-      // ✅ CHANGE 1: Set type to video
       type: "video.other",
-      // ✅ CHANGE 2: Add video array for inline playback
       videos: [
         {
           url: videoUrl,
           secureUrl: videoUrl,
           type: "video/mp4",
-          width: 720, // Vertical resolution for Shorts
+          width: 720,
           height: 1280,
         },
       ],
     },
 
-    // Twitter Card
-    // Note: Twitter "player" cards are complex and require approval.
-    // "summary_large_image" is safer and ensures a big clickable thumbnail.
     twitter: {
       card: "summary_large_image",
       title: title,

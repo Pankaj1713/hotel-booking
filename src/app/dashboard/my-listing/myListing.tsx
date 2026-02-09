@@ -6,9 +6,8 @@ import { useState } from "react";
 import { MdHomeWork } from "react-icons/md";
 import Pagination from "@/components/ui/Pagination/Pagination";
 import { APIS } from "@/api/endPoints";
-import { getCookie } from "cookies-next"; // Install this: npm i cookies-next
-
-const BASE_URL = process.env.NEXT_PUBLIC_API_URL!;
+import { getCookie } from "cookies-next";
+import { BASE_URL } from "@/api/client";
 
 interface ListingItem {
   _id: string;

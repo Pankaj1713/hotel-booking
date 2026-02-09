@@ -14,6 +14,7 @@ import { useRouter } from "next/navigation";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/store/slices/authSlice";
 import { deleteCookie, getCookie, setCookie } from "cookies-next";
+import { BASE_URL } from "@/api/client";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -39,7 +40,6 @@ export default function OtpModal({
   const [openUploadModal, setOpenUploadModal] = useState(false);
   const [resending, setResending] = useState(false);
 
-  const BASE_URL = process.env.NEXT_PUBLIC_API_URL;
   const token = getCookie("userToken") as string | undefined;
   const loginMethod = getCookie("loginMethod") as string | undefined;
   const stored = getCookie("phoneLoginData") as string | undefined;
