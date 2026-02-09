@@ -1,5 +1,4 @@
 import { APIS } from "@/api/endPoints";
-import { cookies } from "next/headers";
 import Shorts from "./shorts";
 import { Metadata, ResolvingMetadata } from "next";
 
@@ -44,7 +43,6 @@ export async function generateMetadata(
   const query = await searchParams;
   const shortId = query.shortId as string;
 
-  // 1. Fetch data if shortId exists
   let short = null;
   if (shortId) {
     const response = await serverGetAPI(APIS.GET_SHORT_DETAILS, {
@@ -55,6 +53,7 @@ export async function generateMetadata(
 
   const previousImages = (await parent).openGraph?.images || [];
 
+  // Default Metadata
   if (!short) {
     return {
       title: "Explore Property Shorts | Lebanon Rental",
@@ -66,24 +65,36 @@ export async function generateMetadata(
     };
   }
 
-  // 3. Extract Data (following your pattern)
-  const title = short.propertyId?.title || short.title || "Property Short";
-  const description = short.description || "Discover this amazing property.";
-  const mainImage =
-    short.thumbnail || short.imageUrl || "/default-og-image.jpg";
+  const title = short?.propertyId?.title || "Property Short";
 
-  // 4. Return Metadata (Includes Large Card support)
+  const description =
+    short?.propertyId?.description || "Discover this amazing property.";
+
+  const mainImage = short.thumbnail || "/default-og-image.jpg";
+
   return {
     title: `${title} | Lebanon Rental`,
     description: description,
+
     openGraph: {
       title: title,
       description: description,
-      images: [mainImage, ...previousImages],
-      type: "website", // Use 'website' to ensure large image card instead of video player
+      siteName: "Lebanon Rental",
+      images: [
+        {
+          url: mainImage,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+        ...previousImages,
+      ],
+      type: "website",
     },
+
+    // Twitter / X
     twitter: {
-      card: "summary_large_image", // Forces large image on Twitter/X
+      card: "summary_large_image",
       title: title,
       description: description,
       images: [mainImage],
