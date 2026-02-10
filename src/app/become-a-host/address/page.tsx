@@ -323,7 +323,7 @@ export default function Address() {
                       onClick={handleNext}
                       type="button"
                     >
-                      Next
+                      {type ? " Save" : " Next"}
                     </Button>
                   </>
                 ) : (

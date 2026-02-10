@@ -8,36 +8,40 @@ interface Props {
   onChange: (val: string) => void;
   onSelect: (place: google.maps.places.PlaceResult) => void;
   placeholder?: string;
-  className?: string; // Added optional className prop
+  className?: string;
+  searchTypes?: string[]; // Added to switch between 'geocode' (address) and '(cities)'
 }
 
 export default function GooglePlacesInput({
   value,
   onChange,
   onSelect,
-  placeholder = "Where are you going?",
-  className = "", // Default to empty string
+  placeholder = "Start typing your address...",
+  className = "",
+  searchTypes = ["geocode", "establishment"], // Default to specific addresses for hosting
 }: Props) {
   const [predictions, setPredictions] = useState<
     google.maps.places.AutocompletePrediction[]
   >([]);
   const [showDropdown, setShowDropdown] = useState(false);
+
   const autocompleteService =
     useRef<google.maps.places.AutocompleteService | null>(null);
   const placesService = useRef<google.maps.places.PlacesService | null>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    if (!window.google) return;
-    autocompleteService.current = new google.maps.places.AutocompleteService();
-    // We need a dummy element to instantiate PlacesService if we want details later
-    placesService.current = new google.maps.places.PlacesService(
-      document.createElement("div")
-    );
+    if (typeof window !== "undefined" && window.google) {
+      autocompleteService.current =
+        new google.maps.places.AutocompleteService();
+      // Dummy div needed for PlacesService
+      placesService.current = new google.maps.places.PlacesService(
+        document.createElement("div")
+      );
+    }
   }, []);
 
-  // Handle outside click to close dropdown
+  // Handle Outside Click
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -61,7 +65,7 @@ export default function GooglePlacesInput({
 
     if (autocompleteService.current) {
       autocompleteService.current.getPlacePredictions(
-        { input: val, types: ["(cities)"] }, // Filter by cities for hotel search
+        { input: val, types: searchTypes },
         (results, status) => {
           if (status === google.maps.places.PlacesServiceStatus.OK && results) {
             setPredictions(results);
@@ -78,10 +82,17 @@ export default function GooglePlacesInput({
     onChange(description);
     setShowDropdown(false);
 
-    // Fetch details to get geometry (lat/lng) like the original component did
     if (placesService.current) {
       placesService.current.getDetails(
-        { placeId, fields: ["formatted_address", "geometry", "name"] },
+        {
+          placeId,
+          fields: [
+            "formatted_address",
+            "geometry",
+            "address_components",
+            "name",
+          ],
+        },
         (place, status) => {
           if (status === google.maps.places.PlacesServiceStatus.OK && place) {
             onSelect(place);
@@ -93,31 +104,34 @@ export default function GooglePlacesInput({
 
   return (
     <div ref={containerRef} className="relative w-full">
-      {/* Input Field with Custom Styling */}
-      <div className="relative group">
-        <div
-          // Appended className here so you can override borders, background, height etc.
-          className={`rounded-[9px] border h-[60px] px-[16px] w-full flex flex-col justify-center bg-white transition-colors hover:border-gray-400 focus-within:border-black ${className}`}
-        >
-          <label className="text-xs text-gray-500 font-semibold mb-[2px]">
-            Destination
-          </label>
-          <input
-            ref={inputRef}
-            value={value}
-            onChange={(e) => handleInputChange(e.target.value)}
-            onFocus={() => value && setShowDropdown(true)}
-            placeholder={placeholder}
-            className="w-full text-sm font-medium text-gray-900 placeholder:text-gray-400 outline-none bg-transparent"
-            type="text"
-            autoComplete="off"
-          />
-        </div>
+      {/* Styled Input Container */}
+      <div
+        className={`
+          relative flex flex-col justify-center 
+          h-[64px] px-4 rounded-[12px] 
+          border border-gray-400 bg-white 
+          transition-all duration-200 
+          hover:border-gray-800 
+          ${className}
+        `}
+      >
+        <label className="text-[11px] uppercase tracking-wider font-bold text-gray-500 mb-0.5">
+          Address
+        </label>
+        <input
+          value={value}
+          onChange={(e) => handleInputChange(e.target.value)}
+          onFocus={() => value && setShowDropdown(true)}
+          placeholder={placeholder}
+          className="w-full text-base font-medium text-gray-900 placeholder:text-gray-400 outline-none bg-transparent"
+          type="text"
+          autoComplete="off"
+        />
       </div>
 
-      {/* Custom Dropdown */}
+      {/* Dropdown Results */}
       {showDropdown && predictions.length > 0 && (
-        <div className="absolute top-full left-0 right-0 mt-2 md:mt-10 bg-white rounded-[16px] shadow-xl border border-gray-100 py-2 z-50 overflow-hidden">
+        <div className="absolute top-full left-0 right-0 mt-2 bg-white rounded-[12px] shadow-[0_6px_20px_rgba(0,0,0,0.15)] border border-gray-100 py-2 z-50 overflow-hidden max-h-[300px">
           {predictions.map((prediction) => (
             <div
               key={prediction.place_id}
@@ -127,25 +141,30 @@ export default function GooglePlacesInput({
                   prediction.description
                 )
               }
-              className="flex items-center gap-4 px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors"
+              className="flex items-center gap-4 px-4 py-3 cursor-pointer hover:bg-gray-50 transition-colors border-b border-gray-50 last:border-0"
             >
-              {/* Icon Container */}
               <div className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center flex-shrink-0">
-                <Image
-                  src="/location-icon.svg" // Make sure this icon exists or use a lucide-react icon
-                  width={16}
-                  height={20}
-                  alt="Location"
-                  className="opacity-60"
-                />
+                {/* Standard Location Pin Icon */}
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-gray-500"
+                >
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                  <circle cx="12" cy="10" r="3" />
+                </svg>
               </div>
-
-              {/* Text Info */}
               <div className="flex flex-col">
-                <span className="text-sm font-semibold text-gray-800">
+                <span className="text-sm font-semibold text-gray-900">
                   {prediction.structured_formatting.main_text}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-gray-500 truncate">
                   {prediction.structured_formatting.secondary_text}
                 </span>
               </div>

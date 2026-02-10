@@ -9,6 +9,9 @@ import React, {
 } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSelector } from "react-redux";
+import { User } from "lucide-react";
+
 import CreateWishlistModal from "@/components/modal/createWishlist";
 import FlagModal from "@/components/modal/flag";
 import Calendar from "@/components/ui/Calendar";
@@ -186,7 +189,6 @@ const AmenitiesBlock: React.FC<{
     if (lowerName.includes("smoke")) return "/smoke-black-icon.svg";
     if (lowerName.includes("pet")) return "/foot-black-icon.svg";
 
-    // Default fallback icon if no match (using star as generic bullet point if you don't have a check icon)
     return "/star-icon.svg";
   };
 
@@ -286,25 +288,6 @@ const ReviewCard: React.FC<{
     <p className="light-text-color text-sm mt-4">{text}</p>
   </div>
 );
-
-const ShortCard: React.FC = React.memo(() => (
-  <div className="card relative overflow-hidden flex-1 min-w-[250px] h-[400px]">
-    <Image
-      className="object-cover rounded-[16px]"
-      src="/placeholder-shorts.jpg"
-      alt="short"
-      fill
-    />
-    <div className="bg-[linear-gradient(180deg,rgba(0,0,0,0)_0%,rgba(0,0,0,0.4)_100%)] absolute top-0 left-0 right-0 bottom-0 z-10">
-      <div className="flex items-center gap-2 absolute left-4 bottom-4">
-        <div>
-          <h6 className="text-base font-semibold text-white">Property Short</h6>
-        </div>
-      </div>
-    </div>
-  </div>
-));
-ShortCard.displayName = "ShortCard";
 
 const SimilarCard: React.FC = React.memo(() => (
   <div className="min-w-[300px] md:min-w-[350px] xl:min-w-[320px] card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden bg-white">
@@ -559,6 +542,7 @@ const Details: React.FC<DetailsProps> = ({ hotelId, initialData }) => {
   const [showFlagModal, setShowFlagModal] = useState(false);
 
   const property = initialData;
+  const shortsData = useSelector((state: any) => state?.shorts?.list || []);
 
   // dates
   const today = useMemo(() => new Date(), []);
@@ -638,6 +622,8 @@ const Details: React.FC<DetailsProps> = ({ hotelId, initialData }) => {
       property?.address?.city || "Lebanon"
     )}&z=12&output=embed`;
   }, [property]);
+
+  console.log({ property });
 
   // Handle Missing Data Gracefully
   if (!property) {
@@ -865,9 +851,75 @@ const Details: React.FC<DetailsProps> = ({ hotelId, initialData }) => {
             Explore Shorts of Properties
           </h6>
           <div className="flex flex-col lg:flex-row gap-5">
-            {[...Array(4)].map((_, i) => (
-              <ShortCard key={i} />
-            ))}
+            {shortsData?.length > 0 ? (
+              shortsData.map((item: any, index: number) => {
+                const userImage = item?.user?.image;
+                const userName = item?.propertyId?.title;
+                const initial = userName
+                  ? userName.charAt(0).toUpperCase()
+                  : null;
+
+                return (
+                  <Link
+                    href={`/shorts?shortId=${item._id}`}
+                    key={item._id || index}
+                    className="relative overflow-hidden rounded-[16px] h-[300px] md:h-[300px] md:flex-1 block group"
+                  >
+                    {/* Background Image */}
+                    <Image
+                      src={item?.thumbnail || "/placeholder-shorts.jpg"}
+                      alt={item?.propertyId?.title || "Property Short"}
+                      fill
+                      className="object-cover transition-transform duration-500 group-hover:scale-105"
+                      priority={index === 0}
+                    />
+
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent z-10">
+                      <div className="flex items-center gap-2 absolute left-4 bottom-4 w-[90%]">
+                        <div className="relative w-[40px] h-[40px] shrink-0">
+                          {userImage ? (
+                            <Image
+                              src={userImage}
+                              alt="Author"
+                              fill
+                              className="rounded-full object-cover border border-white/20"
+                            />
+                          ) : (
+                            <div className="w-full h-full rounded-full bg-[#073A56] border border-white/20 flex items-center justify-center text-white">
+                              {initial ? (
+                                <span className="text-sm font-bold">
+                                  {initial}
+                                </span>
+                              ) : (
+                                <User size={20} />
+                              )}
+                            </div>
+                          )}
+                        </div>
+
+                        <div className="min-w-0">
+                          <h6 className="text-sm sm:text-base font-semibold text-white truncate">
+                            {item?.propertyId?.title || "Untitled Property"}
+                          </h6>
+                          <p className="text-xs sm:text-sm text-white/90 flex items-center gap-1.5 mt-0.5">
+                            <Image
+                              src="/eye-icon.svg"
+                              alt="views"
+                              width={17}
+                              height={14}
+                              className="opacity-80"
+                            />
+                            {item.viewsCount || 0} views
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                  </Link>
+                );
+              })
+            ) : (
+              <p className="text-gray-500">No shorts available.</p>
+            )}
           </div>
         </section>
 

@@ -11,6 +11,7 @@
   "dependencies": {
     "@aws-sdk/client-s3": "^3.930.0",
     "@aws-sdk/credential-provider-cognito-identity": "^3.930.0",
+    "@react-google-maps/api": "^2.20.8",
     "@reduxjs/toolkit": "^2.10.1",
     "aws-sdk": "^2.1692.0",
     "axios": "^1.13.2",

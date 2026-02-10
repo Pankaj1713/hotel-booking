@@ -42,7 +42,7 @@ const HomeShorts = () => {
 
         {/* Shorts Grid */}
         <div className="flex flex-col lg:flex-row gap-5">
-          {shortsData.map((item: any, index: number) => {
+          {shortsData?.map((item: any, index: number) => {
             const userImage = item?.user?.image;
             const userName = item?.propertyId?.title;
             const initial = userName ? userName.charAt(0).toUpperCase() : null;

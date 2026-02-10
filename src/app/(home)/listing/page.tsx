@@ -12,11 +12,12 @@ import FilterModal from "@/components/modal/filter";
 import Calendar from "@/components/ui/Calendar";
 import CounterRow from "@/components/ui/CounterRow";
 import GooglePlacesInput from "@/components/ui/GooglePlacesInput";
+import CommonMap from "@/components/ui/Map/CommonMap";
 import { pluralize } from "@/utils/utils";
 import { getAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
 
-// Types
+// --- TYPES ---
 interface Property {
   _id: string;
   title: string;
@@ -27,9 +28,28 @@ interface Property {
   reviewCount: number;
   placeType: string;
   placeCategory: string;
+  location: {
+    type: string;
+    coordinates: [number, number];
+  };
 }
 
-// --- SKELETON COMPONENT ---
+interface FilterState {
+  placeType?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  bedrooms?: number;
+  beds?: number;
+  bathrooms?: number;
+  amenities?: string[];
+  isAllowPets?: boolean;
+  isSmoking?: boolean;
+  isInfant?: boolean;
+  isInstant?: boolean;
+  isSelfCheckIn?: boolean;
+  isFreeCancellation?: boolean;
+}
+
 const PropertySkeleton = () => (
   <div className="card rounded-[16px] border border-gray-200 overflow-hidden animate-pulse">
     <div className="w-full h-[220px] bg-gray-200" />
@@ -48,15 +68,14 @@ const Listing = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
 
-  // --- UI STATE ---
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const filterRef = useRef<HTMLDivElement>(null);
   const [showCalendar, setShowCalendar] = useState<
     "checkin" | "checkout" | null
   >(null);
   const [showGuests, setShowGuests] = useState(false);
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
-  // --- SEARCH STATE ---
   const [destination, setDestination] = useState("");
   const [coordinates, setCoordinates] = useState({ lat: 0, lng: 0 });
   const [dates, setDates] = useState<{
@@ -66,24 +85,10 @@ const Listing = () => {
     checkIn: null,
     checkOut: null,
   });
-  // Guests state remains separate for UI, but summed for API
   const [guests, setGuests] = useState({ adults: 1, children: 0 });
 
-  // --- FILTER STATE (To support all params) ---
-  const [filters, setFilters] = useState({
-    placeType: "",
-    minPrice: "",
-    maxPrice: "",
-    bedrooms: "",
-    beds: "",
-    bathrooms: "",
-    amenities: "",
-    isAllowPets: "",
-    isSmoking: "",
-    isInfant: "",
-  });
+  const [filters, setFilters] = useState<FilterState>({});
 
-  // --- DATA STATE ---
   const [properties, setProperties] = useState<Property[]>([]);
   const [page, setPage] = useState(0);
   const [hasMore, setHasMore] = useState(true);
@@ -91,68 +96,55 @@ const Listing = () => {
 
   const formatDate = (d: Date | null) => (d ? moment(d).format("MMM DD") : "");
 
-  // --- 1. INITIALIZATION (Decode URL & Fetch) ---
   useEffect(() => {
     const encodedData = searchParams.get("q");
-
     if (encodedData) {
       try {
         const decodedString = atob(encodedData);
         const data = JSON.parse(decodedString);
 
-        // A. Populate UI State from URL Data
         setCoordinates({
           lat: parseFloat(data.lat || "0"),
           lng: parseFloat(data.long || "0"),
         });
 
-        // Handle Dates
         const checkInVal = data.checkIn ? new Date(data.checkIn) : null;
         const checkOutVal = data.checkOut ? new Date(data.checkOut) : null;
         setDates({ checkIn: checkInVal, checkOut: checkOutVal });
 
-        // Handle Guests (If passed in URL, otherwise default)
-        // Note: API takes 'guests' count, but UI needs split.
-        // We'll default to 1 adult if not explicit.
         if (data.guests) {
           setGuests({ adults: parseInt(data.guests), children: 0 });
         }
 
-        // B. Fetch Initial Data
         resetAndFetch(data);
       } catch (error) {
         console.error("Failed to decode search params:", error);
         setIsLoadingInitial(false);
       }
     } else {
-      // Fallback: Fetch default location
       resetAndFetch({ lat: 0, long: 0 });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   const resetAndFetch = (data: any) => {
     setProperties([]);
     setPage(0);
     setHasMore(true);
-    // Pass 'false' for isLoadMore
     fetchProperties(0, data, false);
   };
 
-  // --- 2. API CALL ---
   const fetchProperties = async (
     pageParam: number,
     overrideData: any,
-    isLoadMore: boolean
+    isLoadMore: boolean,
+    filterOverride?: FilterState
   ) => {
     if (!isLoadMore) setIsLoadingInitial(true);
 
     try {
-      // 1. Prepare Data Sources (Override > State)
       const lat = overrideData?.lat ?? coordinates.lat;
       const long = overrideData?.long ?? coordinates.lng;
 
-      // Dates: Convert UI 'checkIn' -> API 'startDate'
       const checkInObj = overrideData?.checkIn
         ? new Date(overrideData.checkIn)
         : dates.checkIn;
@@ -167,58 +159,76 @@ const Listing = () => {
         ? moment(checkOutObj).format("YYYY-MM-DD")
         : "";
 
-      // Guests: Sum adults + children
       const totalGuests = guests.adults + guests.children || 1;
 
-      // 2. Build Query Object matching your API spec
-      const queryObj = {
+      const activeFilters = filterOverride || filters;
+
+      const queryObj: any = {
         lat: lat,
         long: long,
-        startDate: startDate, // API expects startDate
-        endDate: endDate, // API expects endDate
-        placeType: filters.placeType,
-        minPrice: filters.minPrice,
-        maxPrice: filters.maxPrice,
-        bedrooms: filters.bedrooms,
-        beds: filters.beds,
-        bathrooms: filters.bathrooms,
-        amenities: filters.amenities,
-        isAllowPets: filters.isAllowPets,
-        isSmoking: filters.isSmoking,
-        isInfant: filters.isInfant,
+        startDate: startDate,
+        endDate: endDate,
         page: pageParam,
         limit: 10,
-        guests: totalGuests, // Single sum field
+        guests: totalGuests,
+
+        placeType: activeFilters.placeType,
+        minPrice: activeFilters.minPrice,
+        maxPrice: activeFilters.maxPrice,
+        bedrooms: activeFilters.bedrooms,
+        beds: activeFilters.beds,
+        bathrooms: activeFilters.bathrooms,
+
+        isAllowPets: activeFilters.isAllowPets,
+        isSmoking: activeFilters.isSmoking,
+        isInfant: activeFilters.isInfant,
+        isInstant: activeFilters.isInstant,
+        isSelfCheckIn: activeFilters.isSelfCheckIn,
+        isFreeCancellation: activeFilters.isFreeCancellation,
       };
 
-      // Remove empty keys to keep URL clean
+      if (
+        Array.isArray(activeFilters.amenities) &&
+        activeFilters.amenities.length > 0
+      ) {
+        queryObj.amenities = activeFilters.amenities;
+      }
+
       const cleanQuery = Object.fromEntries(
         Object.entries(queryObj).filter(
           ([_, v]) => v !== "" && v !== null && v !== undefined
         )
       );
 
-      const queryString = new URLSearchParams(cleanQuery as any).toString();
+      const params = new URLSearchParams();
 
-      // 3. Execute Request
-      // NOTE: Using APIS.HOME_SEARCH as requested
+      Object.entries(cleanQuery).forEach(([key, value]) => {
+        if (Array.isArray(value)) {
+          value.forEach((v) => {
+            params.append(`${key}[]`, String(v));
+          });
+        } else {
+          params.append(key, String(value));
+        }
+      });
+
+      const queryString = params.toString();
+
       const response = await getAPI(`${APIS.HOME_SEARCH}?${queryString}`);
 
       if (response?.data?.properties) {
         const newProperties = response.data.properties;
-
         if (isLoadMore) {
           setProperties((prev) => [...prev, ...newProperties]);
         } else {
           setProperties(newProperties);
         }
-
-        // Stop infinite scroll if we got fewer items than limit
         if (newProperties.length < 10) {
           setHasMore(false);
         }
       } else {
         setHasMore(false);
+        if (!isLoadMore) setProperties([]);
       }
     } catch (error) {
       console.error("Failed to fetch properties:", error);
@@ -228,23 +238,18 @@ const Listing = () => {
     }
   };
 
-  // --- 3. FETCH NEXT PAGE ---
   const fetchMoreData = () => {
     const nextPage = page + 1;
     setPage(nextPage);
-
-    // Pass current state as override data to maintain consistency
     const currentData = {
       lat: coordinates.lat,
       long: coordinates.lng,
       checkIn: dates.checkIn,
       checkOut: dates.checkOut,
     };
-
     fetchProperties(nextPage, currentData, true);
   };
 
-  // --- 4. HANDLE NEW SEARCH (Update URL) ---
   const handleSearch = () => {
     const startDate = dates.checkIn
       ? moment(dates.checkIn).format("YYYY-MM-DD")
@@ -253,45 +258,40 @@ const Listing = () => {
       ? moment(dates.checkOut).format("YYYY-MM-DD")
       : "";
 
-    // Prepare data for the encrypted 'q' param
-    // We map back to checkIn/checkOut for internal consistency with HeroBanner
     const listingQuery = {
       lat: coordinates.lat,
       long: coordinates.lng,
       checkIn: startDate,
       checkOut: endDate,
-      destination: destination, // Save destination name for UI
-      guests: guests.adults + guests.children, // Save total guests
+      destination: destination,
+      guests: guests.adults + guests.children,
     };
 
     const encryptedData = btoa(JSON.stringify(listingQuery));
-
-    // Reset page to 0 and push
     setPage(0);
     router.push(`/listing?q=${encryptedData}`);
   };
 
-  // --- 5. HANDLE FILTER APPLY ---
-  // Pass this function to your FilterModal component
   const applyFilters = (newFilters: any) => {
-    setFilters({ ...filters, ...newFilters });
+    const mergedFilters = { ...filters, ...newFilters };
+
+    setFilters(mergedFilters);
     setIsFilterOpen(false);
-    // Reset list and re-fetch with new filters
+
     setPage(0);
     setProperties([]);
     setHasMore(true);
 
-    // Trigger fetch with current loc/dates + new filters (implicitly used in fetchProperties)
     const currentData = {
       lat: coordinates.lat,
       long: coordinates.lng,
       checkIn: dates.checkIn,
       checkOut: dates.checkOut,
     };
-    fetchProperties(0, currentData, false);
+
+    fetchProperties(0, currentData, false, mergedFilters);
   };
 
-  // ... (handlePlaceSelect, handleDateSelect, clickOutside logic unchanged)
   const handlePlaceSelect = (place: google.maps.places.PlaceResult) => {
     setDestination(place.formatted_address || "");
     if (place.geometry && place.geometry.location) {
@@ -340,30 +340,25 @@ const Listing = () => {
 
   return (
     <div>
-      <div className="container mx-auto mb-20">
+      <div className="container mx-auto mb-20 px-4">
         <div className="flex flex-col lg:flex-row gap-5">
           <div className="flex-1">
-            {/* Search Bar Container */}
             <div className="flex flex-col sm:flex-row gap-3 mt-8 mb-7 search-area-container">
-              {/* ... (Same Search Inputs) ... */}
               <div className="flex flex-col sm:flex-row flex-1 items-center border-0 sm:border sm:border-color rounded-[69px] min-h-[56px] pe-2 space-y-4 sm:space-y-0 relative">
                 <div className="flex flex-1 w-full flex-col sm:flex-row items-center px-0 sm:px-4 space-y-4 sm:space-y-0">
-                  {/* Location */}
-                  <div className="location w-full">
+                  <div className="location w-full sm:flex-[2]">
                     <GooglePlacesInput
                       value={destination}
                       onChange={(val) => setDestination(val)}
                       onSelect={handlePlaceSelect}
                       placeholder="Location"
-                      className="border-0"
+                      className="md:border-0 border-color"
                     />
                   </div>
                   <span className="border-l-1 border-color h-[22px] hidden sm:inline-block"></span>
-
-                  {/* Dates */}
-                  <div className="dates w-full relative">
+                  <div className="dates w-full relative sm:flex-[1]">
                     <input
-                      className="w-full h-[56px] p-4 rounded-[9px] border border-color sm:border-0 focus:outline-0 cursor-pointer"
+                      className="w-full h-[56px] p-2 rounded-[9px] border border-color sm:border-0 focus:outline-0 cursor-pointer"
                       placeholder="Select Date"
                       readOnly
                       value={
@@ -381,7 +376,7 @@ const Listing = () => {
                       }}
                     />
                     {showCalendar && (
-                      <div className="absolute top-[60px] left-0 z-[60] bg-white shadow-2xl rounded-2xl border border-color min-w-[300px] sm:min-w-[600px] overflow-hidden">
+                      <div className="absolute top-[60px] left-0 z-[60] mt-2 bg-white shadow-2xl rounded-2xl border border-color min-w-[300px] sm:min-w-[600px] overflow-hidden">
                         <Calendar
                           checkIn={dates.checkIn}
                           checkOut={dates.checkOut}
@@ -391,11 +386,9 @@ const Listing = () => {
                     )}
                   </div>
                   <span className="border-l-1 border-color h-[22px] hidden sm:inline-block"></span>
-
-                  {/* Guests */}
-                  <div className="person w-full relative">
+                  <div className="person w-full relative sm:flex-0">
                     <div
-                      className="w-full h-[56px] rounded-[9px] p-4 border border-color sm:border-0 focus:outline-0 flex items-center cursor-pointer whitespace-nowrap"
+                      className="w-full h-[56px] rounded-[9px] p-2 border border-color sm:border-0 focus:outline-0 flex items-center cursor-pointer whitespace-nowrap"
                       onClick={() => {
                         setShowCalendar(null);
                         setShowGuests(!showGuests);
@@ -404,7 +397,7 @@ const Listing = () => {
                       {pluralize(guests.adults + guests.children, "Guest")}
                     </div>
                     {showGuests && (
-                      <div className="absolute top-[60px] right-0 z-[60] bg-white shadow-2xl rounded-2xl p-6 border border-color w-[280px]">
+                      <div className="absolute top-[60px] right-0 z-[60] mt-2 bg-white shadow-2xl rounded-2xl p-6 border border-color w-[280px]">
                         <CounterRow
                           label="Adults"
                           subLabel="18+"
@@ -431,7 +424,6 @@ const Listing = () => {
                     )}
                   </div>
                 </div>
-
                 <div className="w-full sm:w-auto">
                   <button
                     onClick={handleSearch}
@@ -451,11 +443,9 @@ const Listing = () => {
                   </button>
                 </div>
               </div>
-
-              {/* Filter Button */}
               <div>
                 <button
-                  className="filter-button flex w-full justify-center items-center px-7 py-4 gap-2 text-base text-[#073A56] h-[56px] rounded-[9px] border border-[#073A56] cursor-pointer transition-colors duration-300 hover:bg-gray-100"
+                  className="filter-button flex w-full justify-center items-center p-4 gap-2 text-base text-[#073A56] h-[56px] rounded-[9px] border border-[#073A56] cursor-pointer transition-colors duration-300 hover:bg-gray-100"
                   onClick={() => setIsFilterOpen(true)}
                 >
                   <Image
@@ -469,7 +459,6 @@ const Listing = () => {
               </div>
             </div>
 
-            {/* LISTING GRID WITH INFINITE SCROLL */}
             <section>
               <div className="relative">
                 {isLoadingInitial ? (
@@ -488,29 +477,29 @@ const Listing = () => {
                     next={fetchMoreData}
                     hasMore={hasMore}
                     loader={
-                      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mt-5 overflow-hidden">
+                      <div className="grid grid-cols-1 xl:grid-cols-2 gap-5 mt-5">
                         <PropertySkeleton />
                         <PropertySkeleton />
                       </div>
                     }
-                    className="overflow-hidden"
                   >
                     <div className="grid grid-cols-1 xl:grid-cols-2 gap-5">
                       {properties.map((property, index) => {
-                        const rawImage = property?.photos?.[0]?.url;
                         const validImage =
-                          rawImage && !rawImage.includes("example.com")
-                            ? rawImage
+                          property?.photos?.[0]?.url &&
+                          !property.photos[0].url.includes("example.com")
+                            ? property.photos[0].url
                             : "/product.png";
-
                         return (
                           <div
                             key={index}
                             className="card rounded-[16px] border border-color transition-shadow hover:shadow-[0_12px_24px_0_#0000001F] overflow-hidden"
+                            onMouseEnter={() => setHoveredId(property._id)}
+                            onMouseLeave={() => setHoveredId(null)}
                           >
                             <div className="relative">
                               <button
-                                className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px] border-0 outline-0 z-10"
+                                className="w-[32px] h-[32px] rounded-full bg-white absolute top-5 right-5 bg-[url('/heart-icon.svg')] bg-center bg-no-repeat bg-size-[19px] border-0 outline-0"
                                 aria-label="Wishlist"
                               />
                               <Image
@@ -577,7 +566,6 @@ const Listing = () => {
               </div>
             </section>
 
-            {/* Filter Modal */}
             <div
               ref={filterRef}
               className={`fixed top-0 right-0 h-full w-full sm:w-[630px] bg-white shadow-lg z-[100] transform transition-transform duration-300 ${
@@ -599,7 +587,6 @@ const Listing = () => {
                 </button>
               </div>
               <div className="p-6">
-                {/* Pass applyFilters to your FilterModal if it supports it */}
                 <FilterModal onApply={applyFilters} />
               </div>
             </div>
@@ -608,14 +595,13 @@ const Listing = () => {
             )}
           </div>
 
-          {/* Map Side Section */}
           <div className="flex-1 relative hidden lg:block">
-            <div className="sticky top-[110px] rounded-[32px] overflow-hidden mt-6 border-0 h-[78vh] z-0">
-              <iframe
-                className="border-0 w-full h-full"
-                src={`https://maps.google.com/maps?q=${coordinates.lat},${coordinates.lng}&z=12&output=embed`}
-                title="Property Map"
-                loading="lazy"
+            <div className="sticky top-[110px] rounded-[32px] overflow-hidden mt-6 border-0 h-[78vh] z-0 shadow-lg bg-white">
+              <CommonMap
+                properties={properties}
+                center={coordinates}
+                hoveredId={hoveredId}
+                setHoveredId={setHoveredId}
               />
             </div>
           </div>

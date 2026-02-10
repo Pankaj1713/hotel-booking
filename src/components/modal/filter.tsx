@@ -15,28 +15,21 @@ interface FilterModalProps {
 }
 
 const Filter = ({ onApply, onClose }: FilterModalProps) => {
-  // --- 1. STATE MANAGEMENT ---
   const [type, setType] = useState("any");
   const [min, setMin] = useState(MIN_PRICE);
   const [max, setMax] = useState(MAX_PRICE);
 
-  // Rooms & Beds state
-  const [bedrooms, setBedrooms] = useState(0); // 0 = Any
-  const [beds, setBeds] = useState(0);
-  const [bathrooms, setBathrooms] = useState(0);
+  const [bedrooms, setBedrooms] = useState(1);
+  const [beds, setBeds] = useState(1);
+  const [bathrooms, setBathrooms] = useState(1);
 
-  // Amenities State
   const [selectedAmenities, setSelectedAmenities] = useState<string[]>([]);
 
-  // Features State
   const [isInstantBook, setIsInstantBook] = useState(false);
   const [isSelfCheckIn, setIsSelfCheckIn] = useState(false);
   const [isFreeCancellation, setIsFreeCancellation] = useState(false);
   const [isAllowPets, setIsAllowPets] = useState(false);
 
-  // --- 2. HANDLERS ---
-
-  // Price
   const handleSliderChange = (
     setter: React.Dispatch<React.SetStateAction<number>>,
     value: number | string,
@@ -60,7 +53,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
     handleSliderChange(setter, val, otherBound, isMin);
   };
 
-  // Rooms & Beds
   const decrement = (
     setter: React.Dispatch<React.SetStateAction<number>>,
     value: number
@@ -75,7 +67,7 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
     setter(value + 1);
   };
 
-  // Toggle Amenities (Kitchen, Wifi, etc.)
+  // Toggle Amenities
   const toggleAmenity = (amenityKey: string) => {
     setSelectedAmenities((prev) =>
       prev.includes(amenityKey)
@@ -88,30 +80,25 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
 
   const handleApply = () => {
     if (onApply) {
-      // 1. Map Place Type to specific labels
-      let formattedType = "Any Type"; // Default
+      let formattedType = "";
       if (type === "home") formattedType = "Entire Home";
       else if (type === "room") formattedType = "Room";
-      else if (type === "any") formattedType = "Any Type";
+      else formattedType = "Any Type";
 
       const filters = {
-        // Map to: [Any Type, Entire Home, Room]
-        placeType: formattedType,
-        minPrice: min,
-        maxPrice: max,
-        bedrooms: bedrooms > 0 ? bedrooms : 0,
-        beds: beds > 0 ? beds : 0,
-        bathrooms: bathrooms > 0 ? bathrooms : 0,
-
-        // 2. Send Amenities as Array of Strings directly
-        amenities: selectedAmenities,
-
-        // Booleans
-        isAllowPets,
-        isInstantBook,
-        isSelfCheckIn,
-        isFreeCancellation,
+        placeType: formattedType === "Any Type" ? undefined : formattedType,
+        minPrice: min !== MIN_PRICE ? min : undefined,
+        maxPrice: max !== MAX_PRICE ? max : undefined,
+        bedrooms: bedrooms > 0 ? bedrooms : undefined,
+        beds: beds > 0 ? beds : undefined,
+        bathrooms: bathrooms > 0 ? bathrooms : undefined,
+        amenities: selectedAmenities.length > 0 ? selectedAmenities : undefined,
+        isInstant: isInstantBook ? true : undefined,
+        isSelfCheckIn: isSelfCheckIn ? true : undefined,
+        isAllowPets: isAllowPets ? true : undefined,
+        isFreeCancellation: isFreeCancellation ? true : undefined,
       };
+
       onApply(filters);
     }
     if (onClose) onClose();
@@ -137,7 +124,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
   return (
     <div className="flex flex-col h-full relative">
       <div className="h-[90vh] overflow-auto pb-44 pr-[30px] mr-[-30px]">
-        {/* Type of place */}
         <div>
           <label className="text-base font-semibold mb-3 block">
             Type of place
@@ -209,16 +195,14 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               })}
             </div>
 
-            {/* Multi-Range Slider Container */}
+            {/* Multi-Range Slider */}
             <div className="relative w-full h-10 flex items-center">
-              {/* The Visual Track */}
               <div className="absolute w-full h-[2px] bg-gray-200 rounded-full"></div>
               <div
                 className="absolute h-[2px] bg-[#073A56]"
                 style={{ left: `${minPos}%`, right: `${100 - maxPos}%` }}
               ></div>
 
-              {/* Actual Range Inputs */}
               <input
                 type="range"
                 min={MIN_PRICE}
@@ -242,7 +226,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
             </div>
           </div>
 
-          {/* Input Boxes */}
           <div className="flex justify-between w-full max-w-xl px-2 mt-4 gap-4">
             <div className="flex-1 border border-gray-300 rounded-xl p-3 focus-within:ring-2 focus-within:ring-black">
               <label className="block text-xs text-gray-500">Minimum</label>
@@ -271,13 +254,13 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
           </div>
         </div>
         <div className="border-t-1 border-color my-5"></div>
+
         {/* Rooms & Beds */}
         <div>
           <label className="text-base font-semibold mb-3 block">
             Rooms & Beds
           </label>
           <div className="space-y-3 text-base">
-            {/* Bedrooms */}
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium">Bedrooms</span>
               <div className="flex items-center space-x-3">
@@ -300,7 +283,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
                 </button>
               </div>
             </div>
-            {/* Beds */}
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium">Beds</span>
               <div className="flex items-center space-x-3">
@@ -321,7 +303,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
                 </button>
               </div>
             </div>
-            {/* Bathrooms */}
             <div className="flex justify-between items-center">
               <span className="text-sm font-medium">Bathrooms</span>
               <div className="flex items-center space-x-3">
@@ -354,7 +335,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
             Amenities
           </label>
           <div className="flex flex-wrap gap-3.5">
-            {/* Kitchen */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -396,7 +376,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* Washing Machine */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -438,7 +417,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* TV */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -480,7 +458,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* Wifi */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -522,7 +499,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* Pool */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -564,7 +540,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* BBQ */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -620,18 +595,17 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
                 width={12}
                 height={9}
               />
-            </i>{" "}
+            </i>
           </a>
         </div>
         <div className="border-t-1 border-color my-5"></div>
 
-        {/* More Features / Amenities 2 */}
+        {/* Booking options */}
         <div>
           <label className="text-base font-semibold mb-3 block">
-            Amenities
+            Booking options
           </label>
           <div className="flex flex-wrap gap-3.5">
-            {/* Instant Book */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -669,7 +643,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* Self Check-In */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -707,7 +680,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* Free Cancellation */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
@@ -745,7 +717,6 @@ const Filter = ({ onApply, onClose }: FilterModalProps) => {
               </span>
             </label>
 
-            {/* Allow Pets */}
             <label className="custom-check-bx cursor-pointer">
               <input
                 type="checkbox"
