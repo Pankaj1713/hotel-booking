@@ -141,9 +141,6 @@ export default function PropertyPhotos() {
     }
   };
 
-  // -------------------------------
-  // REPLACE PHOTO (DELETE OLD + UPLOAD NEW)
-  // -------------------------------
   const handleReplacePhoto = async (
     e: React.ChangeEvent<HTMLInputElement>,
     index: number
@@ -231,12 +228,8 @@ export default function PropertyPhotos() {
       <HostHeader onSaveExit={handleNext} />
       <div className="container mx-auto">
         <div className="flex">
-          {/* LEFT SIDE */}
           <div className="w-full xl:w-[55%] relative">
-            {/* Scroll Area */}
             <div className="h-[calc(100vh-190px)] xl:h-[calc(100vh-162px)] overflow-y-auto pb-14 pr-0 xl:pr-16">
-              {/** ---------- YOUR UI IS UNCHANGED ---------- **/}
-
               <h2 className="text-[32px] font-bold my-8">
                 {id ? "Edit Photos" : "Add photos to your listing"}{" "}
                 <span className="text-[24px] font-medium">
@@ -248,7 +241,6 @@ export default function PropertyPhotos() {
                 Upload at least one photo to publish your listing...
               </p>
 
-              {/* Upload Box UI (unchanged) */}
               <div className="w-full h-[196px] border border-dashed border-color-2 rounded-[12px] relative">
                 <div className="absolute w-full h-full flex justify-center items-center">
                   <div>
@@ -273,12 +265,10 @@ export default function PropertyPhotos() {
                 />
               </div>
 
-              {/* IMAGES UI (unchanged) */}
               {previewUrls.length > 0 && (
                 <div className="grid grid-cols-2 gap-1 mt-7">
                   {previewUrls.map((src, index) => (
                     <div className="relative" key={index}>
-                      {/* Hidden replace input */}
                       <input
                         type="file"
                         accept="image/*"
@@ -287,7 +277,6 @@ export default function PropertyPhotos() {
                         onChange={(e) => handleReplacePhoto(e, index)}
                       />
 
-                      {/* Overlay UI (unchanged) */}
                       <div className="flex flex-col sm:flex-row justify-between absolute top-3 left-3 right-3 bottom-3">
                         <div>
                           {coverIndex === index && (
@@ -298,7 +287,6 @@ export default function PropertyPhotos() {
                         </div>
 
                         <div className="flex gap-1">
-                          {/* Replace */}
                           <button
                             onClick={() =>
                               document
@@ -333,14 +321,12 @@ export default function PropertyPhotos() {
                         </div>
                       </div>
 
-                      {/* Loader ONLY added — UI unchanged */}
                       {uploading[index] && (
                         <div className="absolute inset-0 bg-black/40 flex items-center justify-center rounded-[12px]">
                           <div className="loader"></div>
                         </div>
                       )}
 
-                      {/* Show S3 URL if uploaded, else local preview */}
                       <Image
                         src={photoUrls[index] || src}
                         alt="Uploaded"

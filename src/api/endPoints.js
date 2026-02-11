@@ -20,6 +20,7 @@ export const APIS = {
   USER_SHORTS: "/app/getShorts",
   GET_SHORT_DETAILS: "/app/getShortDetail",
   UPDATE_PROPERTY_STATUS: "/app/makeActiveAndInactiveProperty",
+  ACTION_ON_BOOKING: "/app/actionOnBooking",
   HOME_DATA: "/app/userHomeScreen",
   LIKE_SHORT: "/app/likeShort",
   UNLIKE_SHORT: "/app/removeFromLikeShort",

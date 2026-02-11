@@ -54,19 +54,20 @@ const HomeReviews = () => {
   };
 
   return (
-    <section className="py-10 px-4 max-w-7xl mx-auto">
-      {/* Header */}
-      <div className="flex flex-col md:flex-row justify-between items-center mb-10 gap-6 text-center md:text-left">
+    <section className="py-16 px-4 max-w-7xl mx-auto">
+      <div className="flex flex-col md:flex-row justify-between items-center mb-12 gap-6 text-center md:text-left">
         <h2 className="text-3xl md:text-[40px] text-[#073A56] font-bold leading-tight">
           What Our Guests Say
         </h2>
-        <a className="primary-btn whitespace-nowrap" href="#">
+        <a
+          className="primary-btn whitespace-nowrap px-6 py-3 bg-[#073A56] text-white rounded-lg hover:bg-opacity-90 transition-all"
+          href="#"
+        >
           Review us on Google
         </a>
       </div>
 
-      {/* Review Container */}
-      <div
+      {/* <div
         ref={scrollRef}
         className="flex flex-row gap-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-4"
         style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
@@ -106,7 +107,6 @@ const HomeReviews = () => {
         ))}
       </div>
 
-      {/* Arrows - Hidden on mobile (hidden), shown on tablet/desktop (md:flex) */}
       <div className="hidden md:flex mt-8 justify-center gap-4">
         <button
           onClick={() => scroll("left")}
@@ -133,6 +133,43 @@ const HomeReviews = () => {
             height={8}
           />
         </button>
+      </div> */}
+
+      {/* Attractive Coming Soon Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 opacity-60">
+        {[1, 2, 3].map((item) => (
+          <div
+            key={item}
+            className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm relative overflow-hidden group"
+          >
+            {/* Subtle Loading Pulse */}
+            <div className="animate-pulse">
+              <div className="flex gap-1 mb-4">
+                {[...Array(5)].map((_, i) => (
+                  <div key={i} className="w-5 h-5 bg-gray-200 rounded-full" />
+                ))}
+              </div>
+              <div className="h-4 bg-gray-200 rounded w-full mb-3"></div>
+              <div className="h-4 bg-gray-200 rounded w-5/6 mb-6"></div>
+              <div className="flex items-center gap-4">
+                <div className="w-12 h-12 bg-gray-200 rounded-full"></div>
+                <div className="flex-1">
+                  <div className="h-4 bg-gray-200 rounded w-1/2 mb-2"></div>
+                  <div className="h-3 bg-gray-100 rounded w-1/3"></div>
+                </div>
+              </div>
+            </div>
+
+            {/* Overlay Text - Only shows on the middle card or all */}
+            {item === 2 && (
+              <div className="absolute inset-0 flex items-center justify-center bg-white/10 backdrop-blur-[2px]">
+                <span className="bg-[#073A56] text-white px-6 py-2 rounded-full font-medium shadow-lg transform -rotate-2">
+                  Stories arriving soon...
+                </span>
+              </div>
+            )}
+          </div>
+        ))}
       </div>
     </section>
   );

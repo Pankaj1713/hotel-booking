@@ -36,12 +36,12 @@ interface ListingDetails {
     email: string;
   };
   isActive: boolean;
+  instantBooking: boolean;
 }
 
 const MyListingDetails = () => {
   const [activeListingOpen, setActiveListingOpen] = useState(false);
   const [instantBookingOpen, setInstantBookingOpen] = useState(false);
-  const [instantBooking, setInstantBooking] = useState(false);
   const [activeTab, setActiveTab] = useState("listingdetails");
   const [detailsData, setDetailsData] = useState<ListingDetails | null>(null);
   const [loading, setLoading] = useState(true);
@@ -51,7 +51,6 @@ const MyListingDetails = () => {
 
   const { slug } = useParams<{ slug: string }>();
 
-  // Close dropdowns when clicking outside
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
       if (
@@ -70,7 +69,7 @@ const MyListingDetails = () => {
 
   useEffect(() => {
     const getPropertyDetail = async () => {
-      setLoading(true); // Start loading
+      setLoading(true);
       try {
         const res = await getAPI(
           `${APIS.GET_MY_PROPERTIES}?propertyId=${slug}`
@@ -79,37 +78,51 @@ const MyListingDetails = () => {
       } catch (error) {
         console.error(error);
       } finally {
-        setLoading(false); // 2. Stop loading
+        setLoading(false);
       }
     };
     getPropertyDetail();
   }, [slug]);
 
-  const handleUpdateStatus = async (newStatus: "active" | "inactive") => {
-    const loadingToast = toast.loading("Updating status...");
+  const handleToggleAction = async (
+    type: "STATUS" | "BOOKING",
+    value: string
+  ) => {
+    const toastId = toast.loading(
+      type === "STATUS" ? "Updating status..." : "Updating booking settings..."
+    );
 
     try {
-      const payload = {
-        propertyId: slug,
-        status: newStatus,
-      };
+      const endpoint =
+        type === "STATUS"
+          ? APIS.UPDATE_PROPERTY_STATUS
+          : APIS.ACTION_ON_BOOKING;
 
-      const response = await putAPI(APIS.UPDATE_PROPERTY_STATUS, payload);
+      const payload =
+        type === "STATUS"
+          ? { propertyId: slug, status: value }
+          : { bookingId: slug, status: value };
+
+      const response = await putAPI(endpoint, payload);
 
       if (response) {
-        setDetailsData((prev) =>
-          prev
-            ? {
-                ...prev,
-                isActive: newStatus === "active",
-              }
-            : prev
-        );
+        setDetailsData((prev) => {
+          if (!prev) return null;
+          return {
+            ...prev,
+            isActive: type === "STATUS" ? value === "active" : prev.isActive,
+            instantBooking:
+              type === "BOOKING" ? value === "accepted" : prev.instantBooking,
+          };
+        });
 
-        toast.success(`Property marked as ${newStatus}`, { id: loadingToast });
+        toast.success("Updated successfully", { id: toastId });
+      } else {
+        toast.dismiss(toastId);
       }
     } catch (error) {
       console.error(error);
+      toast.dismiss(toastId);
     }
   };
 
@@ -121,26 +134,26 @@ const MyListingDetails = () => {
         </h5>
 
         <div className="flex flex-wrap gap-7 items-start sm:items-center">
-          {/* Active Listing Dropdown */}
+          {/* --- ACTIVE LISTING DROPDOWN --- */}
           <div className="relative" ref={activeRef}>
             <button
               onClick={() => setActiveListingOpen(!activeListingOpen)}
-              className="flex items-center gap-2 bg-white py-2 rounded-md  text-sm font-medium underline"
+              className="flex items-center gap-2 bg-white py-2 rounded-md text-sm font-medium underline"
             >
               <span
-                className={`h-2.5 w-2.5 rounded-full  ${
-                  detailsData?.isActive ? "bg-[#038136] " : "bg-[#D60012]"
+                className={`h-2.5 w-2.5 rounded-full ${
+                  detailsData?.isActive ? "bg-[#038136]" : "bg-[#D60012]"
                 }`}
               ></span>
               {detailsData?.isActive ? "Active Listing" : "Inactive Listing"}
-              <ChevronDown className="w-4 h-4 " />
+              <ChevronDown className="w-4 h-4" />
             </button>
 
             {activeListingOpen && (
               <div className="absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20">
                 <div
                   onClick={() => {
-                    handleUpdateStatus("active");
+                    handleToggleAction("STATUS", "active");
                     setActiveListingOpen(false);
                   }}
                   className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
@@ -154,7 +167,7 @@ const MyListingDetails = () => {
 
                 <div
                   onClick={() => {
-                    handleUpdateStatus("inactive");
+                    handleToggleAction("STATUS", "inactive");
                     setActiveListingOpen(false);
                   }}
                   className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer border-t-1 border-color-2"
@@ -169,38 +182,29 @@ const MyListingDetails = () => {
             )}
           </div>
 
-          {/* Instant Booking Dropdown */}
+          {/* --- INSTANT BOOKING DROPDOWN --- */}
           <div className="relative" ref={bookingRef}>
             <button
               onClick={() => setInstantBookingOpen(!instantBookingOpen)}
               className="flex items-center gap-2 bg-white py-2 rounded-md text-sm font-medium underline"
             >
-              {instantBooking ? (
-                <Image
-                  src="/spark-black-icon.svg"
-                  alt="Icon"
-                  width={11}
-                  height={18}
-                />
-              ) : (
-                <Image
-                  src="/spark-black-icon2.svg"
-                  alt="Icon"
-                  width={11}
-                  height={18}
-                />
-              )}
-              {instantBooking ? "Instant Booking On" : "Instant Booking Off"}
+              <span
+                className={`h-2.5 w-2.5 rounded-full ${
+                  detailsData?.instantBooking ? "bg-[#038136]" : "bg-[#D60012]"
+                }`}
+              ></span>
+              {detailsData?.instantBooking
+                ? "Instant Booking On"
+                : "Instant Booking Off"}
               <ChevronDown className="w-4 h-4" />
             </button>
 
             {instantBookingOpen && (
-              <div
-                className={`absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20 transform transition-all duration-200 ease-out opacity-100 scale-100 animate-fadeIn`}
-              >
+              <div className="absolute top-12 right-0 w-auto xl:w-80 bg-white shadow-[4px_0px_24px_0px_rgba(0,0,0,0.12)] rounded-2xl px-4.5 py-2 z-20">
                 <div
                   onClick={() => {
-                    setInstantBooking(true);
+                    // Send "accepted" string
+                    handleToggleAction("BOOKING", "accepted");
                     setInstantBookingOpen(false);
                   }}
                   className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer"
@@ -214,14 +218,18 @@ const MyListingDetails = () => {
                     />
                     <span>Instant Booking On</span>
                   </div>
-                  {instantBooking && <Check className="w-4.5 h-4.5" />}
+                  {detailsData?.instantBooking && (
+                    <Check className="w-4.5 h-4.5" />
+                  )}
                 </div>
+
                 <div
                   onClick={() => {
-                    setInstantBooking(false);
+                    // Send "rejected" string
+                    handleToggleAction("BOOKING", "rejected");
                     setInstantBookingOpen(false);
                   }}
-                  className="flex items-center justify-between py-4 hover:text-[#073A56]  cursor-pointer border-t-1 border-color-2"
+                  className="flex items-center justify-between py-4 hover:text-[#073A56] cursor-pointer border-t-1 border-color-2"
                 >
                   <div className="flex items-center gap-2">
                     <Image
@@ -232,7 +240,9 @@ const MyListingDetails = () => {
                     />
                     <span>Instant Booking Off</span>
                   </div>
-                  {!instantBooking && <Check className="w-4.5 h-4.5" />}
+                  {!detailsData?.instantBooking && (
+                    <Check className="w-4.5 h-4.5" />
+                  )}
                 </div>
               </div>
             )}
@@ -252,57 +262,33 @@ const MyListingDetails = () => {
       <div>
         {/* Tabs Header */}
         <div className="flex flex-wrap justify-start xl:flex-row gap-3">
-          <button
-            onClick={() => setActiveTab("listingdetails")}
-            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
-              activeTab === "listingdetails"
-                ? "text-white bg-[#073A56]"
-                : "light-text-color hover:text-gray-700"
-            }`}
-          >
-            Listing Details
-          </button>
-          <button
-            onClick={() => setActiveTab("pricingavailability")}
-            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
-              activeTab === "pricingavailability"
-                ? "text-white bg-[#073A56]"
-                : "light-text-color hover:text-gray-700"
-            }`}
-          >
-            Pricing & Availability
-          </button>
-          <button
-            onClick={() => setActiveTab("policiesrules")}
-            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
-              activeTab === "policiesrules"
-                ? "text-white bg-[#073A56]"
-                : "light-text-color hover:text-gray-700"
-            }`}
-          >
-            Policies & Rules
-          </button>
-          <button
-            onClick={() => setActiveTab("shorts")}
-            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
-              activeTab === "shorts"
-                ? "text-white bg-[#073A56]"
-                : "light-text-color hover:text-gray-700"
-            }`}
-          >
-            Shorts
-          </button>
-
-          <button
-            onClick={() => setActiveTab("reviewsratings")}
-            className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full ${
-              activeTab === "reviewsratings"
-                ? "text-white bg-[#073A56]"
-                : "light-text-color hover:text-gray-700"
-            }`}
-          >
-            Reviews Ratings
-          </button>
+          {[
+            "listingdetails",
+            "pricingavailability",
+            "policiesrules",
+            "shorts",
+            "reviewsratings",
+          ].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-4 xl:px-10 border border-color-2 py-3 text-sm transition-all duration-300 rounded-full capitalize ${
+                activeTab === tab
+                  ? "text-white bg-[#073A56]"
+                  : "light-text-color hover:text-gray-700"
+              }`}
+            >
+              {tab === "listingdetails"
+                ? "Listing Details"
+                : tab === "pricingavailability"
+                ? "Pricing & Availability"
+                : tab === "policiesrules"
+                ? "Policies & Rules"
+                : tab === "reviewsratings"
+                ? "Reviews Ratings"
+                : "Shorts"}
+            </button>
+          ))}
         </div>
 
         {/* Tabs Content */}
