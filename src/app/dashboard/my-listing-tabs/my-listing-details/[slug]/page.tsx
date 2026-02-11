@@ -105,7 +105,7 @@ const MyListingDetails = () => {
 
       const response = await putAPI(endpoint, payload);
 
-      if (response) {
+      if (response?.statusCode === 200) {
         setDetailsData((prev) => {
           if (!prev) return null;
           return {
