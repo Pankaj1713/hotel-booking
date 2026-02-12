@@ -34,6 +34,8 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
   const [fileUrl, setFileUrl] = useState("");
   const [uploading, setUploading] = useState(false);
   const [preview, setPreview] = useState("");
+  // ✅ Added state for document name
+  const [documentName, setDocumentName] = useState("");
 
   const token = getCookie("userToken") as string | undefined;
   const dispatch = useDispatch();
@@ -64,11 +66,19 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
       return;
     }
 
+    if (!documentName) {
+      toast.error("Please select a document type!");
+      return;
+    }
+
     const payload = {
-      document: {
-        link: fileUrl,
-        type: "image",
-      },
+      document: [
+        {
+          link: fileUrl,
+          type: "image",
+          documentName: documentName,
+        },
+      ],
     };
 
     try {
@@ -82,10 +92,14 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
           },
         }
       );
+
       const newToken = token;
       const user = res?.data?.data;
 
-      dispatch(setUser({ user, token: newToken }));
+      if (user) {
+        dispatch(setUser({ user, token: newToken }));
+      }
+
       toast.success("Document uploaded successfully!");
 
       onClose();
@@ -100,9 +114,7 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
       {open && (
         <div className="modal-overlay" onClick={onClose}>
           <motion.div
-            // className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px]"
-            className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px] max-h-[80vh] overflow-y-auto rounded-[12px]
-  "
+            className="modal-bg p-[20px] sm:p-[40px] w-[90%] max-w-[630px] max-h-[80vh] overflow-y-auto rounded-[12px]"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
@@ -114,25 +126,33 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
               Upload document for verification
             </p>
 
-            <div className="form-group">
-              <select className="form-control select-control">
-                <option>Select document</option>
-                <option>Identity Card</option>
-                <option>Other</option>
+            {/* ✅ Bind select to state */}
+            <div className="form-group mb-4">
+              <select
+                className="form-control select-control w-full p-3 border rounded-lg"
+                value={documentName}
+                onChange={(e) => setDocumentName(e.target.value)}
+              >
+                <option value="">Select document</option>
+                <option value="Passport">Passport</option>
+                <option value="Driver License">Driver License</option>
+                <option value="National ID Card">National ID Card</option>
+                <option value="PAN Card">PAN Card</option>
+                <option value="Voter ID">Voter ID</option>
               </select>
             </div>
 
             {/* Upload Box */}
-            <div className="w-full h-[196px] border border-dashed border-color-2 rounded-[12px] relative">
+            <div className="w-full h-[196px] border border-dashed border-color-2 rounded-[12px] relative cursor-pointer hover:bg-gray-50 transition-colors">
               {uploading ? (
                 <div className="absolute w-full h-full flex justify-center items-center">
-                  <span className="text-sm font-medium animate-pulse">
+                  <span className="text-sm font-medium animate-pulse text-gray-500">
                     Uploading...
                   </span>
                 </div>
               ) : (
-                <div className="absolute w-full h-full flex justify-center items-center">
-                  <div>
+                <div className="absolute w-full h-full flex justify-center items-center pointer-events-none">
+                  <div className="text-center">
                     <i className="flex justify-center mb-5">
                       <Image
                         src="/upload-gray-icon.svg"
@@ -147,7 +167,7 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
               )}
 
               <input
-                className="absolute w-full h-full cursor-pointer opacity-0"
+                className="absolute w-full h-full cursor-pointer opacity-0 z-10"
                 type="file"
                 onChange={handleFileChange}
                 accept="image/png, image/jpeg, application/pdf"
@@ -157,15 +177,16 @@ export default function UploadDocument({ open, onClose }: ModalProps) {
             {/* Preview Below */}
             {preview && (
               <div className="mt-5 border rounded-lg p-3 bg-gray-50">
-                <h4 className="font-medium mb-2">Preview</h4>
-                <img src={preview} className="w-full h-auto object-contain" />
-
-                {/* show uploaded S3 URL */}
-                {fileUrl && (
-                  <p className="mt-3 text-xs text-green-600 break-all">
-                    {fileUrl}
-                  </p>
-                )}
+                <h4 className="font-medium mb-2 text-sm text-gray-700">
+                  Preview
+                </h4>
+                <div className="relative h-40 w-full">
+                  <img
+                    src={preview}
+                    alt="Preview"
+                    className="w-full h-full object-contain"
+                  />
+                </div>
               </div>
             )}
 

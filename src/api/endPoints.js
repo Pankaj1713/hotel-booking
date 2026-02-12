@@ -3,6 +3,7 @@ export const APIS = {
   SIGNUP: "/user/auth/register",
   VERIFY_OTP: "/user/auth/verifyOtp",
   VERIFY_EMAIL: "/user/auth/verifyEmailAccount",
+  VERIFY_PHONE: "/user/auth/verifyPhoneAccount",
   RESEND_OTP: "/user/auth/resendOtp",
   UPLOAD_DOCUMENT: "/user/auth/uploadDocuments",
   AUTH_LOGIN: "/user/auth/socialLogin",

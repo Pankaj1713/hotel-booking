@@ -11,22 +11,19 @@ import Button from "../ui/Button";
 import OtpModal from "./OtpModal";
 import CreateAccountModal from "./CreateAccountModal";
 import LoginSignupWithEmailModal from "./LoginSignupWithEmailModal";
+import EnterPasswordModal from "./EnterPasswordModal";
 import { postAPI } from "@/api/services";
 import { APIS } from "@/api/endPoints";
-import {
-  loginWithApple,
-  // loginWithFacebook,
-  loginWithGoogle,
-} from "@/lib/Firebase/socialAuth";
+import { loginWithApple, loginWithGoogle } from "@/lib/Firebase/socialAuth";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/store/slices/authSlice";
 import { socialLoginAPI } from "@/lib/Firebase/socialLoginAPI";
 import { setCookie } from "cookies-next";
 
 const modalVariants = {
-  hidden: { opacity: 0, scale: 0.92 },
+  hidden: { opacity: 0, scale: 0.95 },
   visible: { opacity: 1, scale: 1 },
-  exit: { opacity: 0, scale: 0.92 },
+  exit: { opacity: 0, scale: 0.95 },
 };
 
 interface ModalProps {
@@ -40,266 +37,255 @@ const validationSchema = Yup.object({
     .min(8, "Phone number must be at least 8 digits"),
 });
 
+// ✅ Added PHONE_PASSWORD view state
+type ViewState =
+  | "MAIN"
+  | "EMAIL"
+  | "EMAIL_PASSWORD"
+  | "PHONE_PASSWORD"
+  | "SIGNUP";
+
 export default function LoginSignupModal({ open, onClose }: ModalProps) {
+  const [view, setView] = useState<ViewState>("MAIN");
   const [countryCode, setCountryCode] = useState("");
   const [phoneNumber, setPhoneNumber] = useState("");
+  const [emailForPassword, setEmailForPassword] = useState("");
   const [openOtp, setOpenOtp] = useState(false);
-  const [openSignup, setOpenSignup] = useState(false);
-  const [openEmailModal, setOpenEmailModal] = useState(false);
-  const [showMainLogin, setShowMainLogin] = useState(true);
 
   const dispatch = useDispatch();
 
   useEffect(() => {
     if (open) {
-      setShowMainLogin(true);
-      setOpenEmailModal(false);
+      setView("MAIN");
+      setOpenOtp(false);
     }
   }, [open]);
 
-  const handleSubmit = async (values: any, { setSubmitting }: any) => {
+  // --- Handlers ---
+
+  const handlePhoneSubmit = async (values: any, { setSubmitting }: any) => {
     const dialCode = countryCode || "";
+    // Remove dial code if user pasted it in the input to get pure number
     const numberWithoutCode = values.phone.startsWith(dialCode)
       ? values.phone.slice(dialCode.length)
       : values.phone;
 
+    // ✅ 1. Verify Phone API Payload
     const payload = {
       phoneNumber: numberWithoutCode,
       countryCode: dialCode,
-      loginMethod: "phoneNumber",
     };
 
     try {
-      const res = await postAPI(APIS.LOGIN, payload);
+      // ✅ 2. Hit Verify Phone API
+      const res = await postAPI(APIS.VERIFY_PHONE, payload);
 
       if (res?.statusCode === 200) {
-        const token: string | undefined = res?.value?.token;
-
-        if (token) {
-          const cookieOptions = {
-            maxAge: 60 * 60 * 24 * 7,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "lax" as const,
-            path: "/",
-            domain:
-              process.env.NODE_ENV === "production"
-                ? ".lebanon-rental.com"
-                : "localhost",
-          };
-
-          setCookie("userToken", token, cookieOptions);
-          setCookie("phoneLoginData", JSON.stringify(res.data), cookieOptions);
-          setCookie("loginMethod", "phoneNumber", cookieOptions);
-        }
-
+        // ✅ 3. Store data and Open Password Modal
         setPhoneNumber(numberWithoutCode);
-        setOpenOtp(true);
-        setShowMainLogin(false);
-        onClose();
+        setCountryCode(dialCode);
+        setView("PHONE_PASSWORD");
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error(error);
+      toast.error(error?.response?.data?.message || "Verification failed");
     } finally {
       setSubmitting(false);
     }
   };
 
-  const handleCloseAll = () => {
-    onClose();
-    setOpenOtp(false);
-    setOpenSignup(false);
+  const handleSocialLogin = async (method: "google" | "apple") => {
+    try {
+      const firebaseUser =
+        method === "google" ? await loginWithGoogle() : await loginWithApple();
+      const apiRes = await socialLoginAPI(firebaseUser, method);
+      const token = apiRes?.data?.token?.token;
+      dispatch(setUser({ token: token, user: apiRes?.data?.user }));
+      setCookie("userToken", token);
+      toast.success(
+        `Logged in with ${method === "google" ? "Google" : "Apple"}!`
+      );
+      onClose();
+    } catch (err) {
+      toast.error(`${method === "google" ? "Google" : "Apple"} login failed!`);
+    }
   };
+
+  const renderMainView = () => (
+    <motion.div
+      key="MAIN"
+      className="modal-bg relative p-[20px] sm:p-[40px] w-full max-w-[630px] rounded-[16px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.15)]"
+      variants={modalVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      transition={{ duration: 0.2, ease: "easeInOut" }}
+      onClick={(e) => e.stopPropagation()}
+    >
+      <button
+        onClick={onClose}
+        className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 cursor-pointer"
+      >
+        ×
+      </button>
+
+      <h2 className="modal-heading mb-8 text-center">Login / Sign Up</h2>
+
+      <Formik
+        initialValues={{ phone: "" }}
+        validationSchema={validationSchema}
+        onSubmit={handlePhoneSubmit}
+      >
+        {({ values, setFieldValue, errors, touched, isSubmitting }) => (
+          <Form>
+            <div className="form-group mt-4">
+              <PhoneInput
+                country={"la"}
+                value={values.phone}
+                onChange={(value, country: CountryData) => {
+                  setCountryCode(country?.dialCode || "");
+                  setFieldValue("phone", value);
+                }}
+                inputProps={{ name: "phone", required: true, autoFocus: true }}
+                containerClass="w-full"
+                inputClass="!w-full !h-[56px] !pl-[60px] !rounded-[9px] !border !border-color !text-base !text-gray-700 focus:!border-black !shadow-none"
+                buttonClass="!border-none !bg-transparent"
+              />
+              <div className="h-[22px] mt-1 overflow-hidden">
+                <AnimatePresence mode="wait">
+                  {errors.phone && touched.phone && (
+                    <motion.div
+                      key="error"
+                      initial={{ opacity: 0, y: -5 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -5 }}
+                      className="text-red-500 text-sm"
+                    >
+                      {errors.phone}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+
+            <div className="text-center">
+              <Button type="submit" variant="primary" disabled={isSubmitting}>
+                {isSubmitting ? "Loading..." : "Continue"}
+              </Button>
+            </div>
+          </Form>
+        )}
+      </Formik>
+
+      <div className="flex items-center w-full my-6">
+        <div className="flex-1 border-t border-color-2"></div>
+        <span className="px-6 text-base font-light light-text-color">or</span>
+        <div className="flex-1 border-t border-color-2"></div>
+      </div>
+
+      <div className="space-y-2">
+        <div onClick={() => setView("EMAIL")}>
+          <div className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100 cursor-pointer">
+            <i className="w-[20px] text-center">
+              <Image src="/mail-icon.svg" alt="Icon" width={20} height={20} />
+            </i>
+            <span>Continue with Email</span>
+          </div>
+        </div>
+
+        {/* Google */}
+        <div onClick={() => handleSocialLogin("google")}>
+          <div className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100 cursor-pointer">
+            <i className="w-[20px] text-center">
+              <Image src="/g-icon.svg" alt="Icon" width={20} height={20} />
+            </i>
+            <span>Continue with Google</span>
+          </div>
+        </div>
+
+        {/* Apple */}
+        <div onClick={() => handleSocialLogin("apple")}>
+          <div className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100 cursor-pointer">
+            <i className="w-[20px] text-center">
+              <Image src="/apple-icon.svg" alt="Icon" width={20} height={20} />
+            </i>
+            <span>Continue with Apple</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="text-center mt-6">
+        <p className="text-base text-gray-600">
+          Don’t have an account?{" "}
+          <button
+            onClick={() => setView("SIGNUP")}
+            className="text-black font-semibold underline hover:no-underline"
+          >
+            Sign up
+          </button>
+        </p>
+      </div>
+    </motion.div>
+  );
 
   return (
     <>
-      {/* ✅ Main Login / Signup Modal */}
       <AnimatePresence>
-        {open && showMainLogin && (
+        {open && (
           <div
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
-            onClick={handleCloseAll}
+            onClick={onClose}
           >
-            <motion.div
-              className="modal-bg relative p-[20px] sm:p-[40px] w-[90%] max-w-[630px] rounded-[16px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.15)]"
-              variants={modalVariants}
-              initial="hidden"
-              animate="visible"
-              exit="exit"
-              transition={{ duration: 0.3, ease: "easeInOut" }}
-              onClick={(e) => e.stopPropagation()}
-            >
-              {/* Close Button */}
-              <button
-                onClick={handleCloseAll}
-                className="absolute top-3 right-3 text-gray-700 text-2xl font-bold hover:text-gray-900 transition-colors cursor-pointer"
-                aria-label="Close modal"
-              >
-                ×
-              </button>
+            <AnimatePresence mode="wait">
+              {view === "MAIN" && renderMainView()}
 
-              <h2 className="modal-heading mb-8 text-center">
-                Login / Sign Up
-              </h2>
+              {view === "EMAIL" && (
+                <LoginSignupWithEmailModal
+                  key="EMAIL"
+                  embedded={true}
+                  open={true}
+                  onClose={() => setView("MAIN")}
+                  onOpenPhoneModal={() => setView("MAIN")}
+                  onSuccess={(email) => {
+                    setEmailForPassword(email);
+                    setView("EMAIL_PASSWORD"); // Switch to Email Password view
+                  }}
+                />
+              )}
 
-              {/* ✅ Phone Login Form */}
-              <Formik
-                initialValues={{ phone: "" }}
-                validationSchema={validationSchema}
-                onSubmit={handleSubmit}
-              >
-                {({ values, setFieldValue, errors, touched, isSubmitting }) => (
-                  <Form>
-                    <div className="form-group mt-4">
-                      <PhoneInput
-                        country={"la"}
-                        value={values.phone}
-                        onChange={(value: string, country: CountryData) => {
-                          const dialCode = country?.dialCode || "";
-                          setCountryCode(dialCode);
-                          setFieldValue("phone", value);
-                        }}
-                        inputProps={{
-                          name: "phone",
-                          required: true,
-                          autoFocus: true,
-                        }}
-                        containerClass="w-full"
-                        inputClass="!w-full !h-[56px] !pl-[60px] !rounded-[9px] !border !border-color !text-base !text-gray-700 focus:!border-black !shadow-none"
-                        buttonClass="!border-none !bg-transparent"
-                      />
+              {/* ✅ Password Modal for Email */}
+              {view === "EMAIL_PASSWORD" && (
+                <EnterPasswordModal
+                  key="EMAIL_PASSWORD"
+                  embedded={true}
+                  open={true}
+                  email={emailForPassword} // Pass Email
+                  onClose={onClose}
+                />
+              )}
 
-                      <div className="h-[22px] mt-1 overflow-hidden">
-                        <AnimatePresence mode="wait" initial={false}>
-                          {errors.phone && touched.phone && (
-                            <motion.div
-                              key={errors.phone}
-                              initial={{ opacity: 0, y: -5 }}
-                              animate={{ opacity: 1, y: 0 }}
-                              exit={{ opacity: 0, y: -5 }}
-                              transition={{ duration: 0.2 }}
-                              className="text-red-500 text-sm"
-                            >
-                              {errors.phone}
-                            </motion.div>
-                          )}
-                        </AnimatePresence>
-                      </div>
-                    </div>
+              {/* ✅ Password Modal for Phone */}
+              {view === "PHONE_PASSWORD" && (
+                <EnterPasswordModal
+                  key="PHONE_PASSWORD"
+                  embedded={true}
+                  open={true}
+                  countryCode={countryCode} // Pass Phone Data
+                  phoneNumber={phoneNumber}
+                  onClose={onClose}
+                />
+              )}
 
-                    <div className="text-center">
-                      <Button
-                        type="submit"
-                        variant="primary"
-                        disabled={isSubmitting}
-                      >
-                        {isSubmitting ? "Loading..." : "Continue"}
-                      </Button>
-                    </div>
-                  </Form>
-                )}
-              </Formik>
-
-              {/* Divider */}
-              <div className="flex items-center w-full my-6">
-                <div className="flex-1 border-t border-color-2"></div>
-                <span className="px-6 text-base font-light light-text-color">
-                  or
-                </span>
-                <div className="flex-1 border-t border-color-2"></div>
-              </div>
-
-              {/* Social Buttons */}
-              <div className="space-y-2">
-                {[
-                  {
-                    icon: "/mail-icon.svg",
-                    text: "Continue with Email",
-                    onClick: () => {
-                      setShowMainLogin(false);
-                      setOpenEmailModal(true);
-                    },
-                  },
-                  {
-                    icon: "/g-icon.svg",
-                    text: "Continue with Google",
-                    onClick: async () => {
-                      try {
-                        const firebaseUser = await loginWithGoogle();
-                        const apiRes = await socialLoginAPI(
-                          firebaseUser,
-                          "google"
-                        );
-                        const token = apiRes?.data?.token?.token;
-                        dispatch(
-                          setUser({
-                            token: token,
-                            user: apiRes?.data?.user,
-                          })
-                        );
-                        setCookie("userToken", token);
-                        toast.success("Logged in with Google!");
-                        onClose();
-                      } catch (err) {
-                        toast.error("Google login failed!");
-                      }
-                    },
-                  },
-                  {
-                    icon: "/apple-icon.svg",
-                    text: "Continue with Apple",
-                    onClick: async () => {
-                      try {
-                        const firebaseUser = await loginWithApple();
-                        const apiRes = await socialLoginAPI(
-                          firebaseUser,
-                          "apple"
-                        );
-
-                        dispatch(
-                          setUser({
-                            token: apiRes?.data?.token?.token,
-                            user: apiRes?.data?.user,
-                          })
-                        );
-                        toast.success("Logged in with Apple!");
-                        onClose();
-                      } catch (err) {
-                        toast.error("Apple login failed!");
-                      }
-                    },
-                  },
-                ].map(({ icon, text, onClick }, idx) => (
-                  <div key={idx}>
-                    <a
-                      className="flex items-center px-5 gap-2.5 h-[56px] rounded-[9px] border border-color transition-colors duration-300 hover:bg-gray-100"
-                      href="javascript://"
-                      onClick={onClick}
-                    >
-                      <i className="w-[20px] text-center">
-                        <Image src={icon} alt="Icon" width={20} height={20} />
-                      </i>
-                      <span>{text}</span>
-                    </a>
-                  </div>
-                ))}
-              </div>
-
-              {/* Signup Link */}
-              <div className="text-center mt-6">
-                <p className="text-base text-gray-600">
-                  Don’t have an account?{" "}
-                  <button
-                    onClick={() => {
-                      onClose();
-                      setOpenSignup(true);
-                    }}
-                    className="text-black font-semibold underline hover:no-underline"
-                  >
-                    Sign up
-                  </button>
-                </p>
-              </div>
-            </motion.div>
+              {view === "SIGNUP" && (
+                <CreateAccountModal
+                  key="SIGNUP"
+                  embedded={true}
+                  open={true}
+                  onClose={onClose}
+                  onLoginRedirect={() => setView("MAIN")}
+                />
+              )}
+            </AnimatePresence>
           </div>
         )}
       </AnimatePresence>
@@ -309,28 +295,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
         onClose={() => setOpenOtp(false)}
         countryCode={countryCode}
         phoneNumber={phoneNumber}
-      />
-
-      <CreateAccountModal
-        open={openSignup}
-        onClose={() => setOpenSignup(false)}
-        onLoginRedirect={() => {
-          setOpenSignup(false);
-          onClose();
-        }}
-      />
-
-      {/* ✅ Email Login Modal */}
-      <LoginSignupWithEmailModal
-        open={openEmailModal}
-        onClose={() => {
-          setOpenEmailModal(false);
-          setShowMainLogin(true);
-        }}
-        onOpenPhoneModal={() => {
-          setOpenEmailModal(false);
-          setShowMainLogin(true);
-        }}
       />
     </>
   );
