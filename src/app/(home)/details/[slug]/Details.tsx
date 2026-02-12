@@ -623,8 +623,6 @@ const Details: React.FC<DetailsProps> = ({ hotelId, initialData }) => {
     )}&z=12&output=embed`;
   }, [property]);
 
-  console.log({ property });
-
   // Handle Missing Data Gracefully
   if (!property) {
     return (

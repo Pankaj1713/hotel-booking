@@ -3,7 +3,7 @@ import { useEffect, useMemo } from "react";
 import HeroSection from "@/components/home/HeroBanner";
 import ExploreSection from "@/components/home/Explore";
 import TrendingSection from "@/components/home/Trending";
-import ShortsSection from "@/components/home/HomeShorts";
+import HomeShorts from "@/components/home/HomeShorts";
 import VacationSection from "@/components/home/Vacation";
 import SerenitySection from "@/components/home/Serenity";
 import TrustSection from "@/components/home/Trust";
@@ -18,10 +18,10 @@ export default function Home({ data, shortsData, trendingDest }: any) {
   const dispatch = useDispatch<AppDispatch>();
 
   useEffect(() => {
-    if (shortsData && shortsData.length > 0) {
+    if (shortsData) {
       dispatch(setShorts(shortsData));
     }
-  }, [shortsData, dispatch]);
+  }, [shortsData]);
 
   const exploreStays = useMemo(() => {
     const list = data?.properties || [];
@@ -75,7 +75,7 @@ export default function Home({ data, shortsData, trendingDest }: any) {
       </section>
       <section className="mt-20">
         <div className="container mx-auto">
-          <ShortsSection />
+          <HomeShorts />
         </div>
       </section>
       <section className="mt-20">
