@@ -154,10 +154,7 @@ export default function LoginSignupWithEmailModal({
                     text: "Continue with Google",
                     onClick: async () => {
                       try {
-                        // 1️⃣ Firebase login
                         const firebaseUser = await loginWithGoogle();
-
-                        // 2️⃣ Hit your API
                         const apiRes = await socialLoginAPI(
                           firebaseUser,
                           "google"
@@ -175,32 +172,6 @@ export default function LoginSignupWithEmailModal({
                       }
                     },
                   },
-
-                  // {
-                  //   icon: "/fb-icon.svg",
-                  //   text: "Continue with Facebook",
-                  //   onClick: async () => {
-                  //     try {
-                  //       const firebaseUser = await loginWithFacebook();
-                  //       const apiRes = await socialLoginAPI(
-                  //         firebaseUser,
-                  //         "facebook"
-                  //       );
-
-                  //       dispatch(
-                  //         setUser({
-                  //           token: apiRes?.data?.token?.token,
-                  //           user: apiRes?.data?.user,
-                  //         })
-                  //       );
-                  //       toast.success("Logged in with Facebook!");
-                  //       onClose();
-                  //     } catch (err) {
-                  //       toast.error("Facebook login failed!");
-                  //     }
-                  //   },
-                  // },
-
                   {
                     icon: "/apple-icon.svg",
                     text: "Continue with Apple",
@@ -245,7 +216,7 @@ export default function LoginSignupWithEmailModal({
               </div>
 
               {/* Sign up link */}
-              {/* <div className="text-center mt-6">
+              <div className="text-center mt-6">
                 <p className="text-base text-gray-600">
                   Don’t have an account?{" "}
                   <button
@@ -258,32 +229,34 @@ export default function LoginSignupWithEmailModal({
                     Sign up
                   </button>
                 </p>
-              </div> */}
+              </div>
             </motion.div>
           </div>
         )}
       </AnimatePresence>
 
-      {/* ✅ Enter Password Modal */}
       <EnterPasswordModal
         open={isPasswordModalOpen}
         email={enteredEmail}
         onClose={() => setIsPasswordModalOpen(false)}
       />
 
-      {/* Forgot Password Modal */}
       <ResetPasswordModal
         open={false}
         onClose={() => setIsPasswordModalOpen(false)}
       />
 
-      {/* Create Account Modal */}
       <CreateAccountModal
         open={openSignup}
         onClose={() => setOpenSignup(false)}
         onLoginRedirect={() => {
           setOpenSignup(false);
-          onClose();
+          // ✅ FIX: Use onOpenPhoneModal to explicitly request Main Login
+          if (onOpenPhoneModal) {
+            onOpenPhoneModal();
+          } else {
+            onClose();
+          }
         }}
       />
     </>

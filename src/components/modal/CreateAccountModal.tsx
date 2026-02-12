@@ -65,10 +65,12 @@ export default function CreateAccountModal({
     countryCode: "",
     phoneNumber: "",
   });
+
   const handleSubmit = async (
     values: SignupFormValues,
     { setSubmitting }: any
   ) => {
+    // ... logic remains same
     const dialCode = countryCode || "";
     const numberWithoutCode = values.phone.startsWith(dialCode)
       ? values.phone.slice(dialCode.length)
@@ -92,9 +94,9 @@ export default function CreateAccountModal({
 
         if (token) {
           setCookie("userToken", token, {
-            maxAge: 60 * 60 * 24 * 7, // 7 days
+            maxAge: 60 * 60 * 24 * 7,
             secure: process.env.NODE_ENV === "production",
-            sameSite: "lax", // ✅ REQUIRED
+            sameSite: "lax",
             path: "/",
             domain:
               process.env.NODE_ENV === "production"
@@ -103,7 +105,6 @@ export default function CreateAccountModal({
           });
         }
 
-        // ✅ Open OTP modal
         setPhoneData({
           countryCode: dialCode,
           phoneNumber: numberWithoutCode,
@@ -124,11 +125,12 @@ export default function CreateAccountModal({
       <AnimatePresence>
         {open && (
           <div
-            className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
+            className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999] p-4"
             onClick={onClose}
           >
             <motion.div
-              className="modal-bg relative p-[20px] sm:p-[40px] w-[90%] max-w-[630px] rounded-[16px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.15)]"
+              // ✅ Added max-h-[90vh] and overflow-y-auto to handle height issues
+              className="modal-bg relative w-full max-w-[630px] rounded-[16px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.15)] max-h-[90vh] overflow-y-auto"
               variants={modalVariants}
               initial="hidden"
               animate="visible"
@@ -136,232 +138,242 @@ export default function CreateAccountModal({
               transition={{ duration: 0.3, ease: "easeInOut" }}
               onClick={(e) => e.stopPropagation()}
             >
-              <h2 className="modal-heading mb-3.5">Create Account</h2>
-              <p className="modal-subheading mb-7 max-w-[400px] light-text-color mx-auto text-center font-light leading-6.5">
-                Please enter your basic details to create account.
-              </p>
+              {/* Added a wrapper div for padding to ensure scrollbar doesn't cut content */}
+              <div className="py-[10px] px-[20px]">
+                <h2 className="modal-heading mb-2">Create Account</h2>
+                <div className="modal-subheading mb-2 max-w-[400px] light-text-color mx-auto text-center font-light leading-6.5">
+                  Please enter your basic details to create account.
+                </div>
 
-              <Formik
-                initialValues={{
-                  name: "",
-                  phone: "",
-                  email: "",
-                  password: "",
-                  confirmPassword: "",
-                }}
-                validationSchema={SignupSchema}
-                onSubmit={handleSubmit}
-              >
-                {({ errors, touched, values, setFieldValue, isSubmitting }) => {
-                  return (
-                    <Form>
-                      {/* Name */}
-                      <div className="form-group mb-4">
-                        <Field
-                          type="text"
-                          name="name"
-                          placeholder="Name"
-                          className={`form-control ${
-                            errors.name && touched.name ? "!border-red-500" : ""
-                          }`}
-                        />
-                        <div className="h-[22px] mt-1 overflow-hidden">
-                          <AnimatePresence mode="wait" initial={false}>
-                            {errors.name && touched.name && (
-                              <motion.div
-                                key={errors.name}
-                                initial={{ opacity: 0, y: -5 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -5 }}
-                                transition={{ duration: 0.2 }}
-                                className="text-red-500 text-sm"
-                              >
-                                {errors.name}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-
-                      <div className="form-group mt-4">
-                        <PhoneInput
-                          country={"la"}
-                          value={values.phone}
-                          onChange={(value: string, country: CountryData) => {
-                            const dialCode = country?.dialCode || "";
-                            setCountryCode(dialCode);
-                            setFieldValue("phone", value);
-                          }}
-                          inputProps={{
-                            name: "phone",
-                            required: true,
-                            autoFocus: true,
-                          }}
-                          containerClass="w-full"
-                          inputClass="!w-full !h-[56px] !pl-[60px] !rounded-[9px] !border !border-color !text-base !text-gray-700 focus:!border-black !shadow-none"
-                          buttonClass="!border-none !bg-transparent"
-                        />
-
-                        {/* Animated Error */}
-                        <div className="h-[22px] mt-1 overflow-hidden">
-                          <AnimatePresence mode="wait" initial={false}>
-                            {errors.phone && touched.phone && (
-                              <motion.div
-                                key={errors.phone}
-                                initial={{ opacity: 0, y: -5 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -5 }}
-                                transition={{ duration: 0.2 }}
-                                className="text-red-500 text-sm"
-                              >
-                                {errors.phone}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-
-                      {/* Email */}
-                      <div className="form-group mb-4">
-                        <Field
-                          type="text"
-                          name="email"
-                          placeholder="Email"
-                          className={`form-control ${
-                            errors.email && touched.email
-                              ? "!border-red-500"
-                              : ""
-                          }`}
-                        />
-                        <div className="h-[22px] mt-1 overflow-hidden">
-                          <AnimatePresence mode="wait" initial={false}>
-                            {errors.email && touched.email && (
-                              <motion.div
-                                key={errors.email}
-                                initial={{ opacity: 0, y: -5 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -5 }}
-                                transition={{ duration: 0.2 }}
-                                className="text-red-500 text-sm"
-                              >
-                                {errors.email}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-
-                      {/* Password */}
-                      <div className="form-group relative mb-4">
-                        <Field
-                          type={showPassword ? "text" : "password"}
-                          name="password"
-                          placeholder="Password"
-                          className={`form-control padding-right ${
-                            errors.password && touched.password
-                              ? "!border-red-500"
-                              : ""
-                          }`}
-                        />
-                        <span
-                          className="absolute top-5 right-4 cursor-pointer"
-                          onClick={() => setShowPassword(!showPassword)}
-                        >
-                          {showPassword ? (
-                            <FiEyeOff className="text-[20px]" />
-                          ) : (
-                            <FiEye className="text-[20px]" />
-                          )}
-                        </span>
-                        <div className="h-[22px] mt-1 overflow-hidden">
-                          <AnimatePresence mode="wait" initial={false}>
-                            {errors.password && touched.password && (
-                              <motion.div
-                                key={errors.password}
-                                initial={{ opacity: 0, y: -5 }}
-                                animate={{ opacity: 1, y: 0 }}
-                                exit={{ opacity: 0, y: -5 }}
-                                transition={{ duration: 0.2 }}
-                                className="text-red-500 text-sm"
-                              >
-                                {errors.password}
-                              </motion.div>
-                            )}
-                          </AnimatePresence>
-                        </div>
-                      </div>
-
-                      {/* Confirm Password */}
-                      <div className="form-group relative mb-4">
-                        <Field
-                          type={showConfirmPassword ? "text" : "password"}
-                          name="confirmPassword"
-                          placeholder="Confirm Password"
-                          className={`form-control padding-right ${
-                            errors.confirmPassword && touched.confirmPassword
-                              ? "!border-red-500"
-                              : ""
-                          }`}
-                        />
-                        <span
-                          className="absolute top-5 right-4 cursor-pointer"
-                          onClick={() =>
-                            setShowConfirmPassword(!showConfirmPassword)
-                          }
-                        >
-                          {showConfirmPassword ? (
-                            <FiEyeOff className="text-[20px]" />
-                          ) : (
-                            <FiEye className="text-[20px]" />
-                          )}
-                        </span>
-                        <div className="h-[22px] mt-1 overflow-hidden">
-                          <AnimatePresence mode="wait" initial={false}>
-                            {errors.confirmPassword &&
-                              touched.confirmPassword && (
+                <Formik
+                  initialValues={{
+                    name: "",
+                    phone: "",
+                    email: "",
+                    password: "",
+                    confirmPassword: "",
+                  }}
+                  validationSchema={SignupSchema}
+                  onSubmit={handleSubmit}
+                >
+                  {({
+                    errors,
+                    touched,
+                    values,
+                    setFieldValue,
+                    isSubmitting,
+                  }) => {
+                    return (
+                      <Form>
+                        {/* Name */}
+                        <div className="form-group mb-4">
+                          <Field
+                            type="text"
+                            name="name"
+                            placeholder="Name"
+                            className={`form-control ${
+                              errors.name && touched.name
+                                ? "!border-red-500"
+                                : ""
+                            }`}
+                          />
+                          <div className="h-5 overflow-hidden">
+                            <AnimatePresence mode="wait" initial={false}>
+                              {errors.name && touched.name && (
                                 <motion.div
-                                  key={errors.confirmPassword}
+                                  key={errors.name}
                                   initial={{ opacity: 0, y: -5 }}
                                   animate={{ opacity: 1, y: 0 }}
                                   exit={{ opacity: 0, y: -5 }}
                                   transition={{ duration: 0.2 }}
                                   className="text-red-500 text-sm"
                                 >
-                                  {errors.confirmPassword}
+                                  {errors.name}
                                 </motion.div>
                               )}
-                          </AnimatePresence>
+                            </AnimatePresence>
+                          </div>
                         </div>
-                      </div>
 
-                      <div className="text-center mt-8">
-                        <Button
-                          type="submit"
-                          variant="primary"
-                          disabled={isSubmitting}
-                        >
-                          {isSubmitting ? "Creating..." : "Continue"}
-                        </Button>
-                      </div>
-                      <div className="text-center mt-6">
-                        <p className="text-base text-gray-600">
-                          Already have an account?{" "}
-                          <button
-                            onClick={() => {
-                              onClose();
-                              onLoginRedirect?.();
+                        {/* Phone */}
+                        <div className="form-group mb-4">
+                          <PhoneInput
+                            country={"la"}
+                            value={values.phone}
+                            onChange={(value: string, country: CountryData) => {
+                              const dialCode = country?.dialCode || "";
+                              setCountryCode(dialCode);
+                              setFieldValue("phone", value);
                             }}
-                            type="button"
-                            className="text-black font-semibold underline hover:no-underline"
+                            inputProps={{
+                              name: "phone",
+                              required: true,
+                            }}
+                            containerClass="w-full"
+                            inputClass="!w-full !h-[56px] !pl-[60px] !rounded-[9px] !border !border-color !text-base !text-gray-700 focus:!border-black !shadow-none"
+                            buttonClass="!border-none !bg-transparent"
+                          />
+
+                          <div className="h-5 overflow-hidden">
+                            <AnimatePresence mode="wait" initial={false}>
+                              {errors.phone && touched.phone && (
+                                <motion.div
+                                  key={errors.phone}
+                                  initial={{ opacity: 0, y: -5 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{ opacity: 0, y: -5 }}
+                                  transition={{ duration: 0.2 }}
+                                  className="text-red-500 text-sm"
+                                >
+                                  {errors.phone}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        </div>
+
+                        {/* Email */}
+                        <div className="form-group mb-4">
+                          <Field
+                            type="text"
+                            name="email"
+                            placeholder="Email"
+                            className={`form-control ${
+                              errors.email && touched.email
+                                ? "!border-red-500"
+                                : ""
+                            }`}
+                          />
+                          <div className="h-5 overflow-hidden">
+                            <AnimatePresence mode="wait" initial={false}>
+                              {errors.email && touched.email && (
+                                <motion.div
+                                  key={errors.email}
+                                  initial={{ opacity: 0, y: -5 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{ opacity: 0, y: -5 }}
+                                  transition={{ duration: 0.2 }}
+                                  className="text-red-500 text-sm"
+                                >
+                                  {errors.email}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        </div>
+
+                        {/* Password */}
+                        <div className="form-group relative mb-4">
+                          <Field
+                            type={showPassword ? "text" : "password"}
+                            name="password"
+                            placeholder="Password"
+                            className={`form-control padding-right ${
+                              errors.password && touched.password
+                                ? "!border-red-500"
+                                : ""
+                            }`}
+                          />
+                          <span
+                            className="absolute top-5 right-4 cursor-pointer"
+                            onClick={() => setShowPassword(!showPassword)}
                           >
-                            Login
-                          </button>
-                        </p>
-                      </div>
-                    </Form>
-                  );
-                }}
-              </Formik>
+                            {showPassword ? (
+                              <FiEyeOff className="text-[20px]" />
+                            ) : (
+                              <FiEye className="text-[20px]" />
+                            )}
+                          </span>
+                          <div className="h-5 overflow-hidden">
+                            <AnimatePresence mode="wait" initial={false}>
+                              {errors.password && touched.password && (
+                                <motion.div
+                                  key={errors.password}
+                                  initial={{ opacity: 0, y: -5 }}
+                                  animate={{ opacity: 1, y: 0 }}
+                                  exit={{ opacity: 0, y: -5 }}
+                                  transition={{ duration: 0.2 }}
+                                  className="text-red-500 text-sm"
+                                >
+                                  {errors.password}
+                                </motion.div>
+                              )}
+                            </AnimatePresence>
+                          </div>
+                        </div>
+
+                        {/* Confirm Password */}
+                        <div className="form-group relative mb-4">
+                          <Field
+                            type={showConfirmPassword ? "text" : "password"}
+                            name="confirmPassword"
+                            placeholder="Confirm Password"
+                            className={`form-control padding-right ${
+                              errors.confirmPassword && touched.confirmPassword
+                                ? "!border-red-500"
+                                : ""
+                            }`}
+                          />
+                          <span
+                            className="absolute top-5 right-4 cursor-pointer"
+                            onClick={() =>
+                              setShowConfirmPassword(!showConfirmPassword)
+                            }
+                          >
+                            {showConfirmPassword ? (
+                              <FiEyeOff className="text-[20px]" />
+                            ) : (
+                              <FiEye className="text-[20px]" />
+                            )}
+                          </span>
+                          <div className="h-5 overflow-hidden">
+                            <AnimatePresence mode="wait" initial={false}>
+                              {errors.confirmPassword &&
+                                touched.confirmPassword && (
+                                  <motion.div
+                                    key={errors.confirmPassword}
+                                    initial={{ opacity: 0, y: -5 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -5 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="text-red-500 text-sm"
+                                  >
+                                    {errors.confirmPassword}
+                                  </motion.div>
+                                )}
+                            </AnimatePresence>
+                          </div>
+                        </div>
+
+                        <div className="text-center mt-4">
+                          <Button
+                            type="submit"
+                            variant="primary"
+                            disabled={isSubmitting}
+                          >
+                            {isSubmitting ? "Creating..." : "Continue"}
+                          </Button>
+                        </div>
+                        <div className="text-center mt-6">
+                          <p className="text-base text-gray-600">
+                            Already have an account?{" "}
+                            <button
+                              onClick={() => {
+                                onClose();
+                                onLoginRedirect?.();
+                              }}
+                              type="button"
+                              className="text-black font-semibold underline hover:no-underline"
+                            >
+                              Login
+                            </button>
+                          </p>
+                        </div>
+                      </Form>
+                    );
+                  }}
+                </Formik>
+              </div>
             </motion.div>
           </div>
         )}

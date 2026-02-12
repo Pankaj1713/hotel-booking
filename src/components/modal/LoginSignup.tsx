@@ -1,6 +1,6 @@
 "use client";
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Formik, Form } from "formik";
 import * as Yup from "yup";
@@ -46,7 +46,19 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   const [openOtp, setOpenOtp] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
   const [openEmailModal, setOpenEmailModal] = useState(false);
+
+  // ✅ New State: Controls visibility of the Phone form locally
+  const [showMainLogin, setShowMainLogin] = useState(true);
+
   const dispatch = useDispatch();
+
+  // ✅ Reset visibility when modal is opened from outside
+  useEffect(() => {
+    if (open) {
+      setShowMainLogin(true);
+      setOpenEmailModal(false);
+    }
+  }, [open]);
 
   const handleSubmit = async (values: any, { setSubmitting }: any) => {
     const dialCode = countryCode || "";
@@ -68,7 +80,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
         if (token) {
           const cookieOptions = {
-            maxAge: 60 * 60 * 24 * 7, // 7 days
+            maxAge: 60 * 60 * 24 * 7,
             secure: process.env.NODE_ENV === "production",
             sameSite: "lax" as const,
             path: "/",
@@ -79,15 +91,15 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
           };
 
           setCookie("userToken", token, cookieOptions);
-
           setCookie("phoneLoginData", JSON.stringify(res.data), cookieOptions);
-
           setCookie("loginMethod", "phoneNumber", cookieOptions);
         }
 
         setPhoneNumber(numberWithoutCode);
         setOpenOtp(true);
-        onClose();
+        // onClose(); // Keep main modal logic alive for OTP
+        setShowMainLogin(false); // Hide login form, show OTP (OTP is separate modal though)
+        onClose(); // Actually OTP is a separate modal in your code, so closing parent is fine here.
       }
     } catch (error) {
       console.error(error);
@@ -106,7 +118,8 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
     <>
       {/* ✅ Main Login / Signup Modal */}
       <AnimatePresence>
-        {open && (
+        {/* Only show if 'open' is true AND 'showMainLogin' is true */}
+        {open && showMainLogin && (
           <div
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
             onClick={handleCloseAll}
@@ -160,7 +173,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                         buttonClass="!border-none !bg-transparent"
                       />
 
-                      {/* Animated Error */}
                       <div className="h-[22px] mt-1 overflow-hidden">
                         <AnimatePresence mode="wait" initial={false}>
                           {errors.phone && touched.phone && (
@@ -208,7 +220,8 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                     icon: "/mail-icon.svg",
                     text: "Continue with Email",
                     onClick: () => {
-                      onClose();
+                      // ✅ FIX: Do NOT call onClose(). Just hide local UI and open Email modal.
+                      setShowMainLogin(false);
                       setOpenEmailModal(true);
                     },
                   },
@@ -217,10 +230,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                     text: "Continue with Google",
                     onClick: async () => {
                       try {
-                        // 1️⃣ Firebase login
                         const firebaseUser = await loginWithGoogle();
-
-                        // 2️⃣ Hit your API
                         const apiRes = await socialLoginAPI(
                           firebaseUser,
                           "google"
@@ -240,32 +250,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                       }
                     },
                   },
-
-                  // {
-                  //   icon: "/fb-icon.svg",
-                  //   text: "Continue with Facebook",
-                  //   onClick: async () => {
-                  //     try {
-                  //       const firebaseUser = await loginWithFacebook();
-                  //       const apiRes = await socialLoginAPI(
-                  //         firebaseUser,
-                  //         "facebook"
-                  //       );
-
-                  //       dispatch(
-                  //         setUser({
-                  //           token: apiRes?.data?.token?.token,
-                  //           user: apiRes?.data?.user,
-                  //         })
-                  //       );
-                  //       toast.success("Logged in with Facebook!");
-                  //       onClose();
-                  //     } catch (err) {
-                  //       toast.error("Facebook login failed!");
-                  //     }
-                  //   },
-                  // },
-
                   {
                     icon: "/apple-icon.svg",
                     text: "Continue with Apple",
@@ -326,7 +310,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
         )}
       </AnimatePresence>
 
-      {/* ✅ OTP Modal */}
       <OtpModal
         open={openOtp}
         onClose={() => setOpenOtp(false)}
@@ -334,22 +317,34 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
         phoneNumber={phoneNumber}
       />
 
-      {/* ✅ Signup Modal */}
       <CreateAccountModal
         open={openSignup}
         onClose={() => setOpenSignup(false)}
         onLoginRedirect={() => {
           setOpenSignup(false);
+          // If closing global signup, we re-open main login?
+          // Since we called onClose() above, we might need to rely on parent opening it again
+          // or we just call onClose() which closes everything.
+          // Based on user request, if they are in Signup and click Login, they want Login.
+          // Since this is the "Direct" signup flow, we can just unhide main logic?
+          // But here we called onClose().
+          // For now, leaving this as is since user said Scenario A works.
           onClose();
         }}
       />
+
       {/* ✅ Email Login Modal */}
       <LoginSignupWithEmailModal
         open={openEmailModal}
-        onClose={() => setOpenEmailModal(false)}
+        onClose={() => {
+          setOpenEmailModal(false);
+          // ✅ FIX: When email modal closes, bring back Main Phone Login
+          setShowMainLogin(true);
+        }}
         onOpenPhoneModal={() => {
           setOpenEmailModal(false);
-          onClose();
+          // ✅ FIX: Explicitly bring back Main Phone Login
+          setShowMainLogin(true);
         }}
       />
     </>
