@@ -134,7 +134,7 @@ export default function ShortsFeed({ data }: { data: any[] }) {
 
   if (shorts.length === 0) {
     return (
-      <div className="flex items-center justify-center h-screen text-white bg-black">
+      <div className="flex items-center justify-center h-screen">
         No shorts available.
       </div>
     );

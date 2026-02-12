@@ -21,7 +21,7 @@ export const metadata: Metadata = {
 
   title: {
     default: "Lebanon Rental",
-    template: "%s | Lebanon Rental", // Allows pages to add their own prefix
+    template: "%s | Lebanon Rental",
   },
   description: "Rental App",
   openGraph: {
