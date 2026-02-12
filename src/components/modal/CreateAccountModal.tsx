@@ -129,7 +129,6 @@ export default function CreateAccountModal({
             onClick={onClose}
           >
             <motion.div
-              // ✅ Added max-h-[90vh] and overflow-y-auto to handle height issues
               className="modal-bg relative w-full max-w-[630px] rounded-[16px] bg-white shadow-[0_8px_24px_rgba(0,0,0,0.15)] max-h-[90vh] overflow-y-auto"
               variants={modalVariants}
               initial="hidden"
@@ -138,7 +137,6 @@ export default function CreateAccountModal({
               transition={{ duration: 0.3, ease: "easeInOut" }}
               onClick={(e) => e.stopPropagation()}
             >
-              {/* Added a wrapper div for padding to ensure scrollbar doesn't cut content */}
               <div className="py-[10px] px-[20px]">
                 <h2 className="modal-heading mb-2">Create Account</h2>
                 <div className="modal-subheading mb-2 max-w-[400px] light-text-color mx-auto text-center font-light leading-6.5">

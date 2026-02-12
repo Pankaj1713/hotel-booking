@@ -251,7 +251,6 @@ export default function LoginSignupWithEmailModal({
         onClose={() => setOpenSignup(false)}
         onLoginRedirect={() => {
           setOpenSignup(false);
-          // ✅ FIX: Use onOpenPhoneModal to explicitly request Main Login
           if (onOpenPhoneModal) {
             onOpenPhoneModal();
           } else {

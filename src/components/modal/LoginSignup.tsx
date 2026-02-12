@@ -46,13 +46,10 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
   const [openOtp, setOpenOtp] = useState(false);
   const [openSignup, setOpenSignup] = useState(false);
   const [openEmailModal, setOpenEmailModal] = useState(false);
-
-  // ✅ New State: Controls visibility of the Phone form locally
   const [showMainLogin, setShowMainLogin] = useState(true);
 
   const dispatch = useDispatch();
 
-  // ✅ Reset visibility when modal is opened from outside
   useEffect(() => {
     if (open) {
       setShowMainLogin(true);
@@ -97,9 +94,8 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
         setPhoneNumber(numberWithoutCode);
         setOpenOtp(true);
-        // onClose(); // Keep main modal logic alive for OTP
-        setShowMainLogin(false); // Hide login form, show OTP (OTP is separate modal though)
-        onClose(); // Actually OTP is a separate modal in your code, so closing parent is fine here.
+        setShowMainLogin(false);
+        onClose();
       }
     } catch (error) {
       console.error(error);
@@ -118,7 +114,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
     <>
       {/* ✅ Main Login / Signup Modal */}
       <AnimatePresence>
-        {/* Only show if 'open' is true AND 'showMainLogin' is true */}
         {open && showMainLogin && (
           <div
             className="fixed inset-0 bg-black/50 flex items-center justify-center z-[9999]"
@@ -220,7 +215,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                     icon: "/mail-icon.svg",
                     text: "Continue with Email",
                     onClick: () => {
-                      // ✅ FIX: Do NOT call onClose(). Just hide local UI and open Email modal.
                       setShowMainLogin(false);
                       setOpenEmailModal(true);
                     },
@@ -322,13 +316,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
         onClose={() => setOpenSignup(false)}
         onLoginRedirect={() => {
           setOpenSignup(false);
-          // If closing global signup, we re-open main login?
-          // Since we called onClose() above, we might need to rely on parent opening it again
-          // or we just call onClose() which closes everything.
-          // Based on user request, if they are in Signup and click Login, they want Login.
-          // Since this is the "Direct" signup flow, we can just unhide main logic?
-          // But here we called onClose().
-          // For now, leaving this as is since user said Scenario A works.
           onClose();
         }}
       />
@@ -338,12 +325,10 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
         open={openEmailModal}
         onClose={() => {
           setOpenEmailModal(false);
-          // ✅ FIX: When email modal closes, bring back Main Phone Login
           setShowMainLogin(true);
         }}
         onOpenPhoneModal={() => {
           setOpenEmailModal(false);
-          // ✅ FIX: Explicitly bring back Main Phone Login
           setShowMainLogin(true);
         }}
       />
