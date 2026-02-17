@@ -77,7 +77,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
       const res = await postAPI(APIS.VERIFY_PHONE, payload);
 
       if (res?.statusCode === 200) {
-        if (!res?.data?.isVerifyPhone) {
+        if (res?.data?.isVerifyPhone === false) {
           toast.error("Phone number is not verified");
           return;
         }
