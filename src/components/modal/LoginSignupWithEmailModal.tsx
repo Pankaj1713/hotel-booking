@@ -54,6 +54,10 @@ export default function LoginSignupWithEmailModal({
   ) => {
     try {
       const res = await postAPI(APIS.VERIFY_EMAIL, { email: values.email });
+      if (!res?.data?.isVerifyPhone) {
+        toast.error("Email is not verified");
+        return;
+      }
       if (res?.data?.isVerifyMail) {
         setSubmitting(false);
         if (onSuccess) {

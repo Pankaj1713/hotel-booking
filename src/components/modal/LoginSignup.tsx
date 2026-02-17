@@ -63,7 +63,6 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
 
   const handlePhoneSubmit = async (values: any, { setSubmitting }: any) => {
     const dialCode = countryCode || "";
-    // Remove dial code if user pasted it in the input to get pure number
     const numberWithoutCode = values.phone.startsWith(dialCode)
       ? values.phone.slice(dialCode.length)
       : values.phone;
@@ -75,11 +74,13 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
     };
 
     try {
-      // ✅ 2. Hit Verify Phone API
       const res = await postAPI(APIS.VERIFY_PHONE, payload);
 
       if (res?.statusCode === 200) {
-        // ✅ 3. Store data and Open Password Modal
+        if (!res?.data?.isVerifyPhone) {
+          toast.error("Phone number is not verified");
+          return;
+        }
         setPhoneNumber(numberWithoutCode);
         setCountryCode(dialCode);
         setView("PHONE_PASSWORD");
