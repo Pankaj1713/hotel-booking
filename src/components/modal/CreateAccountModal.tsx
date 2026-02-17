@@ -27,9 +27,7 @@ interface ModalProps {
 
 const SignupSchema = Yup.object().shape({
   name: Yup.string().required("Please enter your name"),
-  phone: Yup.string()
-    .required("Please enter your phone number")
-    .min(8, "Phone number must be at least 8 digits"),
+  phone: Yup.string().required("Please enter your phone number"),
   email: Yup.string()
     .required("Email is required")
     .test("valid-email", "Email is invalid", function (value) {

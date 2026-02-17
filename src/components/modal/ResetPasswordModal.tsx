@@ -1,11 +1,16 @@
 "use client";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Formik, Form, Field } from "formik";
+import { Formik, Form, Field, FormikHelpers } from "formik";
 import * as Yup from "yup";
 import { toast } from "sonner";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 import Button from "../ui/Button";
+import { deleteCookie, getCookie } from "cookies-next";
+import { BASE_URL } from "@/api/client";
+import { APIS } from "@/api/endPoints";
+import axios from "axios";
+import { useRouter } from "next/navigation";
 
 const modalVariants = {
   hidden: { opacity: 0, scale: 0.9 },
@@ -16,6 +21,12 @@ const modalVariants = {
 interface ModalProps {
   open: boolean;
   onClose: () => void;
+}
+
+// ✅ Form Values Interface
+interface ResetPasswordValues {
+  password: "";
+  confirmPassword: "";
 }
 
 // ✅ Yup Validation Schema
@@ -31,13 +42,37 @@ const ResetPasswordSchema = Yup.object().shape({
 export default function ResetPasswordModal({ open, onClose }: ModalProps) {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const token = getCookie("userToken") as string | undefined;
+  const router = useRouter();
 
-  const handleSubmit = (values: {
-    password: string;
-    confirmPassword: string;
-  }) => {
-    toast.success("Password updated successfully!");
-    onClose();
+  const handleSubmit = async (
+    values: ResetPasswordValues,
+    { setSubmitting }: FormikHelpers<ResetPasswordValues>
+  ) => {
+    try {
+      const res = await axios.post(
+        `${BASE_URL}${APIS.FORGOT_PASSWORD}`,
+        { newPassword: values.confirmPassword },
+        {
+          headers: {
+            Authorization: token ? `Bearer ${token}` : "",
+            "Content-Type": "application/json",
+          },
+        }
+      );
+
+      if (res?.data?.statusCode === 200) {
+        deleteCookie("userToken", { path: "/" });
+        onClose();
+        toast.success("Password updated successfully!");
+        router.push("/");
+      }
+    } catch (err: any) {
+      console.error(err);
+      toast.error(err?.response?.data?.message || "Failed to update password");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -62,11 +97,13 @@ export default function ResetPasswordModal({ open, onClose }: ModalProps) {
             </p>
 
             <Formik
-              initialValues={{ password: "", confirmPassword: "" }}
+              initialValues={
+                { password: "", confirmPassword: "" } as ResetPasswordValues
+              }
               validationSchema={ResetPasswordSchema}
               onSubmit={handleSubmit}
             >
-              {({ errors, touched }) => (
+              {({ errors, touched, isSubmitting }) => (
                 <Form>
                   {/* New Password */}
                   <div className="form-group relative mb-4">
@@ -74,9 +111,10 @@ export default function ResetPasswordModal({ open, onClose }: ModalProps) {
                       type={showPassword ? "text" : "password"}
                       name="password"
                       placeholder="New password"
+                      // ✅ Added '!' to border-red-500 to force override
                       className={`form-control padding-right ${
                         errors.password && touched.password
-                          ? "border-red-500"
+                          ? "!border-red-500"
                           : ""
                       }`}
                     />
@@ -116,9 +154,10 @@ export default function ResetPasswordModal({ open, onClose }: ModalProps) {
                       type={showConfirmPassword ? "text" : "password"}
                       name="confirmPassword"
                       placeholder="Confirm password"
+                      // ✅ Added '!' to border-red-500 to force override
                       className={`form-control padding-right ${
                         errors.confirmPassword && touched.confirmPassword
-                          ? "border-red-500"
+                          ? "!border-red-500"
                           : ""
                       }`}
                     />
@@ -156,8 +195,12 @@ export default function ResetPasswordModal({ open, onClose }: ModalProps) {
 
                   {/* Update Button */}
                   <div className="text-center mt-8">
-                    <Button type="submit" variant="primary">
-                      Update Password
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      disabled={isSubmitting}
+                    >
+                      {isSubmitting ? "Updating..." : "Update Password"}
                     </Button>
                   </div>
                 </Form>

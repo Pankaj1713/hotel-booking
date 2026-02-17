@@ -5,6 +5,8 @@ export const APIS = {
   VERIFY_EMAIL: "/user/auth/verifyEmailAccount",
   VERIFY_PHONE: "/user/auth/verifyPhoneAccount",
   RESEND_OTP: "/user/auth/resendOtp",
+  FORGOT_PASSWORD_REQUEST: "/user/auth/forgotPasswordRequest",
+  FORGOT_PASSWORD: "/user/auth/forgotPassword",
   UPLOAD_DOCUMENT: "/user/auth/uploadDocuments",
   AUTH_LOGIN: "/user/auth/socialLogin",
   CREATE_PROPERTY: "/app/createProperty",

@@ -32,9 +32,7 @@ interface ModalProps {
 }
 
 const validationSchema = Yup.object({
-  phone: Yup.string()
-    .required("Please enter your phone number")
-    .min(8, "Phone number must be at least 8 digits"),
+  phone: Yup.string().required("Please enter your phone number"),
 });
 
 // ✅ Added PHONE_PASSWORD view state
@@ -140,17 +138,23 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
           <Form>
             <div className="form-group mt-4">
               <PhoneInput
-                country={"la"}
+                country={"lb"}
+                enableSearch={true}
                 value={values.phone}
                 onChange={(value, country: CountryData) => {
                   setCountryCode(country?.dialCode || "");
                   setFieldValue("phone", value);
                 }}
-                inputProps={{ name: "phone", required: true, autoFocus: true }}
+                inputProps={{
+                  name: "phone",
+                  required: true,
+                  autoFocus: true,
+                }}
                 containerClass="w-full"
                 inputClass="!w-full !h-[56px] !pl-[60px] !rounded-[9px] !border !border-color !text-base !text-gray-700 focus:!border-black !shadow-none"
                 buttonClass="!border-none !bg-transparent"
               />
+
               <div className="h-[22px] mt-1 overflow-hidden">
                 <AnimatePresence mode="wait">
                   {errors.phone && touched.phone && (
@@ -248,7 +252,7 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                   onOpenPhoneModal={() => setView("MAIN")}
                   onSuccess={(email) => {
                     setEmailForPassword(email);
-                    setView("EMAIL_PASSWORD"); // Switch to Email Password view
+                    setView("EMAIL_PASSWORD");
                   }}
                 />
               )}
@@ -259,8 +263,9 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                   key="EMAIL_PASSWORD"
                   embedded={true}
                   open={true}
-                  email={emailForPassword} // Pass Email
+                  email={emailForPassword}
                   onClose={onClose}
+                  onBack={() => setView("EMAIL")}
                 />
               )}
 
@@ -270,9 +275,10 @@ export default function LoginSignupModal({ open, onClose }: ModalProps) {
                   key="PHONE_PASSWORD"
                   embedded={true}
                   open={true}
-                  countryCode={countryCode} // Pass Phone Data
+                  countryCode={countryCode}
                   phoneNumber={phoneNumber}
                   onClose={onClose}
+                  onBack={() => setView("MAIN")}
                 />
               )}
 
